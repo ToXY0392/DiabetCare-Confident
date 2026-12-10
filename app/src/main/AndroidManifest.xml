@@ -3,6 +3,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
+        android:name=".DiabetCareApp"
         android:allowBackup="false"
         android:label="DiabetCare Confident"
         android:supportsRtl="true"

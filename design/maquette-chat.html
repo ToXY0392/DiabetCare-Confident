@@ -388,7 +388,8 @@ async function traiter(m) {
   // Pas de réponses suggérées : elles viendront plus tard, apprises des habitudes de l'utilisateur.
   if (/^grignot/.test(t)) {
     const q = ['Tu grignotes quoi ?', "Qu'est-ce qui te fait envie ?", "Qu'est-ce que tu as trouvé ?",
-               'Dis-moi tout, tu prends quoi ?', 'Une petite pause ? Tu manges quoi ?', 'Raconte, tu as pris quoi ?'];
+               'Dis-moi tout, tu prends quoi ?', 'Une petite pause ? Tu manges quoi ?', 'Raconte, tu as pris quoi ?',
+               "C'est quoi, cette fois ?", 'Sucré ou salé ?', 'Tu as craqué pour quoi ?', 'Allez, tu goûtes quoi ?'];
     return ia([q[Math.floor(Math.random() * q.length)]]);
   }
   if (/^repas/.test(t)) return ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."]);

@@ -69,7 +69,6 @@ class Redaction(private val hasard: Random = Random.Default) {
         if (sucree) "L'alcool peut faire baisser la glycémie, mais ce verre est sucré : il peut aussi la faire monter."
         else "Petit rappel : l'alcool peut faire baisser la glycémie."
 
-    fun apresSport() = "Avec ton sport, ta glycémie peut baisser plus facilement."
 
     fun pasEncoreDHabitude() =
         "Je ne connais pas encore tes habitudes 🙂 Dis-moi ce que tu as mangé, je m'en souviendrai."

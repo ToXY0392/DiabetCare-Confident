@@ -167,13 +167,12 @@ class AssistantTest {
     }
 
     @Test
-    fun sportAnnonce_modeActivite_etNote() {
-        var sport = 0
-        val a = Assistant(base, Redaction(Random(1)), noterSport = { sport++ })
+    fun sportAnnonce_modeActivite_sansSuiteSurLesRepas() {
+        val a = assistant()
         val m = a.repondre("je vais au foot ce soir", soiree)
         assertTrue(m, "mode Activité" in m)
-        assertEquals(1, sport)
         verifierTon(m)
+        assertFalse("le repas suivant ne parle pas du sport", "sport" in a.repondre("100 g de pain", soiree))
     }
 
     @Test
@@ -198,12 +197,6 @@ class AssistantTest {
         val m = a.repondre("oui", soiree)
         // 200 g × 7,74 g/100 g ≈ 15 g : on vérifie le message, pas l'arrondi.
         assertTrue(m, "glucides" in m && "baisser" in m && "monter" in m)
-    }
-
-    @Test
-    fun sportRecent_noteDansLeBilan() {
-        val m = assistant().repondre("100 g de pain", soiree.copy(sportRecent = true))
-        assertTrue(m, "sport" in m)
     }
 
     @Test

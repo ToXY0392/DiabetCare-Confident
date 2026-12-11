@@ -95,7 +95,7 @@ class ParametresPdmDaoTest {
         }
 
         db = Room.databaseBuilder(context, AppDatabase::class.java, nom)
-            .addMigrations(AppDatabase.MIGRATION_2_3)
+            .addMigrations(AppDatabase.MIGRATION_2_3, AppDatabase.MIGRATION_3_4)
             .allowMainThreadQueries()
             .build()
 

@@ -39,6 +39,14 @@ class Redaction(private val hasard: Random = Random.Default) {
         }
     }
 
+    fun demanderPoidsCommeAvant(aliment: Aliment, grammes: Double) = choisir(
+        "Ok, ${court(aliment)} ! La dernière fois c'était ${g(grammes)}, pareil ? Sinon dis-moi le poids.",
+        "Ça marche. Comme la dernière fois, ${g(grammes)} ? Ou donne-moi un autre poids.",
+    )
+
+    fun pasEncoreDHabitude() =
+        "Je ne connais pas encore tes habitudes 🙂 Dis-moi ce que tu as mangé, je m'en souviendrai."
+
     fun poidsIncompris(portion: Portion?): String =
         if (portion != null) "Je n'ai pas saisi le poids 😅 Dis-moi un chiffre en grammes, ou « oui » pour ${portion.libelle} (${g(portion.grammes)})."
         else "Je n'ai pas saisi le poids 😅 Dis-moi juste un chiffre en grammes, par exemple 100."

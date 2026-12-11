@@ -12,6 +12,7 @@ import fr.diabetcare.confident.core.data.AppDatabase
 import fr.diabetcare.confident.core.data.ConsentementRepository
 import fr.diabetcare.confident.core.data.LectureRepository
 import fr.diabetcare.confident.core.data.ParametresPdmRepository
+import fr.diabetcare.confident.core.data.RepasRepository
 import fr.diabetcare.confident.core.security.DatabaseKeyManager
 import fr.diabetcare.confident.feature.meal.BaseAliments
 import fr.diabetcare.confident.veille.VeilleCapteurService
@@ -39,6 +40,9 @@ object DataModule {
 
     @Provides
     fun parametresPdmRepository(db: AppDatabase) = ParametresPdmRepository(db.parametresPdmDao())
+
+    @Provides
+    fun repasRepository(db: AppDatabase) = RepasRepository(db.repasDao())
 
     /** Table Ciqual embarquée (~190 Ko), chargée une fois. */
     @Provides

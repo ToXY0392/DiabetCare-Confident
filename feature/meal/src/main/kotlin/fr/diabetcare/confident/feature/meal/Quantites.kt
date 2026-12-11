@@ -33,7 +33,11 @@ object Portions {
             "chips" in nom -> if ("grand" in dit || "gros" in dit) Portion("un grand paquet", 150.0)
             else Portion("un petit paquet", 45.0)
             listOf("cola", "limonade", "boisson gazeuse", "biere", "jus").any { it in nom } ->
-                if ("verre" in dit) Portion("un verre", 250.0) else Portion("une canette", 330.0)
+                when {
+                    "verre" in dit -> Portion("un verre", 250.0)
+                    "bouteille" in dit -> Portion("une bouteille", 500.0)
+                    else -> Portion("une canette", 330.0)
+                }
             else -> null
         }
     }

@@ -12,7 +12,11 @@ data class Aliment(val code: Int, val nom: String, val glucidesPour100g: Double)
 class BaseAliments(aliments: List<Aliment>) {
     private val index = aliments.map { it to Texte.mots(it.nom).toSet() }
 
+    private val parCode = aliments.associateBy { it.code }
+
     val taille: Int get() = index.size
+
+    fun trouver(code: Int): Aliment? = parCode[code]
 
     /** Meilleures correspondances d'abord ; vide si aucun mot ne correspond. */
     fun rechercher(texte: String, max: Int = 3): List<Aliment> {

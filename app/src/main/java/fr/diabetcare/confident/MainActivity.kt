@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import fr.diabetcare.confident.dose.EstimationDoseScreen
 import fr.diabetcare.confident.feature.pdmscan.ParametresPdmScreen
 import fr.diabetcare.confident.home.HomeScreen
 import fr.diabetcare.confident.onboarding.EtatConsentement
@@ -35,14 +36,26 @@ class MainActivity : ComponentActivity() {
                 Surface(Modifier.fillMaxSize()) { Box(Modifier.safeDrawingPadding()) {
                     val vm: OnboardingViewModel = hiltViewModel()
                     val etat by vm.etat.collectAsState()
-                    var ecranPdm by rememberSaveable { mutableStateOf(false) }
+                    var ecran by rememberSaveable { mutableStateOf(Ecran.ACCUEIL) }
+                    val accueil = { ecran = Ecran.ACCUEIL }
                     when (etat) {
                         EtatConsentement.CHARGEMENT -> Unit
                         EtatConsentement.REQUIS -> OnboardingScreen(onAccepter = vm::accepter)
-                        EtatConsentement.DONNE -> if (ecranPdm) {
-                            EcranParametresPdm(onFermer = { ecranPdm = false })
-                        } else {
-                            HomeScreen(hiltViewModel(), onParametresPdm = { ecranPdm = true })
+                        EtatConsentement.DONNE -> when (ecran) {
+                            Ecran.ACCUEIL -> HomeScreen(
+                                hiltViewModel(),
+                                onParametresPdm = { ecran = Ecran.PARAMETRES_PDM },
+                                onEstimerDose = { ecran = Ecran.ESTIMATION_DOSE },
+                            )
+                            Ecran.PARAMETRES_PDM -> EcranParametresPdm(onFermer = accueil)
+                            Ecran.ESTIMATION_DOSE -> {
+                                BackHandler(onBack = accueil)
+                                EstimationDoseScreen(
+                                    hiltViewModel(),
+                                    onParametresPdm = { ecran = Ecran.PARAMETRES_PDM },
+                                    onFermer = accueil,
+                                )
+                            }
                         }
                     }
                 } }
@@ -50,6 +63,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+private enum class Ecran { ACCUEIL, PARAMETRES_PDM, ESTIMATION_DOSE }
 
 /** Attend la lecture des derniers paramètres avant d'afficher le formulaire, pour le pré-remplir. */
 @Composable

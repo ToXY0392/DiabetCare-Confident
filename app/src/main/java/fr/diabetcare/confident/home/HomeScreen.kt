@@ -43,7 +43,7 @@ private val FLECHES = mapOf(
 )
 
 @Composable
-fun HomeScreen(vm: HomeViewModel, onParametresPdm: () -> Unit) {
+fun HomeScreen(vm: HomeViewModel, onParametresPdm: () -> Unit, onEstimerDose: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as DiabetCareApp
     var permission by remember { mutableStateOf(CompanionSensorLink.hasConnectPermission(context)) }
@@ -63,6 +63,7 @@ fun HomeScreen(vm: HomeViewModel, onParametresPdm: () -> Unit) {
         } else {
             LectureCourante(lecture)
         }
+        Button(onClick = onEstimerDose) { Text("Estimer un bolus") }
         OutlinedButton(onClick = onParametresPdm) { Text("Paramètres du PDM") }
     }
 }

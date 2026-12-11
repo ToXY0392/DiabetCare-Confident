@@ -7,6 +7,9 @@ import androidx.test.core.app.ApplicationProvider
 import fr.diabetcare.confident.core.model.Consentement
 import fr.diabetcare.confident.core.model.GlucoseReading
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.flow.take
+import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -63,6 +66,18 @@ class LectureDaoTest {
     fun lectureAncienne_marqueePerimee() = runBlocking {
         repo.enregistrer("DXCA", lecture(123, now - 20 * 60_000L))
         assertTrue(repo.derniere.first()!!.stale)
+    }
+
+    @Test
+    fun lectureAffichee_devientAncienneSansNouvelleLecture() = runBlocking {
+        var horloge = now
+        val repoQuiVieillit = LectureRepository(db.lectureDao(), nowEpochMs = { horloge }, intervalleFraicheurMs = 10)
+        repoQuiVieillit.enregistrer("DXCA", lecture(123, now))
+        val etats = repoQuiVieillit.derniere
+            .onEach { horloge += 20 * 60_000L } // 20 min passent entre deux réévaluations
+            .take(2)
+            .toList()
+        assertEquals(listOf(false, true), etats.map { it!!.stale })
     }
 
     @Test

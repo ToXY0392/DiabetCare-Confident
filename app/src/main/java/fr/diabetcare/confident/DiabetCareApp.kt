@@ -13,30 +13,14 @@ import fr.diabetcare.confident.core.data.ConsentementRepository
 import fr.diabetcare.confident.core.data.LectureRepository
 import fr.diabetcare.confident.core.data.ParametresPdmRepository
 import fr.diabetcare.confident.core.security.DatabaseKeyManager
-import fr.diabetcare.confident.feature.cgmbridge.G7CompanionListener
 import fr.diabetcare.confident.feature.meal.BaseAliments
-import javax.inject.Inject
+import fr.diabetcare.confident.veille.VeilleCapteurService
 import javax.inject.Singleton
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.launch
 
 @HiltAndroidApp
 class DiabetCareApp : Application() {
-    @Inject lateinit var lectures: LectureRepository
-
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
-
-    /** Mode compagnon G7 : écoute seule, lectures stockées dans la base chiffrée. */
-    private val ecouteCapteur by lazy {
-        G7CompanionListener(this) { capteur, lecture ->
-            scope.launch { lectures.enregistrer(capteur, lecture) }
-        }
-    }
-
-    /** Idempotent. À appeler seulement après consentement et permission Bluetooth accordée. */
-    fun demarrerEcouteCapteur() = ecouteCapteur.start()
+    /** Idempotent. À appeler seulement après consentement ; l'écoute continue app fermée (service). */
+    fun demarrerEcouteCapteur() = VeilleCapteurService.demarrer(this)
 }
 
 @Module

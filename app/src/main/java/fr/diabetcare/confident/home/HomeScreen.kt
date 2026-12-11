@@ -1,6 +1,8 @@
 package fr.diabetcare.confident.home
 
 import android.Manifest
+import android.content.pm.PackageManager
+import androidx.core.content.ContextCompat
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -48,7 +50,18 @@ fun HomeScreen(vm: HomeViewModel, onParametresPdm: () -> Unit, onAssistant: () -
     val app = context.applicationContext as DiabetCareApp
     var permission by remember { mutableStateOf(CompanionSensorLink.hasConnectPermission(context)) }
     val demande = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { permission = it }
-    LaunchedEffect(permission) { if (permission) app.demarrerEcouteCapteur() }
+    // Notifications (Android 13+) : la veille tourne même si elles sont refusées, la notification est juste masquée.
+    val demandeNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(permission) {
+        if (!permission) return@LaunchedEffect
+        app.demarrerEcouteCapteur()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            demandeNotifications.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+    }
 
     val lecture by vm.derniere.collectAsState(initial = null)
 

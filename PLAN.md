@@ -66,6 +66,8 @@ feature/charts       graphes à la demande
 | 7 | Contexte (sport, soirée, alcool) + règles hypo retardée + notifications | À faire |
 | 8 | LLM local (ton) puis voix | À faire |
 | 8b | Mode vocal : écoute → réponse lue → réécoute ; on peut lui couper la parole (détection de voix pendant la lecture, micro source « appel » anti-écho) | À faire |
+| 3b | Réglages PDM : ajouter le programme basal (créneaux horaires et débit en U/h, saisi ou lu par photo du PDM). Usage à préciser ; ne modifie jamais une dose | À faire |
+| 9b | Tiroir « Mes données » (retiré de la maquette, gardé pour plus tard) : info (lectures 30 j, repas 90 j, rien ne quitte le téléphone) + « Oublier mes habitudes » (efface les repas → habitudes et heures de rappel repartent de zéro) + « Tout effacer » (retour au premier lancement), avec confirmation. Jamais de liste des repas ni d'export | Plus tard |
 | 6b | Bibliothèque cocktails : 102 IBA + classiques (London Mule, Jägerbomb…), glucides calculés par ingrédients (Ciqual + étiquettes) | À faire |
 | 9 | Graphes à la demande, polish UI apaisante | À faire |
 

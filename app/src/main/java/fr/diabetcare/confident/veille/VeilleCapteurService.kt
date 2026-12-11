@@ -34,7 +34,11 @@ class VeilleCapteurService : Service() {
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val ecoute by lazy {
-        G7CompanionListener(this) { capteur, lecture -> scope.launch { lectures.enregistrer(capteur, lecture) } }
+        G7CompanionListener(this) { capteur, lecture ->
+            scope.launch {
+                if (lectures.enregistrer(capteur, lecture)) AlerteGlycemieNotif.traiter(this@VeilleCapteurService, lecture)
+            }
+        }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {

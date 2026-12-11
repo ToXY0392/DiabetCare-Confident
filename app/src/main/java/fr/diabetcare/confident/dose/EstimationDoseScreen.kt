@@ -38,6 +38,7 @@ import fr.diabetcare.confident.core.model.UniteGlycemie
 import fr.diabetcare.confident.feature.dose.CalculateurDose
 import fr.diabetcare.confident.feature.dose.DemandeDose
 import fr.diabetcare.confident.feature.dose.ResultatDose
+import fr.diabetcare.confident.feature.dose.SaisieGlycemie
 import java.time.LocalTime
 import javax.inject.Inject
 import kotlin.math.roundToInt
@@ -114,13 +115,15 @@ private fun Formulaire(p: ParametresPdm, lecture: GlucoseReading?) {
         onClick = {
             val g = nombre(glucides)
             val gly = glycemie.takeIf { it.isNotBlank() }?.let(::nombre)
+            val controle = gly?.let { SaisieGlycemie.verifier(it, mmol) }
             erreur = when {
                 g == null || g < 0 -> "Indiquez les glucides (0 si aucun repas)."
                 glycemie.isNotBlank() && gly == null -> "Glycémie illisible."
+                controle is SaisieGlycemie.Resultat.Refus -> controle.message
                 else -> null
             }
             resultat = if (erreur == null) {
-                val mgDl = gly?.let { if (mmol) (it * MG_DL_PAR_MMOL_L).roundToInt() else it.roundToInt() }
+                val mgDl = (controle as? SaisieGlycemie.Resultat.Ok)?.mgDl
                 val maintenant = LocalTime.now()
                 CalculateurDose.estimer(p, DemandeDose(g!!, mgDl, maintenant.hour * 60 + maintenant.minute, bolusRecent))
             } else {

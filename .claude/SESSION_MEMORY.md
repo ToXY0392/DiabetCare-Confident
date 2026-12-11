@@ -17,7 +17,8 @@
 - Réception réelle G7 + app Dexcom (critère phase 2) : téléphone physique requis.
 - OCR sur un vrai écran Omnipod 5 : mise en page inconnue, analyseur testé sur textes fictifs seulement.
   Demander à l'utilisateur une photo de chaque écran de réglage (chiffres masqués).
-- Unité de glycémie et nombre de segments de l'utilisateur : inconnus (les deux unités sont gérées).
+- Unité de glycémie de l'utilisateur : mg/dL (PDM). Nombre de segments : inconnu.
+  Saisie à la main contrôlée (SaisieGlycemie, 20–600 mg/dL) : « 1,8 » → message g/L, aucune dose.
 
 ## Émulateur
 - adb hors PATH : `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`.

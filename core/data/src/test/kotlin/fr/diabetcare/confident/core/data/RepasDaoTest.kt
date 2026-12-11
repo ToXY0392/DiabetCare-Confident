@@ -54,6 +54,20 @@ class RepasDaoTest {
     }
 
     @Test
+    fun memoireBornee_anciensEffacesSaufDernierParAliment() = runBlocking {
+        var t = 0L
+        repo = RepasRepository(db.repasDao()) { t }
+        repo.noter(4004, 45.0, 23)
+        repo.noter(4004, 150.0, 77)
+        repo.noter(18018, 330.0, 35)
+        t = RepasRepository.CONSERVATION_MS + 1
+        repo.noter(7001, 60.0, 30)
+        // Le 45 g de chips disparaît ; restent le dernier des chips, le cola et le pain.
+        assertEquals(3, db.repasDao().nombre())
+        assertEquals(mapOf(4004 to 150.0, 18018 to 330.0, 7001 to 60.0), repo.habitudes().derniersPoids)
+    }
+
+    @Test
     fun migration3vers4_ajouteLaTableRepas() = runBlocking {
         db.close()
         val nom = "migration-3-4-test.db"

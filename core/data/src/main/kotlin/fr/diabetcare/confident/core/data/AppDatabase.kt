@@ -9,10 +9,15 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import fr.diabetcare.confident.core.security.DatabaseKeyManager
 import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
-@Database(entities = [ConsentementEntity::class, LectureEntity::class], version = 2, exportSchema = false)
+@Database(
+    entities = [ConsentementEntity::class, LectureEntity::class, ParametresPdmEntity::class],
+    version = 3,
+    exportSchema = false,
+)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun consentementDao(): ConsentementDao
     abstract fun lectureDao(): LectureDao
+    abstract fun parametresPdmDao(): ParametresPdmDao
 
     companion object {
         const val NAME = "diabetcare.db"
@@ -32,12 +37,25 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** v2 → v3 : ajout du journal des paramètres PDM. */
+        val MIGRATION_2_3 = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `parametres_pdm` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`unite` TEXT NOT NULL, `ratioIG` TEXT NOT NULL, `facteurCorrection` TEXT NOT NULL, " +
+                        "`glycemieCible` TEXT NOT NULL, `corrigerAuDessusDe` TEXT NOT NULL, " +
+                        "`dureeActionInsulineHeures` REAL NOT NULL, `bolusMaxU` REAL NOT NULL, " +
+                        "`source` TEXT NOT NULL, `valideLeEpochMs` INTEGER NOT NULL)",
+                )
+            }
+        }
+
         /** Base chiffrée SQLCipher, clé protégée par l'Android Keystore. */
         fun ouvrir(context: Context, keyManager: DatabaseKeyManager): AppDatabase {
             System.loadLibrary("sqlcipher")
             return Room.databaseBuilder(context, AppDatabase::class.java, NAME)
                 .openHelperFactory(SupportOpenHelperFactory(keyManager.passphrase()))
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
                 .build()
         }
 

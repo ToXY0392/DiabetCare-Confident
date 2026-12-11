@@ -1,0 +1,63 @@
+package fr.diabetcare.confident.feature.pdmscan
+
+import fr.diabetcare.confident.core.model.Segment
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
+import org.junit.Test
+
+/** Textes OCR fictifs : la mise en page réelle de l'Omnipod 5 reste à confirmer sur photo. */
+class AnalyseurTextePdmTest {
+
+    @Test
+    fun segmentsSurUneLigne() {
+        val texte = """
+            Ratio I/G
+            00:00 - 06:00   1 U pour 12 g
+            06:00 - 11:00   1 U pour 8,5 g
+            11:00 - 00:00   1 U pour 10 g
+        """.trimIndent()
+        assertEquals(
+            listOf(Segment(0, 12.0), Segment(360, 8.5), Segment(660, 10.0)),
+            AnalyseurTextePdm.segments(texte),
+        )
+    }
+
+    @Test
+    fun segmentsAvecValeurSeule() {
+        val texte = """
+            Facteur de correction
+            Minuit - 06:00  45 mg/dL
+            06:00 - minuit  2,5 mmol/L
+        """.trimIndent()
+        assertEquals(listOf(Segment(0, 45.0), Segment(360, 2.5)), AnalyseurTextePdm.segments(texte))
+    }
+
+    @Test
+    fun valeurSurLaLigneSuivante() {
+        val texte = "12:00 AM - 6:00 AM\n120\n6:00 AM - 12:00 AM\n130"
+        assertEquals(listOf(Segment(0, 120.0), Segment(360, 130.0)), AnalyseurTextePdm.segments(texte))
+    }
+
+    @Test
+    fun texteSansPlage_aucunSegment() {
+        assertEquals(emptyList<Segment>(), AnalyseurTextePdm.segments("Paramètres\nBolus"))
+    }
+
+    @Test
+    fun valeurUnique_ignoreLesHeures() {
+        assertEquals(3.5, AnalyseurTextePdm.valeurUnique("09:41\nDurée d'action de l'insuline\n3,5 heures")!!, 0.0)
+        assertEquals(10.0, AnalyseurTextePdm.valeurUnique("Bolus maximum 10 U")!!, 0.0)
+        assertNull(AnalyseurTextePdm.valeurUnique("Bolus maximum"))
+    }
+
+    @Test
+    fun conversionDesHeures() {
+        assertEquals(0, AnalyseurTextePdm.minutes("minuit"))
+        assertEquals(720, AnalyseurTextePdm.minutes("Midi"))
+        assertEquals(0, AnalyseurTextePdm.minutes("12:00 am"))
+        assertEquals(810, AnalyseurTextePdm.minutes("1:30 pm"))
+        assertEquals(390, AnalyseurTextePdm.minutes("6h30"))
+        assertEquals(0, AnalyseurTextePdm.minutes("24:00"))
+        assertNull(AnalyseurTextePdm.minutes("25:00"))
+    }
+}

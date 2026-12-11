@@ -2,20 +2,52 @@
 
 ## État
 - Phase 0 : faite.
-- Phase 1 (onboarding, consentement, stockage chiffré) : fusionnée, PR #40 (b566935).
-  - Reste : `ChiffrementTest` (androidTest, core/data) jamais exécuté — appareil/émulateur requis (`adb` absent du PC).
+- Phase 1 (onboarding, consentement, stockage chiffré) : fusionnée, PR #40.
+- Phase 2 (bridge G7 compagnon porté depuis GfW) : fusionnée, PR #41 (481040c).
+- Phase 3 (scan PDM + validation + saisie manuelle) : branche `feat/phase-3-pdm-scan`, PR ouverte.
+  - Vu sur émulateur : saisie, validation, persistance, ouverture caméra, capture + OCR (« aucun texte lu », aperçu noir).
+  - 6 paramètres Omnipod 5 : ratio I/G, facteur de correction, cible, corriger au-dessus de, durée d'action, bolus max.
+
+## Non vérifié
+- `./gradlew :core:data:connectedAndroidTest` (ChiffrementTest, critère phase 1).
+- Réception réelle G7 + app Dexcom (critère phase 2) : téléphone physique requis.
+- OCR sur un vrai écran Omnipod 5 : mise en page inconnue, analyseur testé sur textes fictifs seulement.
+  Demander à l'utilisateur une photo de chaque écran de réglage (chiffres masqués).
+- Unité de glycémie et nombre de segments de l'utilisateur : inconnus (les deux unités sont gérées).
+
+## Émulateur
+- adb hors PATH : `%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe`.
+- AVD de test : `DCC_Test_API35` (Android 35 google_apis, sans Play Store), lancé `-no-window`, boot ~40 s.
+  `Toxy_Phone_API36` (Play Store) ne finit pas de booter ici : ne pas l'utiliser.
+- Affichage dans VS Code : boucle `adb exec-out screencap` vers un PNG ouvert avec `code -r`
+  (l'utilisateur veut voir l'émulateur dans VS Code, pas dans une fenêtre externe).
+- Git Bash + adb : `export MSYS_NO_PATHCONV=1` sinon `/sdcard/...` est réécrit.
+- Saisie : le clavier masque les champs → fermer avec keyevent 4 (le clavier consomme Retour avant l'app).
 
 ## Prochaine étape
-- Exécuter `./gradlew :core:data:connectedAndroidTest` sur appareil pour valider le critère phase 1.
-- Phase 2 : bridge G7 depuis Glucose For Watch (cloner `ToXY0392/Glucose-For-Watch`, cf. PLAN.md point ouvert 2).
+- Phase 4 : calculateur de dose déterministe, couverture 100 % `feature/dose`.
+- Dette phase 2 : écoute G7 vivante seulement avec le processus → service au premier plan à prévoir.
+  Fraîcheur (`stale`) évaluée à l'émission seulement : ne bascule pas « ancienne » écran ouvert.
+- Dette UI : la barre d'état chevauche les titres (insets non gérés) ; texte de la case de consentement non cliquable.
 
 ## Décisions
 - Avertissements : « usage personnel, non certifié dispositif médical » (point ouvert 5 tranché provisoirement).
 - Consentement versionné : `VERSION_AVERTISSEMENTS_COURANTE` (core/model) ; incrémenter si le texte change.
-- Tests DAO sous Robolectric sur Room en mémoire non chiffrée (SQLCipher natif indisponible en JVM).
+- Code GfW repris tel quel, noms conservés (`GlucoseReading`, `GlucoseFreshness`) ; GfW est GPL-3.
+  Seule modif : callback `G7CompanionListener.onNewReading(sensorName, reading)` + tag de log — validée par l'utilisateur.
+- Clone GfW : `C:\Dev\Glucose-For-Watch`. BLE source : `mobile/src/main/java/com/glucoseforwatch/mobile/ble`.
+- Écoute G7 démarrée seulement après consentement + permission BLUETOOTH_CONNECT.
+- Tests DAO sous Robolectric sur Room non chiffrée (SQLCipher natif indisponible en JVM).
+- Paramètres PDM : journal append-only (dernière ligne fait foi), glycémies stockées en mg/dL, segments encodés en texte.
+- Enregistrement des paramètres seulement après la case « J'ai comparé chaque valeur à l'écran de mon PDM ».
+- ML Kit text-recognition embarqué (hors ligne) ; INTERNET / ACCESS_NETWORK_STATE retirés via `tools:node="remove"`.
+- Jamais de vraies valeurs PDM dans le dépôt (public) : tests en valeurs fictives.
 
 ## Pièges
 - Hilt 2.61 + Kotlin 2.5 : forcer `kotlin-metadata-jvm` 2.5 dans `ksp` et `annotationProcessor` (app/build.gradle.kts).
+- Room : schéma non exporté → toute migration doit reproduire le SQL exact de Room ; tests de migration
+  dans LectureDaoTest (1→2) et ParametresPdmDaoTest (2→3).
 - CI : téléchargements Maven Central parfois en échec (KSP, Robolectric) → relancer le job.
+- Build complet local ~10 min : lancer en arrière-plan.
 - Pas de Python sur le PC ; commit multi-ligne via Bash (heredoc), pas PowerShell.
 - `bin/` (artefacts IDE) ignoré.

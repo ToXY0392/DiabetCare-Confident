@@ -36,6 +36,7 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import fr.diabetcare.confident.core.data.LectureRepository
 import fr.diabetcare.confident.core.data.ParametresPdmRepository
+import fr.diabetcare.confident.core.data.RepasRepository
 import fr.diabetcare.confident.feature.assistant.Assistant
 import fr.diabetcare.confident.feature.assistant.Contexte
 import fr.diabetcare.confident.feature.meal.BaseAliments
@@ -51,8 +52,11 @@ class ChatViewModel @Inject constructor(
     aliments: BaseAliments,
     private val parametres: ParametresPdmRepository,
     private val lectures: LectureRepository,
+    private val repas: RepasRepository,
 ) : ViewModel() {
-    private val assistant = Assistant(aliments)
+    private val assistant = Assistant(aliments) { aliment, grammes, glucides ->
+        viewModelScope.launch { repas.noter(aliment.code, grammes, glucides) }
+    }
 
     val bulles = mutableStateListOf(
         Bulle("Salut ! Dis-moi ce que tu as mangé ou bu, je t'aide à t'y retrouver. 🙂", deMoi = false),
@@ -68,6 +72,7 @@ class ChatViewModel @Inject constructor(
                 // Glycémie : uniquement une lecture G7 récente, jamais saisie à la main.
                 glycemieMgDl = lectures.derniere.first()?.takeUnless { it.stale }?.valueMgDl,
                 minuteDuJour = maintenant.hour * 60 + maintenant.minute,
+                habitudes = repas.habitudes(),
             )
             bulles += Bulle(assistant.repondre(texte, contexte), deMoi = false)
         }

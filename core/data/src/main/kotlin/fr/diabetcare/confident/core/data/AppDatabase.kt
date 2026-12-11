@@ -10,14 +10,15 @@ import fr.diabetcare.confident.core.security.DatabaseKeyManager
 import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
 @Database(
-    entities = [ConsentementEntity::class, LectureEntity::class, ParametresPdmEntity::class],
-    version = 3,
+    entities = [ConsentementEntity::class, LectureEntity::class, ParametresPdmEntity::class, RepasEntity::class],
+    version = 4,
     exportSchema = false,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun consentementDao(): ConsentementDao
     abstract fun lectureDao(): LectureDao
     abstract fun parametresPdmDao(): ParametresPdmDao
+    abstract fun repasDao(): RepasDao
 
     companion object {
         const val NAME = "diabetcare.db"
@@ -50,12 +51,23 @@ abstract class AppDatabase : RoomDatabase() {
             }
         }
 
+        /** v3 → v4 : ajout de l'historique des repas. */
+        val MIGRATION_3_4 = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `repas` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`codeAliment` INTEGER NOT NULL, `grammes` REAL NOT NULL, `glucides` INTEGER NOT NULL, " +
+                        "`horodatageEpochMs` INTEGER NOT NULL)",
+                )
+            }
+        }
+
         /** Base chiffrée SQLCipher, clé protégée par l'Android Keystore. */
         fun ouvrir(context: Context, keyManager: DatabaseKeyManager): AppDatabase {
             System.loadLibrary("sqlcipher")
             return Room.databaseBuilder(context, AppDatabase::class.java, NAME)
                 .openHelperFactory(SupportOpenHelperFactory(keyManager.passphrase()))
-                .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
+                .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4)
                 .build()
         }
 

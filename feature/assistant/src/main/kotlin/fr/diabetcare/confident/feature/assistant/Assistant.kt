@@ -1,5 +1,6 @@
 package fr.diabetcare.confident.feature.assistant
 
+import fr.diabetcare.confident.core.model.Habitudes
 import fr.diabetcare.confident.core.model.ParametresPdm
 import fr.diabetcare.confident.feature.dose.CalculateurDose
 import fr.diabetcare.confident.feature.dose.DemandeDose
@@ -18,6 +19,8 @@ data class Contexte(
     /** Dernière lecture G7 récente, null sinon. */
     val glycemieMgDl: Int?,
     val minuteDuJour: Int,
+    /** Appris de l'historique des repas. */
+    val habitudes: Habitudes = Habitudes(),
 )
 
 /**
@@ -25,7 +28,12 @@ data class Contexte(
  * Les chiffres viennent de la table Ciqual et du calcul déterministe ; [Redaction] ne fait que les mettre en mots.
  * Le PDM reste l'unique décisionnaire.
  */
-class Assistant(private val aliments: BaseAliments, private val redaction: Redaction = Redaction()) {
+class Assistant(
+    private val aliments: BaseAliments,
+    private val redaction: Redaction = Redaction(),
+    /** Appelé à chaque repas chiffré, pour l'historique : (aliment, grammes, glucides). */
+    private val noterRepas: (Aliment, Double, Int) -> Unit = { _, _, _ -> },
+) {
     private var enAttente: EnAttente? = null
 
     private data class EnAttente(val aliment: Aliment, val portion: Portion?)
@@ -33,13 +41,27 @@ class Assistant(private val aliments: BaseAliments, private val redaction: Redac
     fun repondre(message: String, contexte: Contexte): String {
         enAttente?.let { attente -> return poidsRecu(attente, message, contexte) }
 
+        if (COMME_D_HAB.containsMatchIn(message)) return commeDHab(contexte)
+
         val aliment = aliments.rechercher(message, max = 1).firstOrNull() ?: return redaction.inconnu()
         val grammes = Quantites.grammes(message)
         if (grammes != null) return bilan(aliment, grammes, contexte)
 
+        val dernier = contexte.habitudes.derniersPoids[aliment.code]
+        if (dernier != null) {
+            enAttente = EnAttente(aliment, Portion("comme la dernière fois", dernier))
+            return redaction.demanderPoidsCommeAvant(aliment, dernier)
+        }
         val portion = Portions.suggerer(aliment, message)
         enAttente = EnAttente(aliment, portion)
         return redaction.demanderPoids(aliment, portion)
+    }
+
+    private fun commeDHab(contexte: Contexte): String {
+        val code = contexte.habitudes.habituel ?: return redaction.pasEncoreDHabitude()
+        val aliment = aliments.trouver(code) ?: return redaction.pasEncoreDHabitude()
+        val grammes = contexte.habitudes.derniersPoids[code] ?: return redaction.pasEncoreDHabitude()
+        return bilan(aliment, grammes, contexte)
     }
 
     private fun poidsRecu(attente: EnAttente, message: String, contexte: Contexte): String {
@@ -52,6 +74,7 @@ class Assistant(private val aliments: BaseAliments, private val redaction: Redac
 
     private fun bilan(aliment: Aliment, grammes: Double, contexte: Contexte): String {
         val glucides = aliment.glucides(grammes).roundToInt()
+        noterRepas(aliment, grammes, glucides)
         val p = contexte.parametres ?: return redaction.glucidesSeuls(aliment, grammes, glucides)
         // Insuline active inconnue : seule la part repas est proposée, le PDM gère la correction.
         val r = CalculateurDose.estimer(
@@ -65,6 +88,10 @@ class Assistant(private val aliments: BaseAliments, private val redaction: Redac
     }
 
     private fun accepte(message: String): Boolean =
-        Regex("""\b(oui|ouais|ok|exact|voila|c.est ca|petit|grand|normal)\b""", RegexOption.IGNORE_CASE)
-            .containsMatchIn(message.replace("à", "a").replace("ç", "c"))
+        Regex("""\b(oui|ouais|ok|exact|voila|c.est ca|petit|grand|normal|pareil|meme)\b""", RegexOption.IGNORE_CASE)
+            .containsMatchIn(message.replace("à", "a").replace("ç", "c").replace("ê", "e"))
+
+    private companion object {
+        val COMME_D_HAB = Regex("""comme d.hab|comme d.habitude|l.habituel""", RegexOption.IGNORE_CASE)
+    }
 }

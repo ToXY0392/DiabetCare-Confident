@@ -1,5 +1,6 @@
 package fr.diabetcare.confident.feature.assistant
 
+import fr.diabetcare.confident.core.model.Habitudes
 import fr.diabetcare.confident.core.model.ParametresPdm
 import fr.diabetcare.confident.core.model.Segment
 import fr.diabetcare.confident.core.model.SourceParametres
@@ -7,6 +8,7 @@ import fr.diabetcare.confident.core.model.UniteGlycemie
 import fr.diabetcare.confident.feature.meal.BaseAliments
 import java.io.File
 import kotlin.random.Random
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -122,5 +124,50 @@ class AssistantTest {
             verifierTon(assistant(graine).repondre("zorglub", soiree))
             verifierTon(assistant(graine).repondre("20 g de chips", soiree))
         }
+    }
+
+    private val chipsHabituelles = Habitudes(derniersPoids = mapOf(4004 to 150.0), habituel = 4004)
+
+    @Test
+    fun dejaMange_proposeLeDernierPoids() {
+        val a = assistant()
+        val question = a.repondre("des chips", soiree.copy(habitudes = chipsHabituelles))
+        assertTrue(question, "150 g" in question)
+        verifierTon(question)
+        assertTrue("« pareil » reprend 150 g", "77 g de glucides" in a.repondre("pareil", soiree))
+    }
+
+    @Test
+    fun dejaMange_autrePoidsAccepte() {
+        val a = assistant()
+        a.repondre("des chips", soiree.copy(habitudes = chipsHabituelles))
+        assertTrue("45 g × 0,51 → 23 g", "23 g de glucides" in a.repondre("45 g", soiree))
+    }
+
+    @Test
+    fun commeDHab_bilanDirect() {
+        val m = assistant().repondre("comme d'hab", soiree.copy(habitudes = chipsHabituelles))
+        assertTrue(m, "77 g de glucides" in m)
+    }
+
+    @Test
+    fun commeDHab_sansHistorique() {
+        val m = assistant().repondre("comme d'habitude", soiree)
+        assertTrue(m, "habitudes" in m)
+        verifierTon(m)
+    }
+
+    @Test
+    fun repasChiffre_estNote() {
+        val notes = mutableListOf<Triple<Int, Double, Int>>()
+        val a = Assistant(base, Redaction(Random(1))) { al, g, gl -> notes += Triple(al.code, g, gl) }
+        a.repondre("150 g de chips", soiree)
+        a.repondre("zorglub", soiree)
+        assertEquals(listOf(Triple(4004, 150.0, 77)), notes)
+    }
+
+    @Test
+    fun bouteilleDeCoca_portion500() {
+        assertTrue("500 g" in assistant().repondre("une bouteille de coca", soiree))
     }
 }

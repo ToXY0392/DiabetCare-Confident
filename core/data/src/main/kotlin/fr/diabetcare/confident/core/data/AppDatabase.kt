@@ -4,21 +4,40 @@ import android.content.Context
 import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 import fr.diabetcare.confident.core.security.DatabaseKeyManager
 import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
-@Database(entities = [ConsentementEntity::class], version = 1, exportSchema = false)
+@Database(entities = [ConsentementEntity::class, LectureEntity::class], version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase() {
     abstract fun consentementDao(): ConsentementDao
+    abstract fun lectureDao(): LectureDao
 
     companion object {
         const val NAME = "diabetcare.db"
+
+        /** v1 → v2 : ajout de la table des lectures CGM, consentements conservés. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `lecture` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, " +
+                        "`capteur` TEXT NOT NULL, `valeurMgDl` INTEGER NOT NULL, `tendance` TEXT NOT NULL, " +
+                        "`deltaMgDl` INTEGER NOT NULL, `horodatageEpochMs` INTEGER NOT NULL)",
+                )
+                db.execSQL(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS `index_lecture_capteur_horodatageEpochMs` " +
+                        "ON `lecture` (`capteur`, `horodatageEpochMs`)",
+                )
+            }
+        }
 
         /** Base chiffrée SQLCipher, clé protégée par l'Android Keystore. */
         fun ouvrir(context: Context, keyManager: DatabaseKeyManager): AppDatabase {
             System.loadLibrary("sqlcipher")
             return Room.databaseBuilder(context, AppDatabase::class.java, NAME)
                 .openHelperFactory(SupportOpenHelperFactory(keyManager.passphrase()))
+                .addMigrations(MIGRATION_1_2)
                 .build()
         }
 

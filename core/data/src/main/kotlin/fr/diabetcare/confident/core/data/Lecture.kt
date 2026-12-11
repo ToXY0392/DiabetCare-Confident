@@ -38,6 +38,9 @@ interface LectureDao {
     @Query("SELECT * FROM lecture ORDER BY horodatageEpochMs DESC LIMIT 1")
     fun derniere(): Flow<LectureEntity?>
 
+    @Query("DELETE FROM lecture WHERE horodatageEpochMs < :limiteEpochMs")
+    suspend fun effacerAvant(limiteEpochMs: Long)
+
     @Query("SELECT COUNT(*) FROM lecture")
     suspend fun nombre(): Int
 }
@@ -71,8 +74,8 @@ class LectureRepository(
     )
 
     /** True si la lecture est nouvelle, false si déjà stockée. */
-    suspend fun enregistrer(capteur: String, reading: GlucoseReading): Boolean =
-        dao.inserer(
+    suspend fun enregistrer(capteur: String, reading: GlucoseReading): Boolean {
+        val nouvelle = dao.inserer(
             LectureEntity(
                 capteur = capteur,
                 valeurMgDl = reading.valueMgDl,
@@ -81,4 +84,12 @@ class LectureRepository(
                 horodatageEpochMs = reading.timestampEpochMs,
             ),
         ) != -1L
+        // Mémoire bornée : ~288 lectures/jour, on ne garde que les 30 derniers jours.
+        if (nouvelle) dao.effacerAvant(nowEpochMs() - CONSERVATION_MS)
+        return nouvelle
+    }
+
+    companion object {
+        const val CONSERVATION_MS = 30L * 24 * 60 * 60 * 1000
+    }
 }

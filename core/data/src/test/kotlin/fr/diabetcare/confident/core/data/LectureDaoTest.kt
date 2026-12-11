@@ -102,4 +102,12 @@ class LectureDaoTest {
         assertEquals(Consentement(1, 1000), ConsentementRepository(db.consentementDao()).dernier.first())
         assertTrue(LectureRepository(db.lectureDao()).enregistrer("DXCA", lecture(123, now)))
     }
+
+    @Test
+    fun memoireBornee_lecturesDePlusDe30JoursEffacees() = runBlocking {
+        repo.enregistrer("DXCA", lecture(100, now - LectureRepository.CONSERVATION_MS - 1))
+        repo.enregistrer("DXCA", lecture(110, now - LectureRepository.CONSERVATION_MS + 60_000L))
+        repo.enregistrer("DXCA", lecture(120, now))
+        assertEquals(2, db.lectureDao().nombre())
+    }
 }

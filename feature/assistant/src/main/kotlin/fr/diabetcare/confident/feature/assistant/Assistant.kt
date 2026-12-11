@@ -24,8 +24,6 @@ data class Contexte(
     val minuteDuJour: Int,
     /** Appris de l'historique des repas. */
     val habitudes: Habitudes = Habitudes(),
-    /** Sport annoncé il y a peu : la glycémie peut baisser plus facilement. */
-    val sportRecent: Boolean = false,
 )
 
 /**
@@ -38,8 +36,6 @@ class Assistant(
     private val redaction: Redaction = Redaction(),
     /** Appelé à chaque repas chiffré, pour l'historique : (aliment, grammes, glucides). */
     private val noterRepas: (Aliment, Double, Int) -> Unit = { _, _, _ -> },
-    /** Appelé quand l'utilisateur annonce du sport, pour s'en souvenir quelques heures. */
-    private val noterSport: () -> Unit = {},
 ) {
     private var enAttente: EnAttente? = null
 
@@ -53,7 +49,6 @@ class Assistant(
         val trouve = aliments.rechercher(message, max = 1).firstOrNull()
         val evenements = DetecteurContexte.detecter(message)
         if (evenements.isNotEmpty() && (trouve == null || !Boissons.estAlcool(trouve))) {
-            if (Evenement.SPORT in evenements) noterSport()
             return redaction.evenements(evenements)
         }
         val aliment = trouve ?: return redaction.inconnu()
@@ -88,10 +83,7 @@ class Assistant(
     private fun bilan(aliment: Aliment, grammes: Double, contexte: Contexte): String {
         val glucides = aliment.glucides(grammes).roundToInt()
         noterRepas(aliment, grammes, glucides)
-        val notes = listOfNotNull(
-            redaction.alcool(Boissons.estSucree(aliment)).takeIf { Boissons.estAlcool(aliment) },
-            redaction.apresSport().takeIf { contexte.sportRecent },
-        ).joinToString("") { " $it" }
+        val notes = if (Boissons.estAlcool(aliment)) " " + redaction.alcool(Boissons.estSucree(aliment)) else ""
         val p = contexte.parametres ?: return redaction.glucidesSeuls(aliment, grammes, glucides) + notes
         // Insuline active inconnue : seule la part repas est proposée, le PDM gère la correction.
         val r = CalculateurDose.estimer(

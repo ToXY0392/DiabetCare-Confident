@@ -235,6 +235,46 @@
   .basal .val { font-size: 12.5px; font-weight: 600; fill: var(--encre); text-anchor: middle; font-variant-numeric: tabular-nums; }
   .basal .axe { font-size: 10.5px; fill: var(--graphite); font-variant-numeric: tabular-nums; }
   .basal + .valeurs { border-radius: 0 0 16px 16px; }
+
+  /* Premier lancement */
+  .intro { position: absolute; inset: 0; z-index: 20; background: var(--papier); padding: 64px 24px 34px; overflow: hidden; }
+  .intro[hidden] { display: none; }
+  .points { display: flex; gap: 6px; justify-content: center; margin-bottom: 26px; }
+  .points i { width: 6px; height: 6px; border-radius: 3px; background: var(--filet); transition: width .3s, background .3s; }
+  .points i.actif { width: 18px; background: var(--encre); }
+  .etape { position: absolute; inset: 96px 24px 34px; display: flex; flex-direction: column; opacity: 0; translate: 24px 0;
+           pointer-events: none; transition: opacity .35s, translate .35s cubic-bezier(.25,.8,.25,1); overflow-y: auto; scrollbar-width: none; }
+  .etape.vue { opacity: 1; translate: 0 0; pointer-events: auto; }
+  .etape.passee { translate: -24px 0; }
+  .etape .marque { margin-bottom: 18px; }
+  .etape h2 { font-size: 28px; font-weight: 500; letter-spacing: -.025em; line-height: 1.15; }
+  .chapo { font-size: 15.5px; line-height: 1.5; color: var(--graphite); margin: 10px 0 22px; }
+  .accord { display: flex; gap: 12px; padding: 14px; border-radius: 16px; background: var(--brume); margin-bottom: 10px; font-size: 13.5px;
+            line-height: 1.45; color: var(--graphite); cursor: pointer; }
+  .accord b { display: block; color: var(--encre); font-size: 15px; font-weight: 500; margin-bottom: 3px; }
+  .accord input { flex: none; width: 20px; height: 20px; margin-top: 1px; accent-color: var(--encre); }
+  .lire { display: inline; color: var(--encre); text-decoration: underline; text-underline-offset: 2px; font-size: 13.5px; margin-left: 2px; }
+  .suivant { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; padding: 15px; margin-top: auto;
+             border-radius: 16px; background: var(--encre); color: var(--papier); font-size: 15.5px; font-weight: 500; transition: opacity .2s; flex: none; }
+  .suivant:disabled { opacity: .3; cursor: default; }
+  .suivant.discret { background: var(--brume); color: var(--encre); margin-top: 10px; }
+  .etape .suivant:first-of-type:not(:last-child) { margin-top: auto; }
+  .plus-tard { margin-top: 14px; padding: 6px; color: var(--graphite); font-size: 14.5px; flex: none; }
+  .champ-prenom { font: inherit; font-size: 24px; border: 0; border-bottom: 1.5px solid var(--filet); background: none; color: var(--encre);
+                  padding: 8px 0; outline: none; transition: border-color .2s; }
+  .champ-prenom:focus { border-color: var(--encre); }
+  .capteur.grand { margin: 0; padding: 18px; }
+  .salut-intro { font-size: 15.5px; color: var(--glacier); font-weight: 500; margin-bottom: 6px; }
+  .compat { font-size: 13px; color: var(--graphite); margin: -10px 0 18px; }
+  .capteur.trouve .onde { animation: none; }
+  .feuille { position: absolute; inset: 0; z-index: 2; background: rgba(15,18,20,.35); display: flex; align-items: flex-end; }
+  .feuille[hidden] { display: none; }
+  .feuille-corps { width: 100%; max-height: 80%; overflow-y: auto; background: var(--papier); border-radius: 26px 26px 0 0; padding: 24px 24px 30px;
+                   font-size: 14.5px; line-height: 1.55; color: var(--graphite); animation: monte .3s cubic-bezier(.25,.8,.25,1); }
+  .feuille-corps h3 { font-size: 19px; font-weight: 500; color: var(--encre); margin-bottom: 10px; }
+  .feuille-corps p + p { margin-top: 10px; }
+  .feuille-corps .suivant { margin-top: 20px; }
+  @keyframes monte { from { translate: 0 100%; } }
   @keyframes lu { 30% { background: rgba(120,196,206,.22); } }
   @media (prefers-reduced-motion: reduce) { .onde { animation: none; } .pages { transition: none; } }
 
@@ -259,6 +299,7 @@
       <button class="essai" id="voirRappel">Simuler le rappel de repas</button>
       <button class="essai" id="voirAlerte">Simuler une baisse rapide</button>
       <button class="essai" id="basculer">Passer en mode sombre</button>
+      <button class="essai" id="revoirIntro">Revoir le premier lancement</button>
     </p>
     <p class="tailles">
       <button class="essai" data-t="375x667">Petit · 375×667</button>
@@ -307,6 +348,56 @@
         </button>
       </form>
     </div>
+
+    <!-- Premier lancement : consentement, puis intro (prénom, capteur, PDM). -->
+    <section class="intro" id="intro" aria-label="Premier lancement" hidden>
+      <div class="points" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+      <div class="etape" data-e="0">
+        <div class="marque"></div>
+        <h2>Avant de commencer</h2>
+        <p class="chapo">Trois points importants. Prends le temps de les lire.</p>
+        <label class="accord"><input type="checkbox"><span><b>Ce n'est pas un dispositif médical</b>
+          L'assistant estime des glucides et t'aide à réfléchir. C'est toujours ton PDM et ton équipe soignante qui décident de la dose.
+          <button type="button" class="lire" data-doc="medical">Lire</button></span></label>
+        <label class="accord"><input type="checkbox"><span><b>Tes données restent sur ce téléphone</b>
+          Glycémies, repas et réglages sont chiffrés et ne sont envoyés nulle part. L'app n'a pas accès à internet.
+          <button type="button" class="lire" data-doc="donnees">Lire</button></span></label>
+        <label class="accord"><input type="checkbox"><span><b>Conditions d'utilisation</b>
+          Usage personnel, à tes risques, en complément de ton suivi médical.
+          <button type="button" class="lire" data-doc="cgu">Lire</button></span></label>
+        <button class="suivant" id="accepter" disabled>J'accepte</button>
+      </div>
+
+      <div class="etape" data-e="1">
+        <h2>Comment tu t'appelles ?</h2>
+        <p class="chapo">Juste ton prénom, pour qu'on se parle normalement.</p>
+        <input class="champ-prenom" id="prenom" placeholder="Ton prénom" autocomplete="given-name" maxlength="30">
+        <button class="suivant" id="validerPrenom" disabled>Continuer</button>
+      </div>
+
+      <div class="etape" data-e="2">
+        <p class="salut-intro" id="enchante">Enchanté.</p>
+        <h2>Ton capteur</h2>
+        <p class="chapo">Je lis ta glycémie directement sur ton capteur, en Bluetooth. Android va te demander l'autorisation.</p>
+        <p class="compat">Compatible pour l'instant avec le Dexcom G7 uniquement.</p>
+        <div class="capteur grand"><span class="onde" aria-hidden="true"></span><div><b id="g7Titre">Recherche du capteur…</b><span id="g7Sous">Garde ton téléphone près de toi</span></div></div>
+        <button class="suivant" id="validerG7" disabled>Continuer</button>
+      </div>
+
+      <div class="etape" data-e="3">
+        <h2>Tes réglages PDM</h2>
+        <p class="chapo">Ratio, sensibilité, cible : les mêmes que dans ton PDM. Je m'en sers pour mes calculs.</p>
+        <button class="suivant" id="pdmPhoto"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photographier mon PDM</button>
+        <button class="suivant discret" id="pdmMain">Saisir à la main</button>
+        <button class="plus-tard" id="pdmPlusTard">Plus tard</button>
+      </div>
+
+      <div class="feuille" id="feuille" hidden>
+        <div class="feuille-corps"><h3 id="feuilleTitre"></h3><div id="feuilleTexte"></div>
+          <button class="suivant" id="fermerFeuille">Fermer</button></div>
+      </div>
+    </section>
 
     <div class="notif" id="notif" role="status">
       <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
@@ -448,7 +539,7 @@ function accueil() {
   tel.classList.remove('enconv');
   fil.innerHTML = ''; attente = null;
   const h = new Date().getHours();
-  $('salut').textContent = (h < 6 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + '.';
+  $('salut').textContent = (h < 6 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + (prenom ? `, ${prenom}.` : '.');
   const z = $('idees'); z.innerHTML = '';
   IDEES.forEach(([e, t, s, m]) => {
     const b = document.createElement('button');
@@ -627,8 +718,61 @@ $('voirRappel').onclick = () => notifier("C'est bientôt l'heure du repas. Tu pr
 $('voirAlerte').onclick = () => notifier('Ça baisse vite (84 ↓). Un sucre maintenant, et c\'est réglé.');
 setInterval(() => { const d = new Date(); $('heure').textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; }, 1000);
 
+// ---- Premier lancement
+const DOCS = {
+  medical: ['Avertissement médical', [
+    "DiabetCare Confident n'est pas un dispositif médical et n'a reçu aucune certification.",
+    "Les quantités de glucides et les doses affichées sont des estimations, pour t'aider à réfléchir. Elles ne remplacent ni ton PDM, ni ton équipe soignante.",
+    "En cas de doute, de malaise ou de glycémie anormale, suis ton protocole habituel et contacte un professionnel de santé."]],
+  donnees: ['Tes données', [
+    "Tout ce que tu confies à l'app (glycémies du capteur, repas, réglages PDM, prénom) est stocké chiffré, uniquement sur ce téléphone.",
+    "L'app n'a pas la permission d'accéder à internet : rien n'est envoyé, ni à nous, ni à personne.",
+    "Les lectures du capteur sont gardées 30 jours, les repas 90 jours. Désinstaller l'app efface tout."]],
+  cgu: ["Conditions d'utilisation", [
+    "Brouillon pour la maquette, à rédiger avec un juriste avant toute diffusion.",
+    "L'app est fournie pour un usage personnel, sans garantie. Tu l'utilises sous ta responsabilité, en complément de ton suivi médical.",
+    "Tu restes seul juge des doses que tu t'administres."]],
+};
+let prenom = '';
+function etape(n) {
+  document.querySelectorAll('.etape').forEach(e => { const k = +e.dataset.e; e.classList.toggle('vue', k === n); e.classList.toggle('passee', k < n); });
+  document.querySelectorAll('.points i').forEach((p, k) => p.classList.toggle('actif', k === n));
+  if (n === 1) setTimeout(() => $('prenom').focus(), 350);
+  if (n === 2) chercherG7();
+}
+function ouvrirIntro() { $('intro').hidden = false; document.querySelectorAll('.accord input').forEach(c => c.checked = false); $('accepter').disabled = true; etape(0); }
+function fermerIntro() { $('intro').hidden = true; accueil(); }
+const cases = [...document.querySelectorAll('.accord input')];
+cases.forEach(c => c.onchange = () => $('accepter').disabled = !cases.every(x => x.checked));
+document.querySelectorAll('.lire').forEach(b => b.onclick = e => {
+  e.preventDefault(); const [titre, txt] = DOCS[b.dataset.doc];
+  $('feuilleTitre').textContent = titre; $('feuilleTexte').innerHTML = txt.map(p => `<p>${p}</p>`).join(''); $('feuille').hidden = false;
+});
+$('fermerFeuille').onclick = () => $('feuille').hidden = true;
+$('feuille').onclick = e => { if (e.target === $('feuille')) $('feuille').hidden = true; };
+$('accepter').onclick = () => etape(1);
+$('prenom').oninput = () => $('validerPrenom').disabled = !$('prenom').value.trim();
+$('prenom').onkeydown = e => { if (e.key === 'Enter' && $('prenom').value.trim()) $('validerPrenom').click(); };
+$('validerPrenom').onclick = () => {
+  const v = $('prenom').value.trim(); prenom = v.charAt(0).toUpperCase() + v.slice(1);
+  $('enchante').textContent = `Enchanté, ${prenom}.`; etape(2);
+};
+async function chercherG7() {
+  const c = document.querySelector('.capteur.grand'); c.classList.remove('trouve'); $('validerG7').disabled = true;
+  $('g7Titre').textContent = 'Recherche du capteur…'; $('g7Sous').textContent = 'Garde ton téléphone près de toi';
+  await pause(2200);
+  c.classList.add('trouve'); $('g7Titre').textContent = `Capteur trouvé · ${serie.at(-1)} ${tendanceDe()} mg/dL`; $('g7Sous').textContent = 'Les valeurs arrivent toutes les 5 minutes';
+  $('validerG7').disabled = false;
+}
+$('validerG7').onclick = () => etape(3);
+$('pdmPlusTard').onclick = fermerIntro;
+$('pdmMain').onclick = () => { fermerIntro(); $('volet').classList.add('ouvert'); $('pages').classList.add('sous'); };
+$('pdmPhoto').onclick = async () => { const b = $('pdmPhoto'), avant = b.innerHTML; b.textContent = "Lecture de l'écran du PDM…"; await pause(1400); b.innerHTML = avant; fermerIntro(); };
+$('revoirIntro').onclick = ouvrirIntro;
+
 afficherGlycemie();
 accueil();
+ouvrirIntro();
 </script>
 </body>
 </html>

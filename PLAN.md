@@ -75,7 +75,8 @@ feature/charts       graphes à la demande
 
 1. ~~Open Food Facts vs 100 % local~~ → **100 % local, Ciqual 2025.**
 2. ~~Code BLE Glucose For Watch~~ → porté (phase 2).
-3. **iOS** : hors périmètre ? (le mode compagnon G7 est spécifique Android.)
+3. **Capteurs** : seul le Dexcom G7 est pris en charge. Aucune recherche faite sur FreeStyle Libre (Abbott) pour l'instant.
+4. **iOS** : hors périmètre ? (le mode compagnon G7 est spécifique Android.)
 4. **Taille modèle LLM** (~1–2 Go) : téléchargement au premier lancement ou intégré ?
 5. **Statut réglementaire** : une idée de dose, même en conseil, peut faire qualifier l'app de dispositif médical
    (MDR classe IIa+). Tranché provisoirement : usage personnel uniquement.

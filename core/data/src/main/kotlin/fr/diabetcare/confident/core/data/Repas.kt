@@ -35,6 +35,10 @@ interface RepasDao {
     )
     suspend fun effacerAvant(limiteEpochMs: Long)
 
+    /** Bornes incluses ; la borne haute écarte les repas « dans le futur » (horloge du téléphone reculée). */
+    @Query("SELECT horodatageEpochMs FROM repas WHERE horodatageEpochMs BETWEEN :debutEpochMs AND :finEpochMs")
+    suspend fun horodatagesEntre(debutEpochMs: Long, finEpochMs: Long): List<Long>
+
     @Query("SELECT COUNT(*) FROM repas")
     suspend fun nombre(): Int
 
@@ -50,7 +54,14 @@ class RepasRepository(private val dao: RepasDao, private val horloge: () -> Long
         dao.effacerAvant(maintenant - CONSERVATION_MS)
     }
 
+    /** Heures des repas des 30 derniers jours : base de l'apprentissage des horaires. */
+    suspend fun horodatagesRecents(): List<Long> = horloge().let { dao.horodatagesEntre(it - FENETRE_HORAIRES_MS, it) }
+
+    /** Un repas noté depuis [dureeMs] : le rappel n'a plus lieu d'être. */
+    suspend fun repasDepuis(dureeMs: Long): Boolean = horloge().let { dao.horodatagesEntre(it - dureeMs, it).isNotEmpty() }
+
     companion object {
+        const val FENETRE_HORAIRES_MS = 30L * 24 * 60 * 60 * 1000
         const val CONSERVATION_MS = 90L * 24 * 60 * 60 * 1000
     }
 

@@ -36,7 +36,10 @@ import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import fr.diabetcare.confident.core.data.LectureRepository
 import fr.diabetcare.confident.core.data.ParametresPdmRepository
+import android.content.Context
+import dagger.hilt.android.qualifiers.ApplicationContext
 import fr.diabetcare.confident.core.data.RepasRepository
+import fr.diabetcare.confident.veille.RappelRepas
 import fr.diabetcare.confident.feature.assistant.Assistant
 import fr.diabetcare.confident.feature.assistant.Contexte
 import fr.diabetcare.confident.feature.meal.BaseAliments
@@ -53,9 +56,14 @@ class ChatViewModel @Inject constructor(
     private val parametres: ParametresPdmRepository,
     private val lectures: LectureRepository,
     private val repas: RepasRepository,
+    @ApplicationContext private val contexteApp: Context,
 ) : ViewModel() {
     private val assistant = Assistant(aliments) { aliment, grammes, glucides ->
-        viewModelScope.launch { repas.noter(aliment.code, grammes, glucides) }
+        viewModelScope.launch {
+            repas.noter(aliment.code, grammes, glucides)
+            // Les habitudes ont pu changer : on recale le prochain rappel.
+            RappelRepas.planifier(contexteApp, repas)
+        }
     }
 
     val bulles = mutableStateListOf(

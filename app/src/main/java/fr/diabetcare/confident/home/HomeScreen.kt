@@ -25,10 +25,18 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import android.content.Context
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Switch
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import fr.diabetcare.confident.DiabetCareApp
 import fr.diabetcare.confident.core.data.LectureRepository
+import fr.diabetcare.confident.core.data.RepasRepository
+import fr.diabetcare.confident.veille.RappelRepas
+import kotlinx.coroutines.launch
 import fr.diabetcare.confident.core.model.GlucoseReading
 import fr.diabetcare.confident.feature.cgmbridge.CompanionSensorLink
 import java.text.DateFormat
@@ -36,8 +44,20 @@ import java.util.Date
 import javax.inject.Inject
 
 @HiltViewModel
-class HomeViewModel @Inject constructor(repository: LectureRepository) : ViewModel() {
+class HomeViewModel @Inject constructor(
+    repository: LectureRepository,
+    private val repas: RepasRepository,
+    @ApplicationContext private val contexteApp: Context,
+) : ViewModel() {
     val derniere = repository.derniere
+    var rappels by mutableStateOf(RappelRepas.actif(contexteApp))
+        private set
+
+    fun reglerRappels(actif: Boolean) {
+        rappels = actif
+        RappelRepas.regler(contexteApp, actif)
+        viewModelScope.launch { RappelRepas.planifier(contexteApp, repas) }
+    }
 }
 
 private val FLECHES = mapOf(
@@ -78,6 +98,10 @@ fun HomeScreen(vm: HomeViewModel, onParametresPdm: () -> Unit, onAssistant: () -
         }
         Button(onClick = onAssistant) { Text("Parler à l'assistant") }
         OutlinedButton(onClick = onParametresPdm) { Text("Mes réglages PDM") }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Rappels aux heures de repas")
+            Switch(checked = vm.rappels, onCheckedChange = vm::reglerRappels)
+        }
     }
 }
 

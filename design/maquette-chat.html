@@ -285,7 +285,7 @@ const tel = $('tel'), fil = $('fil'), champ = $('champ');
 const pause = ms => new Promise(r => setTimeout(r, ms));
 const fmt = n => String(Math.round(n * 100) / 100).replace('.', ',');
 
-// ---- Fausse G7 : 36 points (3 h, un toutes les 5 min), accélérée à un point toutes les 5 s.
+// ---- Fausse G7 : 36 points (3 h, un toutes les 5 min), nouveau point toutes les 5 min.
 let serie = [];
 { let v = 148; for (let k = 0; k < 36; k++) { v += Math.sin(k / 5) * 4 - 1.2 + (Math.random() - .5) * 3; serie.push(Math.round(v)); } }
 serie[serie.length - 1] = 112;
@@ -301,7 +301,7 @@ setInterval(() => {
   serie.shift();
   afficherGlycemie();
   $('pastille').classList.add('neuf'); setTimeout(() => $('pastille').classList.remove('neuf'), 900);
-}, 5000);
+}, 5 * 60_000); // Comme le G7 : une valeur toutes les 5 minutes.
 
 // ---- Conversation (données de démonstration, ratio fictif 12 g/U).
 const ALIMENTS = {

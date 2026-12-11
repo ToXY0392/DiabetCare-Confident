@@ -1,6 +1,7 @@
 package fr.diabetcare.confident.feature.assistant
 
 import fr.diabetcare.confident.feature.dose.ResultatDose
+import fr.diabetcare.confident.feature.context.Evenement
 import fr.diabetcare.confident.feature.meal.Aliment
 import fr.diabetcare.confident.feature.meal.Portion
 import kotlin.math.roundToInt
@@ -43,6 +44,25 @@ class Redaction(private val hasard: Random = Random.Default) {
         "Ok, ${court(aliment)} ! La dernière fois c'était ${g(grammes)}, pareil ? Sinon dis-moi le poids.",
         "Ça marche. Comme la dernière fois, ${g(grammes)} ? Ou donne-moi un autre poids.",
     )
+
+    fun evenements(e: Set<Evenement>): String {
+        val sport = "Pense à activer le mode Activité de ton PDM. 💪"
+        val soiree = "Petit rappel : l'alcool peut faire baisser la glycémie, et les boissons sucrées la faire monter."
+        return when {
+            Evenement.SPORT in e && Evenement.SOIREE in e -> "Belle journée en vue ! $sport $soiree"
+            Evenement.SPORT in e -> choisir("Bon sport ! $sport", "Profite bien ! $sport")
+            else -> choisir(
+                "Bonne soirée ! 🎉 $soiree Dis-moi ce que tu bois ou manges, je t'aide.",
+                "Amuse-toi bien ! 🎉 $soiree Raconte-moi ce que tu prends, je t'aide.",
+            )
+        }
+    }
+
+    fun alcool(sucree: Boolean) =
+        if (sucree) "L'alcool peut faire baisser la glycémie, mais ce verre est sucré : il peut aussi la faire monter."
+        else "Petit rappel : l'alcool peut faire baisser la glycémie."
+
+    fun apresSport() = "Avec ton sport, ta glycémie peut baisser plus facilement."
 
     fun pasEncoreDHabitude() =
         "Je ne connais pas encore tes habitudes 🙂 Dis-moi ce que tu as mangé, je m'en souviendrai."

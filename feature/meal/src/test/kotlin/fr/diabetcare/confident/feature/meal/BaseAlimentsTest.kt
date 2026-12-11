@@ -70,4 +70,33 @@ class BaseAlimentsTest {
         assertEquals(250.0, Portions.suggerer(premier("coca"), "un verre de coca")!!.grammes, 0.0)
         assertNull(Portions.suggerer(premier("croissant"), "un croissant"))
     }
+
+    @Test
+    fun alcools_aliasVersCiqual() {
+        assertEquals(1012, premier("j'ai bu deux mojitos").code)
+        assertEquals(1013, premier("un whisky coca").code)
+        assertEquals(1007, premier("un spritz").code)
+        assertEquals(5001, premier("une pinte de bière").code)
+        assertEquals(5214, premier("un verre de vin rouge").code)
+        assertEquals(5030, premier("une bière sans alcool").code)
+        assertEquals("pas d'alias : recherche normale", 4004, premier("des chips").code)
+    }
+
+    @Test
+    fun alcools_secOuSucre() {
+        assertTrue(Boissons.estAlcool(premier("vodka")))
+        assertTrue("vodka : pas de sucre", !Boissons.estSucree(premier("vodka")))
+        assertTrue("mojito : sucré", Boissons.estSucree(premier("mojito")))
+        assertTrue("sans alcool exclu", !Boissons.estAlcool(premier("bière sans alcool")))
+        assertTrue(!Boissons.estAlcool(premier("coca")))
+    }
+
+    @Test
+    fun alcools_portionsDeBar() {
+        assertEquals(500.0, Portions.suggerer(premier("pinte"), "une pinte")!!.grammes, 0.0)
+        assertEquals(250.0, Portions.suggerer(premier("bière"), "une bière")!!.grammes, 0.0)
+        assertEquals(100.0, Portions.suggerer(premier("vin rouge"), "un vin rouge")!!.grammes, 0.0)
+        assertEquals(200.0, Portions.suggerer(premier("mojito"), "un mojito")!!.grammes, 0.0)
+        assertEquals(40.0, Portions.suggerer(premier("vodka"), "une vodka")!!.grammes, 0.0)
+    }
 }

@@ -29,6 +29,7 @@ object Portions {
     fun suggerer(aliment: Aliment, texte: String): Portion? {
         val nom = Texte.normaliser(aliment.nom)
         val dit = Texte.normaliser(texte)
+        Boissons.portion(aliment, dit)?.let { return it }
         return when {
             "chips" in nom -> if ("grand" in dit || "gros" in dit) Portion("un grand paquet", 150.0)
             else Portion("un petit paquet", 45.0)

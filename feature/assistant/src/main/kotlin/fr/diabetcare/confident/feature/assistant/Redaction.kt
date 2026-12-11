@@ -16,7 +16,7 @@ class Redaction(private val hasard: Random = Random.Default) {
     /** À partir de ce bolus, on rassure sur la taille du chiffre. */
     private val gros = 5.0
 
-    private companion object {
+    internal companion object {
         /** En dessous, pas de chiffre d'insuline : ce serait anecdotique. */
         const val PEU_DE_GLUCIDES = 5
     }
@@ -70,6 +70,8 @@ class Redaction(private val hasard: Random = Random.Default) {
         else "Petit rappel : l'alcool peut faire baisser la glycémie."
 
 
+    fun reponseRapide(aliment: Aliment, portion: Portion) = "Oui · ${q(aliment, portion.grammes)}"
+
     fun pasEncoreDHabitude() =
         "Je ne connais pas encore tes habitudes 🙂 Dis-moi ce que tu as mangé, je m'en souviendrai."
 
@@ -113,7 +115,7 @@ class Redaction(private val hasard: Random = Random.Default) {
     private fun choisir(vararg variantes: String) = variantes[hasard.nextInt(variantes.size)]
 
     /** « Chips de pommes de terre nature ou aromatisées » → « chips de pommes de terre ». */
-    private fun court(a: Aliment) = a.nom.substringBefore(",").substringBefore(" nature").substringBefore(" (").lowercase()
+    private fun court(a: Aliment) = a.nom.replace(Regex("""\s*".*?""""), "").substringBefore(",").substringBefore(" nature").substringBefore(" (").lowercase()
 
     private fun majuscule(s: String) = s.replaceFirstChar { it.uppercase() }
 

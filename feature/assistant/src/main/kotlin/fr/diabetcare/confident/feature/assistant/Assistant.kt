@@ -39,9 +39,22 @@ class Assistant(
 ) {
     private var enAttente: EnAttente? = null
 
+    /** Portion proposée dans la dernière question, pour un bouton « oui » à l'écran. */
+    val portionProposee: Portion? get() = enAttente?.portion
+
+    /** Libellé de ce bouton, quantité dans la bonne unité : « Oui · 150 g », « Oui · 50 cl ». */
+    val reponseRapide: String? get() = enAttente?.let { a -> a.portion?.let { redaction.reponseRapide(a.aliment, it) } }
+
+    /** Chiffres du dernier bilan (null si la dernière réponse n'en était pas un), pour la carte à l'écran. */
+    var dernierBilan: Bilan? = null
+        private set
+
+    data class Bilan(val glucidesG: Int, val insulineU: Double?)
+
     private data class EnAttente(val aliment: Aliment, val portion: Portion?)
 
     fun repondre(message: String, contexte: Contexte): String {
+        dernierBilan = null
         enAttente?.let { attente -> return poidsRecu(attente, message, contexte) }
 
         if (COMME_D_HAB.containsMatchIn(message)) return commeDHab(contexte)
@@ -84,6 +97,7 @@ class Assistant(
         val glucides = aliment.glucides(grammes).roundToInt()
         noterRepas(aliment, grammes, glucides)
         val notes = if (Boissons.estAlcool(aliment)) " " + redaction.alcool(Boissons.estSucree(aliment)) else ""
+        dernierBilan = Bilan(glucides, null)
         val p = contexte.parametres ?: return redaction.glucidesSeuls(aliment, grammes, glucides) + notes
         // Insuline active inconnue : seule la part repas est proposée, le PDM gère la correction.
         val r = CalculateurDose.estimer(
@@ -92,7 +106,11 @@ class Assistant(
         )
         return when (r) {
             is ResultatDose.Hypo -> redaction.hypo(r.glycemieMgDl)
-            is ResultatDose.Estimation -> redaction.repas(aliment, grammes, glucides, r, p.bolusMaxU) + notes
+            is ResultatDose.Estimation -> {
+                // Sous le seuil « peu de glucides », le texte n'avance pas de dose : la carte non plus.
+                if (glucides >= Redaction.PEU_DE_GLUCIDES) dernierBilan = Bilan(glucides, r.totalU)
+                redaction.repas(aliment, grammes, glucides, r, p.bolusMaxU) + notes
+            }
         }
     }
 

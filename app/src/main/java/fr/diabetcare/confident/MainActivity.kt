@@ -2,12 +2,23 @@ package fr.diabetcare.confident
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.enableEdgeToEdge
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.DrawerValue
+import androidx.compose.material3.ModalNavigationDrawer
 import androidx.compose.material3.Surface
+import androidx.compose.material3.rememberDrawerState
+import androidx.compose.runtime.rememberCoroutineScope
+import fr.diabetcare.confident.chat.ChatViewModel
+import fr.diabetcare.confident.home.BarreHaute
+import fr.diabetcare.confident.home.HomeViewModel
+import fr.diabetcare.confident.home.MenuLateral
+import fr.diabetcare.confident.home.rememberPermissionCapteur
+import fr.diabetcare.confident.ui.DiabetCareTheme
+import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -20,7 +31,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import dagger.hilt.android.AndroidEntryPoint
 import fr.diabetcare.confident.chat.ChatScreen
 import fr.diabetcare.confident.feature.pdmscan.ParametresPdmScreen
-import fr.diabetcare.confident.home.HomeScreen
 import fr.diabetcare.confident.onboarding.EtatConsentement
 import fr.diabetcare.confident.onboarding.OnboardingScreen
 import fr.diabetcare.confident.onboarding.OnboardingViewModel
@@ -29,30 +39,22 @@ import fr.diabetcare.confident.pdm.ParametresPdmViewModel
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // Icônes de barre d'état sombres sur fond clair, claires sur fond sombre.
+        enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            MaterialTheme {
+            DiabetCareTheme {
                 // safeDrawingPadding : rien sous la barre d'état, la barre de navigation ni le clavier.
                 Surface(Modifier.fillMaxSize()) { Box(Modifier.safeDrawingPadding()) {
                     val vm: OnboardingViewModel = hiltViewModel()
                     val etat by vm.etat.collectAsState()
-                    var ecran by rememberSaveable { mutableStateOf(Ecran.ACCUEIL) }
-                    val accueil = { ecran = Ecran.ACCUEIL }
+                    var reglages by rememberSaveable { mutableStateOf(false) }
                     when (etat) {
                         EtatConsentement.CHARGEMENT -> Unit
                         EtatConsentement.REQUIS -> OnboardingScreen(onAccepter = vm::accepter)
-                        EtatConsentement.DONNE -> when (ecran) {
-                            Ecran.ACCUEIL -> HomeScreen(
-                                hiltViewModel(),
-                                onParametresPdm = { ecran = Ecran.REGLAGES },
-                                onAssistant = { ecran = Ecran.ASSISTANT },
-                            )
-                            Ecran.REGLAGES -> EcranParametresPdm(onFermer = accueil)
-                            Ecran.ASSISTANT -> {
-                                BackHandler(onBack = accueil)
-                                ChatScreen(hiltViewModel(), onFermer = accueil)
-                            }
-                        }
+                        EtatConsentement.DONNE ->
+                            if (reglages) EcranParametresPdm(onFermer = { reglages = false })
+                            else Conversation(onReglagesPdm = { reglages = true })
                     }
                 } }
             }
@@ -60,7 +62,32 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private enum class Ecran { ACCUEIL, REGLAGES, ASSISTANT }
+/** L'app, c'est la conversation : menu latéral pour le reste, comme les assistants IA. */
+@Composable
+private fun Conversation(onReglagesPdm: () -> Unit, home: HomeViewModel = hiltViewModel(), chat: ChatViewModel = hiltViewModel()) {
+    val tiroir = rememberDrawerState(DrawerValue.Closed)
+    val scope = rememberCoroutineScope()
+    val lecture by home.derniere.collectAsState(initial = null)
+    val (capteurAutorise, autoriserCapteur) = rememberPermissionCapteur()
+    val fermer = { scope.launch { tiroir.close() } }
+    BackHandler(enabled = tiroir.isOpen) { fermer() }
+    ModalNavigationDrawer(
+        drawerState = tiroir,
+        drawerContent = {
+            MenuLateral(
+                lecture = lecture,
+                capteurAutorise = capteurAutorise,
+                onAutoriserCapteur = autoriserCapteur,
+                rappels = home.rappels,
+                onRappels = home::reglerRappels,
+                onNouvelleConversation = { chat.nouvelleConversation(); fermer() },
+                onReglagesPdm = { fermer(); onReglagesPdm() },
+            )
+        },
+    ) {
+        ChatScreen(chat) { BarreHaute(lecture, onMenu = { scope.launch { tiroir.open() } }) }
+    }
+}
 
 /** Attend la lecture des derniers paramètres avant d'afficher le formulaire, pour le pré-remplir. */
 @Composable

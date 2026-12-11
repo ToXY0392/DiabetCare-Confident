@@ -183,6 +183,12 @@ class AssistantTest {
     }
 
     @Test
+    fun suggestionOnFaitLaFete_reponseSoiree() {
+        val m = assistant().repondre("on fait la fête ce soir", soiree)
+        assertTrue(m, "baisser" in m && "monter" in m)
+    }
+
+    @Test
     fun alcoolSec_rappelHypo() {
         val m = assistant().repondre("4 cl de vodka", soiree)
         assertTrue(m, "alcool peut faire baisser" in m)
@@ -207,6 +213,21 @@ class AssistantTest {
         assertTrue("50 cl de bière" in a.repondre("oui", soiree))
         assertTrue("4 cl de vodka" in assistant().repondre("4 cl de vodka", soiree))
         assertTrue("100 g de pain" in assistant().repondre("100 g de pain", soiree))
+    }
+
+    @Test
+    fun ecran_portionProposeeEtCarteDuBilan() {
+        val a = assistant()
+        a.repondre("un paquet de chips", soiree)
+        assertEquals(45.0, a.portionProposee!!.grammes, 0.0)
+        assertEquals("Oui · 45 g", a.reponseRapide)
+        assertEquals(null, a.dernierBilan)
+        a.repondre("150", soiree)
+        assertEquals(null, a.portionProposee)
+        assertEquals(Assistant.Bilan(77, 6.4), a.dernierBilan)
+        a.repondre("zorglub", soiree)
+        assertEquals("pas de carte sans bilan", null, a.dernierBilan)
+        assertEquals("peu de glucides : pas de dose sur la carte", null, assistant().also { it.repondre("33 cl de coca zéro", soiree) }.dernierBilan?.insulineU)
     }
 
     @Test

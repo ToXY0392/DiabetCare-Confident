@@ -194,7 +194,7 @@ class AssistantTest {
     fun cocktailSucre_hypoEtHyper() {
         val a = assistant()
         val q = a.repondre("un mojito au bar", soiree)
-        assertTrue("portion cocktail proposée : $q", "200 g" in q)
+        assertTrue("portion cocktail proposée : $q", "20 cl" in q)
         val m = a.repondre("oui", soiree)
         // 200 g × 7,74 g/100 g ≈ 15 g : on vérifie le message, pas l'arrondi.
         assertTrue(m, "glucides" in m && "baisser" in m && "monter" in m)
@@ -207,7 +207,17 @@ class AssistantTest {
     }
 
     @Test
+    fun boissons_enCl_alimentsEnGrammes() {
+        val a = assistant()
+        val q = a.repondre("une pinte de bière", soiree)
+        assertTrue(q, "50 cl" in q && " g." !in q)
+        assertTrue("50 cl de bière" in a.repondre("oui", soiree))
+        assertTrue("4 cl de vodka" in assistant().repondre("4 cl de vodka", soiree))
+        assertTrue("100 g de pain" in assistant().repondre("100 g de pain", soiree))
+    }
+
+    @Test
     fun bouteilleDeCoca_portion500() {
-        assertTrue("500 g" in assistant().repondre("une bouteille de coca", soiree))
+        assertTrue("50 cl" in assistant().repondre("une bouteille de coca", soiree))
     }
 }

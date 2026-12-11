@@ -3,6 +3,7 @@ package fr.diabetcare.confident.feature.assistant
 import fr.diabetcare.confident.feature.dose.ResultatDose
 import fr.diabetcare.confident.feature.context.Evenement
 import fr.diabetcare.confident.feature.meal.Aliment
+import fr.diabetcare.confident.feature.meal.Boissons
 import fr.diabetcare.confident.feature.meal.Portion
 import kotlin.math.roundToInt
 import kotlin.random.Random
@@ -27,6 +28,12 @@ class Redaction(private val hasard: Random = Random.Default) {
 
     fun demanderPoids(aliment: Aliment, portion: Portion?): String {
         val quoi = court(aliment)
+        if (Boissons.estBoisson(aliment)) {
+            return if (portion != null) choisir(
+                "Ok, $quoi ! Tu en as bu combien ? ${majuscule(portion.libelle)}, c'est souvent ${q(aliment, portion.grammes)}.",
+                "Ça marche. Quelle quantité, en cl ? Pour info, ${portion.libelle} fait environ ${q(aliment, portion.grammes)}.",
+            ) else "Ok, $quoi ! Tu en as bu combien, à peu près ? Donne-moi une quantité en cl."
+        }
         return if (portion != null) {
             choisir(
                 "Ok, $quoi ! Ça pesait combien ? ${majuscule(portion.libelle)}, c'est souvent ${g(portion.grammes)}.",
@@ -41,8 +48,8 @@ class Redaction(private val hasard: Random = Random.Default) {
     }
 
     fun demanderPoidsCommeAvant(aliment: Aliment, grammes: Double) = choisir(
-        "Ok, ${court(aliment)} ! La dernière fois c'était ${g(grammes)}, pareil ? Sinon dis-moi le poids.",
-        "Ça marche. Comme la dernière fois, ${g(grammes)} ? Ou donne-moi un autre poids.",
+        "Ok, ${court(aliment)} ! La dernière fois c'était ${q(aliment, grammes)}, pareil ? Sinon dis-moi la quantité.",
+        "Ça marche. Comme la dernière fois, ${q(aliment, grammes)} ? Ou donne-moi une autre quantité.",
     )
 
     fun evenements(e: Set<Evenement>): String {
@@ -67,12 +74,14 @@ class Redaction(private val hasard: Random = Random.Default) {
     fun pasEncoreDHabitude() =
         "Je ne connais pas encore tes habitudes 🙂 Dis-moi ce que tu as mangé, je m'en souviendrai."
 
-    fun poidsIncompris(portion: Portion?): String =
-        if (portion != null) "Je n'ai pas saisi le poids 😅 Dis-moi un chiffre en grammes, ou « oui » pour ${portion.libelle} (${g(portion.grammes)})."
-        else "Je n'ai pas saisi le poids 😅 Dis-moi juste un chiffre en grammes, par exemple 100."
+    fun poidsIncompris(aliment: Aliment, portion: Portion?): String {
+        val unite = if (Boissons.estBoisson(aliment)) "en cl, par exemple 33 cl" else "en grammes, par exemple 100"
+        return if (portion != null) "Je n'ai pas saisi la quantité 😅 Dis-moi un chiffre $unite, ou « oui » pour ${portion.libelle} (${q(aliment, portion.grammes)})."
+        else "Je n'ai pas saisi la quantité 😅 Dis-moi juste un chiffre $unite."
+    }
 
     fun glucidesSeuls(aliment: Aliment, grammes: Double, glucides: Int) =
-        "${g(grammes)} de ${court(aliment)}, ça fait environ $glucides g de glucides. " +
+        "${q(aliment, grammes)} de ${court(aliment)}, ça fait environ $glucides g de glucides. " +
             "Renseigne tes réglages PDM et je pourrai te donner une idée d'insuline. 👍"
 
     fun hypo(glycemieMgDl: Int) =
@@ -80,7 +89,7 @@ class Redaction(private val hasard: Random = Random.Default) {
             "Ça va remonter, je garde un œil sur ton capteur. 💙"
 
     fun repas(aliment: Aliment, grammes: Double, glucides: Int, r: ResultatDose.Estimation, bolusMaxU: Double): String {
-        val observation = "${g(grammes)} de ${court(aliment)}, ça fait environ $glucides g de glucides."
+        val observation = "${q(aliment, grammes)} de ${court(aliment)}, ça fait environ $glucides g de glucides."
         if (r.totalU == 0.0 || glucides < PEU_DE_GLUCIDES) return "$observation C'est très peu, pas de quoi t'inquiéter. 👍"
 
         val conseil = if (r.plafonneAuBolusMax) {
@@ -110,6 +119,13 @@ class Redaction(private val hasard: Random = Random.Default) {
     private fun majuscule(s: String) = s.replaceFirstChar { it.uppercase() }
 
     private fun g(grammes: Double) = "${grammes.roundToInt()} g"
+
+    /** Boisson : en cl (1 ml ≈ 1 g, la table Ciqual étant pour 100 g) ; sinon en grammes. */
+    private fun q(aliment: Aliment, grammes: Double): String {
+        if (!Boissons.estBoisson(aliment)) return g(grammes)
+        val cl = (grammes / 10 * 10).roundToInt() / 10.0
+        return (if (cl % 1.0 == 0.0) cl.toInt().toString() else cl.toString().replace('.', ',')) + " cl"
+    }
 
     private fun u(unites: Double): String {
         val arrondi = (unites * 100).roundToInt() / 100.0

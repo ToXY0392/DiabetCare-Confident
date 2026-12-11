@@ -68,6 +68,19 @@ class RepasDaoTest {
     }
 
     @Test
+    fun repasRecents_ignoreLeFuturEtLeTropVieux() = runBlocking {
+        var t = 10L * 24 * 60 * 60 * 1000
+        repo = RepasRepository(db.repasDao()) { t }
+        repo.noter(4004, 45.0, 23)
+        t -= 60 * 60_000L // horloge reculée d'1 h : le repas est « dans le futur »
+        assertEquals(false, repo.repasDepuis(2 * 60 * 60_000L))
+        assertEquals(emptyList<Long>(), repo.horodatagesRecents())
+        t += 2 * 60 * 60_000L
+        assertEquals(true, repo.repasDepuis(2 * 60 * 60_000L))
+        assertEquals(1, repo.horodatagesRecents().size)
+    }
+
+    @Test
     fun migration3vers4_ajouteLaTableRepas() = runBlocking {
         db.close()
         val nom = "migration-3-4-test.db"

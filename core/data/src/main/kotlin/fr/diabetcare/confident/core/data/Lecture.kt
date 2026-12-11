@@ -45,7 +45,7 @@ interface LectureDao {
 class LectureRepository(
     private val dao: LectureDao,
     private val nowEpochMs: () -> Long = System::currentTimeMillis,
-    private val intervalleFraicheurMs: Long = 60_000L,
+    private val intervalleFraicheurMs: Long = 5 * 60_000L, // rythme du G7
 ) {
     /**
      * Fraîcheur réévaluée à chaque nouvelle lecture ET chaque minute : une lecture affichée

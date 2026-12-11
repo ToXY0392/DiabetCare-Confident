@@ -116,7 +116,7 @@
   /* Plein écran : l'app occupe toute la fenêtre, contenu centré dans une colonne. */
   body { padding: 0; display: block; background: var(--papier); }
   .scene { display: block; }
-  .tel { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; }
+  .tel { width: 100vw; height: 100dvh; border-radius: 0; box-shadow: none; overflow: clip; }
   .ilot, .etat { display: none; }
   .barre, .fil, .pied, .vide { padding-left: max(16px, calc((100% - 720px) / 2)); padding-right: max(16px, calc((100% - 720px) / 2)); }
   .barre { height: 60px; border-bottom: 1px solid transparent; transition: border-color .3s; }

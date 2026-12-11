@@ -183,6 +183,12 @@ class AssistantTest {
     }
 
     @Test
+    fun suggestionOnFaitLaFete_reponseSoiree() {
+        val m = assistant().repondre("on fait la fête ce soir", soiree)
+        assertTrue(m, "baisser" in m && "monter" in m)
+    }
+
+    @Test
     fun alcoolSec_rappelHypo() {
         val m = assistant().repondre("4 cl de vodka", soiree)
         assertTrue(m, "alcool peut faire baisser" in m)

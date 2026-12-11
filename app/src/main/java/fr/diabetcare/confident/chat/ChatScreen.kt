@@ -163,7 +163,7 @@ val FLECHES = mapOf("UP" to "↑", "UP_RIGHT" to "↗", "FLAT" to "→", "DOWN_R
 
 private val SUGGESTIONS = listOf(
     Triple("🍟 Paquet de chips", "je calcule les glucides", "je viens de m'envoyer un paquet de chips"),
-    Triple("🍺 Une bière", "et ce que ça change", "une bière"),
+    Triple("🎉 On fait la fête ?", "les bons réflexes", "on fait la fête ce soir"),
     Triple("🔁 Comme d'hab", "ton repas habituel", "comme d'hab"),
     Triple("⚽ Je vais au sport", "le bon réflexe PDM", "je vais au sport"),
 )

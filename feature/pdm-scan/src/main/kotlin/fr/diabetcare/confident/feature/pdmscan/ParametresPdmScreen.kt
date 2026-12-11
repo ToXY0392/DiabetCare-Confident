@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.Checkbox
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -30,8 +29,8 @@ import fr.diabetcare.confident.core.model.ParametresPdm
 import fr.diabetcare.confident.core.model.UniteGlycemie
 
 /**
- * Saisie et validation des réglages Omnipod 5. Chaque champ peut être photographié sur le PDM
- * ou tapé à la main ; l'enregistrement exige que l'utilisateur confirme avoir tout relu.
+ * Réglages Omnipod 5 servant aux conseils de l'assistant. Chaque champ peut être photographié sur le PDM
+ * ou tapé à la main.
  */
 @Composable
 fun ParametresPdmScreen(
@@ -43,18 +42,16 @@ fun ParametresPdmScreen(
     var champEnScan by remember { mutableStateOf<Champ?>(null) }
     var message by remember { mutableStateOf<String?>(null) }
     var erreurs by remember { mutableStateOf(emptyList<String>()) }
-    var relu by remember { mutableStateOf(false) }
 
     champEnScan?.let { champ ->
         return ScanOcrScreen(
             consigne = champ.consigneScan,
             onTexte = { texte ->
                 message = if (formulaire.appliquerScan(champ, texte)) {
-                    "${champ.titre} : valeurs lues. Comparez-les une à une avec le PDM."
+                    "${champ.titre} : valeurs lues."
                 } else {
                     "${champ.titre} : rien de reconnu. Réessayez ou saisissez à la main."
                 }
-                relu = false
                 champEnScan = null
             },
             onAnnuler = { champEnScan = null },
@@ -73,7 +70,7 @@ fun ParametresPdmScreen(
             UniteGlycemie.entries.forEach { u ->
                 FilterChip(
                     selected = formulaire.unite == u,
-                    onClick = { formulaire.changerUnite(u); relu = false },
+                    onClick = { formulaire.changerUnite(u) },
                     label = { Text(if (u == UniteGlycemie.MG_DL) "mg/dL" else "mmol/L") },
                 )
             }
@@ -88,12 +85,11 @@ fun ParametresPdmScreen(
                     TextButton(onClick = { champEnScan = champ }) { Text("Scanner") }
                 }
                 if (champ.parSegment) {
-                    Segments(formulaire, champ) { relu = false }
+                    Segments(formulaire, champ) {}
                 } else {
                     val valeur = if (champ == Champ.DUREE_ACTION) formulaire.dureeAction else formulaire.bolusMax
                     ChampNombre(valeur, champ.titre, Modifier.fillMaxWidth()) {
                         if (champ == Champ.DUREE_ACTION) formulaire.dureeAction = it else formulaire.bolusMax = it
-                        relu = false
                     }
                 }
             }
@@ -103,12 +99,7 @@ fun ParametresPdmScreen(
             erreurs.forEach { Text("• $it", color = MaterialTheme.colorScheme.error) }
         }
 
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Checkbox(checked = relu, onCheckedChange = { relu = it })
-            Text("J'ai comparé chaque valeur à l'écran de mon PDM.")
-        }
         Button(
-            enabled = relu,
             modifier = Modifier.fillMaxWidth(),
             onClick = {
                 when (val r = formulaire.versParametres(System.currentTimeMillis())) {
@@ -116,7 +107,7 @@ fun ParametresPdmScreen(
                     is FormulairePdm.Result.Erreurs -> erreurs = r.messages
                 }
             },
-        ) { Text("Valider et enregistrer") }
+        ) { Text("Enregistrer") }
         OutlinedButton(onClick = onAnnuler, modifier = Modifier.fillMaxWidth()) { Text("Annuler") }
     }
 }

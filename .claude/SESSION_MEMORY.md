@@ -65,3 +65,13 @@
 - Build complet local ~10 min : lancer en arrière-plan.
 - Pas de Python sur le PC ; commit multi-ligne via Bash (heredoc), pas PowerShell.
 - `bin/` (artefacts IDE) ignoré.
+
+## 2026-12-11 — suite (PR #46 à #53 fusionnées)
+- #46 service G7 au premier plan (notif imposée par Android, gardée) ; fraîcheur réévaluée toutes les 5 min.
+- #47 historique repas invisible (« comme la dernière fois », « comme d'hab ») — JAMAIS d'écran journal.
+- #48 mémoire bornée : repas 90 j (dernier par aliment gardé), lectures 30 j.
+- #49 rappels avant heures de repas apprises (≥3 jours, 15 min avant, 1 par créneau, interrupteur accueil).
+- #50/#51 alcools Ciqual + alias cocktails, boissons en cl ; #52 sport = « mode Activité » seulement, sans mémoire.
+- #53 alertes G7 : ↓ et ≤90 / ↑ et ≥250, 1 par épisode, rien sous 70 (Dexcom). À valider sur vrai téléphone.
+- Règles user : pas de journal, pas anxiogène, l'assistant ne parle pas s'il n'est pas sollicité (sauf rappels repas/alertes).
+- Suite : LLM local pour le ton (#28/#34), puis voix (#30). Pas encore testé : vrai G7, OCR Omnipod réel.

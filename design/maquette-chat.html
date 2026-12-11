@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiabetCare — maquette</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papier: #fbfbfa; --encre: #1a1c1e; --graphite: #6e7378; --pale: #9aa0a5; --brume: #eef0f1; --filet: #e3e5e7;
+    --glacier: #2f6f73; --zone: rgba(47,111,115,.07); --verre: rgba(251,251,250,.86);
+  }
+  .sombre {
+    --papier: #17191b; --encre: #e6e8ea; --graphite: #9ba1a6; --pale: #6c7277; --brume: #26292c; --filet: #2e3236;
+    --glacier: #6fb3b5; --zone: rgba(111,179,181,.09); --verre: rgba(23,25,27,.86);
+  }
+  * { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+  body { min-height: 100vh; background: #dfe2e4; display: grid; place-items: center; padding: 28px;
+         font-family: "Geist", "Segoe UI Variable Text", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  svg.i { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--glacier); outline-offset: 2px; border-radius: 10px; }
+
+  .scene { display: flex; gap: 64px; align-items: center; }
+  .notes { width: 230px; color: #3c4044; font-size: 13.5px; line-height: 1.6; }
+  .notes p + p { margin-top: 10px; }
+  .notes .essai { display: block; margin-top: 6px; color: #1a1c1e; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: #b9bec2; }
+
+  .tel { width: 384px; height: 820px; border-radius: 54px; background: var(--papier); color: var(--encre); position: relative;
+         overflow: hidden; display: flex; flex-direction: column; transition: background .4s, color .4s;
+         box-shadow: 0 0 0 9px #1c1d1f, 0 0 0 10px #3a3c3f, 0 40px 80px -20px rgba(20,24,28,.35); }
+  .ilot { position: absolute; z-index: 9; top: 12px; left: 50%; translate: -50% 0; width: 112px; height: 32px; border-radius: 20px; background: #000; }
+  .etat { height: 50px; flex: none; display: flex; justify-content: space-between; align-items: center; padding: 8px 34px 0;
+          font-size: 15px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+  .barre { height: 48px; flex: none; display: flex; align-items: center; padding: 0 12px; gap: 2px; }
+  .bt { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; color: var(--encre); }
+  .bt:hover { background: var(--brume); }
+  .nom { flex: 1; font-size: 16.5px; font-weight: 500; letter-spacing: -.01em; padding-left: 6px; }
+  .pastille { display: flex; align-items: baseline; gap: 5px; padding: 6px 12px; border-radius: 999px; background: var(--brume);
+              font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; transition: background .3s; }
+  .pastille::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--glacier); align-self: center; }
+  .pastille small { color: var(--graphite); font-size: 11.5px; }
+  .pastille.neuf { background: var(--zone); }
+
+
+
+  /* Accueil : un mot, et des façons d'ouvrir la conversation. */
+  .vide { position: absolute; z-index: 1; inset: 98px 0 150px; padding: 0 24px; display: flex; flex-direction: column;
+          justify-content: center; transition: opacity .3s; }
+  .vide h1 { font-size: 30px; font-weight: 500; letter-spacing: -.025em; padding-left: 4px; }
+  .enconv .vide { opacity: 0; pointer-events: none; }
+  .idees { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+  .idees button { text-align: left; padding: 14px 14px 13px; border-radius: 18px; background: var(--brume); line-height: 1.3;
+                  transition: background .15s, scale .15s; }
+  .idees button:hover { background: var(--filet); }
+  .idees button:active { scale: .98; }
+  .idees .emo { display: block; font-size: 20px; line-height: 1; margin-bottom: 12px; }
+  .idees b { display: block; font-size: 15px; font-weight: 500; }
+  .idees span { font-size: 13px; color: var(--graphite); }
+
+  .fil { flex: 1; overflow-y: auto; padding: 6px 24px 18px; display: flex; flex-direction: column; gap: 26px; scrollbar-width: none; }
+  .fil::-webkit-scrollbar { display: none; }
+  .moi { align-self: flex-end; max-width: 82%; background: var(--brume); padding: 10px 16px; border-radius: 20px;
+         font-size: 16px; line-height: 1.45; }
+  .ia { font-size: 16px; line-height: 1.6; letter-spacing: -.003em; }
+  .ia p + p { margin-top: 10px; }
+  .ia b { font-weight: 600; }
+  .nouveau { animation: entre .28s ease-out; }
+  @keyframes entre { from { opacity: 0; translate: 0 6px; } }
+
+  .chiffres { display: flex; gap: 28px; margin: 16px 0 6px; padding: 14px 0 2px; border-top: 1px solid var(--filet); }
+  .chiffres div { display: flex; flex-direction: column; gap: 2px; }
+  .chiffres span { font-size: 12.5px; color: var(--graphite); }
+  .chiffres strong { font-size: 26px; font-weight: 400; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .chiffres .principal strong { font-size: 34px; font-weight: 500; color: var(--encre); }
+
+  .outils { display: flex; gap: 2px; margin: 10px 0 0 -8px; color: var(--pale); }
+  .outils button { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; }
+  .outils button:hover { background: var(--brume); color: var(--encre); }
+  .outils svg.i { width: 17px; height: 17px; }
+
+  .reponses { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+  .reponses button { padding: 8px 14px; border-radius: 999px; background: var(--brume); font-size: 14.5px; transition: background .15s; }
+  .reponses button:hover { background: var(--filet); }
+
+  .reflexion { display: flex; gap: 5px; padding: 8px 0; }
+  .reflexion i { width: 6px; height: 6px; border-radius: 50%; background: var(--graphite); animation: onde 1.1s ease-in-out infinite; }
+  .reflexion i:nth-child(2) { animation-delay: .14s } .reflexion i:nth-child(3) { animation-delay: .28s }
+  @keyframes onde { 0%, 70%, 100% { opacity: .25; } 35% { opacity: 1; } }
+
+  .pied { flex: none; padding: 0 14px 12px; }
+
+  .saisie { display: flex; align-items: flex-end; gap: 4px; padding: 6px; border-radius: 28px; background: var(--papier);
+            border: 1px solid var(--filet); box-shadow: 0 1px 2px rgba(20,24,28,.04), 0 8px 24px -12px rgba(20,24,28,.18); }
+  .sombre .saisie { background: var(--brume); border-color: transparent; }
+  .saisie input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--encre); font: inherit;
+                  font-size: 16px; padding: 9px 4px; }
+  .saisie input::placeholder { color: var(--pale); }
+  .rond { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; color: var(--graphite); flex: none; }
+  .rond:hover { color: var(--encre); }
+  .envoi { background: var(--encre); color: var(--papier); transition: opacity .2s; }
+  .envoi:hover { color: var(--papier); }
+  .envoi:disabled { opacity: .18; cursor: default; }
+  .envoi svg.i { stroke-width: 2.2; width: 18px; height: 18px; }
+  .mention { text-align: center; font-size: 11.5px; color: var(--pale); padding-top: 9px; }
+
+  .volet { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+  .volet .fond { position: absolute; inset: 0; background: rgba(10,12,14,.32); opacity: 0; transition: opacity .3s; }
+  .volet .tiroir { position: absolute; inset: 0 auto 0 0; width: 84%; background: var(--papier); padding: 64px 14px 22px;
+                   display: flex; flex-direction: column; translate: -100% 0; transition: translate .34s cubic-bezier(.25,.8,.25,1); }
+  .volet.ouvert { pointer-events: auto; } .volet.ouvert .fond { opacity: 1; } .volet.ouvert .tiroir { translate: 0 0; }
+  .lien { display: flex; align-items: center; gap: 14px; padding: 12px 12px; border-radius: 12px; font-size: 15.5px; width: 100%; text-align: left; }
+  .lien:hover { background: var(--brume); }
+  .lien svg.i { color: var(--graphite); }
+  .lien .fin { margin-left: auto; font-size: 13.5px; color: var(--graphite); }
+  .lien .fin.vivant { color: var(--glacier); }
+  .sep { height: 1px; background: var(--filet); margin: 10px 12px; }
+  .inter { margin-left: auto; width: 38px; height: 22px; border-radius: 999px; background: var(--encre); position: relative; transition: background .2s; flex: none; }
+  .inter::after { content: ""; position: absolute; top: 3px; left: 19px; width: 16px; height: 16px; border-radius: 50%; background: var(--papier); transition: left .2s; }
+  .inter.non { background: var(--filet); } .inter.non::after { left: 3px; }
+  .bas-tiroir { margin-top: auto; padding: 0 12px; font-size: 12.5px; line-height: 1.5; color: var(--pale); }
+
+  .notif { position: absolute; z-index: 8; top: 56px; left: 10px; right: 10px; display: flex; gap: 12px; padding: 13px 14px;
+           border-radius: 22px; background: var(--verre); backdrop-filter: blur(24px) saturate(1.4);
+           box-shadow: 0 12px 40px -8px rgba(10,12,14,.28); translate: 0 -170%; transition: translate .5s cubic-bezier(.2,.9,.25,1.05); cursor: pointer; }
+  .notif.vue { translate: 0 0; }
+  .notif .ic { width: 38px; height: 38px; border-radius: 10px; background: var(--encre); color: var(--papier); display: grid; place-items: center; flex: none; }
+  .notif .tete { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 600; }
+  .notif .tete span { font-weight: 400; color: var(--graphite); font-size: 12.5px; }
+  .notif p { font-size: 14px; line-height: 1.4; margin-top: 2px; }
+
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="notes">
+    <p>Maquette interactive, valeurs fictives.</p>
+    <p>Touche une suggestion, ou écris par exemple « des chips », puis « 150 ».</p>
+    <p>
+      <button class="essai" id="voirRappel">Simuler le rappel de repas</button>
+      <button class="essai" id="voirAlerte">Simuler une baisse rapide</button>
+      <button class="essai" id="basculer">Passer en mode sombre</button>
+    </p>
+  </div>
+
+  <div class="tel" id="tel">
+    <div class="ilot"></div>
+    <div class="etat"><span id="heure">21:42</span><span>100 %</span></div>
+
+    <div class="barre">
+      <button class="bt" id="ouvrir" aria-label="Menu"><svg class="i" viewBox="0 0 24 24"><path d="M4 9h16M4 15h10"/></svg></button>
+      <div class="nom">DiabetCare</div>
+      <div class="pastille" id="pastille"><span id="pVal">112</span><span id="pTend">→</span><small>mg/dL</small></div>
+      <button class="bt" id="nouvelle" aria-label="Nouvelle conversation"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h8"/><path d="M16.4 3.6a2 2 0 0 1 2.9 2.9L7.5 18.3 4 19.5l1.2-3.5z"/></svg></button>
+    </div>
+
+    <section class="vide" aria-label="Nouvelle conversation">
+      <h1 id="salut">Bonsoir.</h1>
+      <div class="idees" id="idees"></div>
+    </section>
+
+    <div class="fil" id="fil"></div>
+
+    <div class="pied">
+      <form class="saisie" id="form">
+        <button type="button" class="rond" aria-label="Ajouter une photo du repas"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <input id="champ" placeholder="Écris un message" autocomplete="off" aria-label="Message">
+        <button type="button" class="rond" aria-label="Parler"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+        <button class="rond envoi" id="envoi" aria-label="Envoyer" disabled><svg class="i" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+    </div>
+
+    <div class="notif" id="notif" role="status">
+      <div class="ic"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></div>
+      <div style="flex:1"><div class="tete">DiabetCare<span>maintenant</span></div><p id="notifTxt"></p></div>
+    </div>
+
+    <div class="volet" id="volet">
+      <div class="fond" id="fond"></div>
+      <nav class="tiroir" aria-label="Menu">
+        <button class="lien" id="nouvelle2"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h8"/><path d="M16.4 3.6a2 2 0 0 1 2.9 2.9L7.5 18.3 4 19.5l1.2-3.5z"/></svg>Nouvelle conversation</button>
+        <div class="sep"></div>
+        <button class="lien"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Mes réglages PDM</button>
+        <button class="lien" id="rappels"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg>Rappels de repas<span class="inter" id="inter"></span></button>
+        <div class="sep"></div>
+        <button class="lien"><svg class="i" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>Capteur G7<span class="fin vivant">reçoit</span></button>
+        <button class="lien"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Mes données<span class="fin">sur ce téléphone</span></button>
+        <p class="bas-tiroir">Usage personnel. Non certifié comme dispositif médical.</p>
+      </nav>
+    </div>
+  </div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const tel = $('tel'), fil = $('fil'), champ = $('champ');
+const pause = ms => new Promise(r => setTimeout(r, ms));
+const fmt = n => String(Math.round(n * 100) / 100).replace('.', ',');
+
+// ---- Fausse G7 : 36 points (3 h, un toutes les 5 min), accélérée à un point toutes les 5 s.
+let serie = [];
+{ let v = 148; for (let k = 0; k < 36; k++) { v += Math.sin(k / 5) * 4 - 1.2 + (Math.random() - .5) * 3; serie.push(Math.round(v)); } }
+serie[serie.length - 1] = 112;
+const tendanceDe = () => { const d = serie.at(-1) - serie.at(-3); return d > 6 ? '↗' : d < -6 ? '↘' : '→'; };
+
+function afficherGlycemie() {
+  $('pVal').textContent = serie.at(-1); $('pTend').textContent = tendanceDe();
+}
+
+setInterval(() => {
+  const dernier = serie.at(-1);
+  serie.push(Math.max(80, Math.min(175, Math.round(dernier + (Math.random() - .52) * 7))));
+  serie.shift();
+  afficherGlycemie();
+  $('pastille').classList.add('neuf'); setTimeout(() => $('pastille').classList.remove('neuf'), 900);
+}, 5000);
+
+// ---- Conversation (données de démonstration, ratio fictif 12 g/U).
+const ALIMENTS = {
+  chips: { nom: 'chips', g100: 51, portions: [['Petit paquet', 45], ['Grand paquet', 150]], cl: false },
+  biere: { nom: 'bière', g100: 3.1, portions: [['Un demi', 250], ['Une pinte', 500]], cl: true, alcool: true },
+  pain:  { nom: 'pain', g100: 55, portions: [['Une tranche', 40], ['Un quart de baguette', 60]], cl: false },
+  biscuits: { nom: 'biscuits', g100: 68, portions: [['Deux biscuits', 25], ['Une poignée', 50]], cl: false },
+  fruit: { nom: 'pomme', g100: 11.6, portions: [['Une petite', 120], ['Une grosse', 200]], cl: false },
+  pates: { nom: 'pâtes cuites', g100: 28, portions: [['Une assiette', 250], ['Une grosse assiette', 350]], cl: false },
+  pizza: { nom: 'pizza', g100: 30, portions: [['Une demi-pizza', 200], ['Une pizza entière', 400]], cl: false },
+  sandwich: { nom: 'sandwich', g100: 34, portions: [['Un demi', 150], ['Un entier', 300]], cl: false },
+};
+const IDEES = [
+  ['🍪', 'Grignotage', 'un petit creux', 'grignotage'],
+  ['🍽️', 'Repas', 'je passe à table', 'repas'],
+  ['🥂', 'On fait la fête ?', 'les bons réflexes', 'on fait la fête ce soir'],
+  ['🏃', 'Je vais au sport', 'avant de partir', 'je vais au sport'],
+];
+const qte = (a, g) => a.cl ? `${Math.round(g / 10)} cl` : `${Math.round(g)} g`;
+let attente = null, occupe = false;
+
+function accueil() {
+  tel.classList.remove('enconv');
+  fil.innerHTML = ''; attente = null;
+  const h = new Date().getHours();
+  $('salut').textContent = (h < 6 ? 'Bonne nuit' : h < 18 ? 'Bonjour' : 'Bonsoir') + '.';
+  const z = $('idees'); z.innerHTML = '';
+  IDEES.forEach(([e, t, s, m]) => {
+    const b = document.createElement('button');
+    b.innerHTML = `<span class="emo" aria-hidden="true">${e}</span><b>${t}</b><span>${s}</span>`;
+    b.onclick = () => envoyer(m);
+    z.appendChild(b);
+  });
+}
+
+function moi(t) {
+  tel.classList.add('enconv');
+  fil.querySelectorAll('.reponses').forEach(r => r.remove());
+  const d = document.createElement('div'); d.className = 'moi nouveau'; d.textContent = t;
+  fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
+}
+
+async function ia(paragraphes, { chiffres, reponses } = {}) {
+  occupe = true; maj();
+  const d = document.createElement('div'); d.className = 'ia nouveau';
+  d.innerHTML = '<div class="reflexion"><i></i><i></i><i></i></div>';
+  fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
+  await pause(600 + Math.random() * 400);
+  d.innerHTML = '';
+  for (const [k, texte] of paragraphes.entries()) {
+    const p = document.createElement('p'); d.appendChild(p);
+    for (const m of texte.split(/(<b>.*?<\/b>|\s+)/).filter(Boolean)) {
+      p.innerHTML += m; fil.scrollTop = fil.scrollHeight;
+      if (m.trim()) await pause(20);
+    }
+    if (k === 0 && chiffres) { d.insertAdjacentHTML('beforeend', chiffres); await pause(100); }
+  }
+  d.insertAdjacentHTML('beforeend', `<div class="outils">
+    <button aria-label="Copier"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2.5"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button>
+    <button aria-label="Écouter"><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6.5 9H3.5v6h3L11 19z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button></div>`);
+  if (reponses) {
+    const r = document.createElement('div'); r.className = 'reponses';
+    reponses.forEach(([label, m]) => { const b = document.createElement('button'); b.textContent = label; b.onclick = () => envoyer(m); r.appendChild(b); });
+    d.appendChild(r);
+  }
+  fil.scrollTop = fil.scrollHeight;
+  occupe = false; maj();
+}
+
+function bilan(a, g) {
+  const glu = Math.round(a.g100 * g / 100);
+  const u = Math.floor(glu / 12 / 0.05) * 0.05;
+  const alcool = a.alcool ? ["L'alcool peut faire baisser la glycémie, et une boisson sucrée la faire monter. Garde ça en tête, simplement."] : [];
+  if (glu < 5) return ia([`${qte(a, g)} de ${a.nom}, c'est à peine <b>${glu} g de glucides</b>. Rien à prévoir côté insuline.`, ...alcool]);
+  const chiffres = `<div class="chiffres">
+      <div class="principal"><span>Insuline repas</span><strong>${fmt(u)} U</strong></div>
+      <div><span>Glucides</span><strong>${glu} g</strong></div>
+      <div><span>Glycémie</span><strong>${serie.at(-1)} ${tendanceDe()}</strong></div></div>`;
+  const rassure = u >= 5 ? ["Ça peut sembler beaucoup : c'est cohérent pour cette quantité."] : [];
+  return ia([`${qte(a, g)} de ${a.nom}, ça fait environ <b>${glu} g de glucides</b>. Ton PDM devrait te proposer autour de <b>${fmt(u)} U</b>.`, ...rassure, ...alcool], { chiffres });
+}
+
+async function traiter(m) {
+  const t = m.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+  const n = t.match(/(\d+(?:[.,]\d+)?)\s*(cl|g)?/);
+  const g = n ? parseFloat(n[1].replace(',', '.')) * (n[2] === 'cl' ? 10 : 1) : null;
+  if (attente) {
+    const a = attente, p = a.portions.find(([l]) => t.includes(l.toLowerCase().split(' ').pop()));
+    const q = g ?? (p && p[1]);
+    if (q == null) return ia([`Je n'ai pas saisi la quantité. Donne-moi un chiffre${a.cl ? ' en cl' : ' en grammes'}.`]);
+    attente = null; return bilan(a, q);
+  }
+  if (/foot|sport|muscu|courir|salle|velo/.test(t)) return ia(['Bonne séance. Pense à activer le <b>mode Activité</b> de ton PDM avant de partir.']);
+  if (/comme d.?hab/.test(t)) return bilan(ALIMENTS.chips, 150);
+  if (/^grignot/.test(t)) return ia(['Tu grignotes quoi ?'],
+    { reponses: [['Chips', 'des chips'], ['Biscuits', 'des biscuits'], ['Un fruit', 'un fruit'], ["Comme d'habitude", "comme d'hab"]] });
+  if (/^repas/.test(t)) return ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."],
+    { reponses: [['Pâtes', 'des pâtes'], ['Pizza', 'une pizza'], ['Sandwich', 'un sandwich']] });
+  if (/fete|soiree|sors/.test(t)) return ia(
+    ["Bonne soirée.", "L'alcool peut faire baisser la glycémie, et les boissons sucrées la faire monter. Dis-moi ce que tu prends au fil de la soirée, je fais les calculs."],
+    { reponses: [['Une pinte', 'une pinte'], ['Un paquet de chips', 'un paquet de chips']] });
+  const cle = /chips/.test(t) ? 'chips' : /biere|pinte|demi/.test(t) ? 'biere' : /pain|baguette/.test(t) ? 'pain'
+    : /biscuit/.test(t) ? 'biscuits' : /fruit|pomme/.test(t) ? 'fruit' : /pates/.test(t) ? 'pates'
+    : /pizza/.test(t) ? 'pizza' : /sandwich/.test(t) ? 'sandwich' : null;
+  if (!cle) return ia(["Je ne le trouve pas. Dans cette maquette, essaie chips, biscuits, pâtes, pizza, sandwich ou bière."]);
+  const a = ALIMENTS[cle];
+  if (/pinte/.test(t)) return bilan(a, 500);
+  if (g) return bilan(a, g);
+  attente = a;
+  const [p1, p2] = a.portions;
+  return ia([a.cl
+      ? `Tu en as bu combien ? ${p1[0]}, c'est <b>${qte(a, p1[1])}</b> ; ${p2[0].toLowerCase()}, <b>${qte(a, p2[1])}</b>.`
+      : `Ça pesait combien ? ${p1[0]}, c'est souvent <b>${qte(a, p1[1])}</b> ; ${p2[0].toLowerCase()}, <b>${qte(a, p2[1])}</b>.`],
+    { reponses: a.portions.map(([l, q]) => [`${l}, ${qte(a, q)}`, qte(a, q)]) });
+}
+
+async function envoyer(m) {
+  if (occupe || !m.trim()) return;
+  moi(m.trim()); champ.value = ''; maj();
+  await traiter(m);
+}
+const maj = () => { $('envoi').disabled = occupe || !champ.value.trim(); };
+
+$('form').onsubmit = e => { e.preventDefault(); envoyer(champ.value); };
+champ.oninput = maj;
+$('ouvrir').onclick = () => $('volet').classList.add('ouvert');
+$('fond').onclick = () => $('volet').classList.remove('ouvert');
+$('nouvelle').onclick = accueil;
+$('nouvelle2').onclick = () => { $('volet').classList.remove('ouvert'); accueil(); };
+$('rappels').onclick = () => $('inter').classList.toggle('non');
+$('basculer').onclick = () => { tel.classList.toggle('sombre'); $('basculer').textContent = tel.classList.contains('sombre') ? 'Passer en mode clair' : 'Passer en mode sombre'; };
+
+function notifier(txt) {
+  $('notifTxt').textContent = txt; $('notif').classList.add('vue');
+  clearTimeout(notifier.t); notifier.t = setTimeout(() => $('notif').classList.remove('vue'), 4500);
+}
+$('notif').onclick = () => $('notif').classList.remove('vue');
+$('voirRappel').onclick = () => notifier("C'est bientôt l'heure du repas. Tu prévois quoi ?");
+$('voirAlerte').onclick = () => notifier('Ça baisse vite (84 ↓). Un sucre maintenant, et c\'est réglé.');
+setInterval(() => { const d = new Date(); $('heure').textContent = `${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`; }, 1000);
+
+afficherGlycemie();
+accueil();
+</script>
+</body>
+</html>

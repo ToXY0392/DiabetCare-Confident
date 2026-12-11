@@ -28,7 +28,8 @@
 - Phase 4 : calculateur de dose déterministe, couverture 100 % `feature/dose`.
 - Dette phase 2 : écoute G7 vivante seulement avec le processus → service au premier plan à prévoir.
   Fraîcheur (`stale`) évaluée à l'émission seulement : ne bascule pas « ancienne » écran ouvert.
-- Dette UI : la barre d'état chevauche les titres (insets non gérés) ; texte de la case de consentement non cliquable.
+- Dette UI : texte de la case de consentement non cliquable (seule la case l'est).
+  Insets réglés une fois pour tous les écrans : `safeDrawingPadding()` dans MainActivity.
 
 ## Décisions
 - Avertissements : « usage personnel, non certifié dispositif médical » (point ouvert 5 tranché provisoirement).

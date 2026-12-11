@@ -3,7 +3,9 @@ package fr.diabetcare.confident
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.activity.compose.BackHandler
@@ -29,7 +31,8 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             MaterialTheme {
-                Surface(Modifier.fillMaxSize()) {
+                // safeDrawingPadding : rien sous la barre d'état, la barre de navigation ni le clavier.
+                Surface(Modifier.fillMaxSize()) { Box(Modifier.safeDrawingPadding()) {
                     val vm: OnboardingViewModel = hiltViewModel()
                     val etat by vm.etat.collectAsState()
                     var ecranPdm by rememberSaveable { mutableStateOf(false) }
@@ -42,7 +45,7 @@ class MainActivity : ComponentActivity() {
                             HomeScreen(hiltViewModel(), onParametresPdm = { ecranPdm = true })
                         }
                     }
-                }
+                } }
             }
         }
     }

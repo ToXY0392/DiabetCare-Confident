@@ -129,6 +129,11 @@
   .pied { position: absolute; left: 0; right: 0; bottom: 0; transition: bottom .45s cubic-bezier(.25,.8,.25,1); }
   .fil { padding-bottom: 120px; }
   .notes { display: none; }
+  /* Photo fictive : une vignette illustrée, jamais une vraie photo. */
+  .moi.photo { flex: none; width: 168px; height: 126px; padding: 0; border-radius: 20px; overflow: hidden;
+               background: radial-gradient(60% 50% at 50% 55%, #f3c46b, #e2a043 60%, transparent 62%),
+                           radial-gradient(30% 22% at 35% 40%, #f7d68c, transparent 70%),
+                           linear-gradient(160deg, #d9dfe3, #b9c3c9); }
   /* Sur ordinateur : l'app dans un smartphone, écran rempli bord à bord, taille au choix. */
   @media (min-width: 640px) {
     body { display: grid; place-items: center; min-height: 100dvh; background: #dfe2e4; padding: 20px; }
@@ -238,7 +243,7 @@
 
     <div class="pied">
       <form class="saisie" id="form">
-        <button type="button" class="rond" aria-label="Ajouter une photo du repas"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <button type="button" class="rond" id="photo" aria-label="Ajouter une photo du repas"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
         <input id="champ" placeholder="Écris un message" autocomplete="off" aria-label="Message">
         <button type="button" class="rond" aria-label="Parler"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
         <button class="rond principal-bt" id="envoi" aria-label="Conversation vocale">
@@ -377,6 +382,11 @@ async function traiter(m) {
   const t = m.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   const n = t.match(/(\d+(?:[.,]\d+)?)\s*(cl|g)?/);
   const g = n ? parseFloat(n[1].replace(',', '.')) * (n[2] === 'cl' ? 10 : 1) : null;
+  if (proposition) {
+    const { a, q } = proposition; proposition = null;
+    if (/^(oui|ouais|exact|c.?est (bien )?ca|yes)/.test(t)) return bilan(a, q);
+    if (g && !/[a-z]{3}/.test(t.replace(/\b(cl|g|grammes?)\b/g, ''))) return bilan(a, g);
+  }
   if (attente) {
     const a = attente, p = a.portions.find(([l]) => t.includes(l.toLowerCase().split(' ').pop()));
     const q = g ?? (p && p[1]);
@@ -411,6 +421,19 @@ async function traiter(m) {
     { reponses: a.portions.map(([l, q]) => [`${l}, ${qte(a, q)}`, qte(a, q)]) });
 }
 
+/* Photo (fictive) : l'analyseur propose, l'utilisateur confirme ou corrige. */
+async function photo() {
+  if (occupe) return;
+  tel.classList.add('enconv'); attente = null;
+  fil.querySelectorAll('.reponses').forEach(r => r.remove());
+  const d = document.createElement('div'); d.className = 'moi photo nouveau';
+  d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Photo envoyée (fictive)');
+  fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
+  proposition = { a: ALIMENTS.chips, q: 45 };
+  await ia(["On dirait <b>des chips</b>, un petit paquet d'environ <b>45&nbsp;g</b>. C'est bien ça ?"]);
+}
+let proposition = null;
+
 async function envoyer(m) {
   if (occupe || !m.trim()) return;
   moi(m.trim()); champ.value = ''; maj();
@@ -426,6 +449,7 @@ const maj = () => {
 
 $('form').onsubmit = e => { e.preventDefault(); envoyer(champ.value); };
 champ.oninput = maj;
+$('photo').onclick = photo;
 $('ouvrir').onclick = () => $('volet').classList.add('ouvert');
 $('fond').onclick = () => $('volet').classList.remove('ouvert');
 $('nouvelle').onclick = accueil;

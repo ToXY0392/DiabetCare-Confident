@@ -121,21 +121,29 @@
   .barre, .fil, .pied, .vide { padding-left: max(16px, calc((100% - 720px) / 2)); padding-right: max(16px, calc((100% - 720px) / 2)); }
   .barre { height: 60px; border-bottom: 1px solid transparent; transition: border-color .3s; }
   .enconv .barre { border-bottom-color: var(--brume); }
-  .nom { text-align: center; padding-left: 0; position: absolute; left: 0; right: 0; pointer-events: none; }
-  .barre > :not(.nom) { position: relative; }
-  .barre .pastille { margin-left: auto; }
-  .vide { inset: 60px 0 0; padding-bottom: 130px; }
+  .nom { display: none; }
+  .barre { justify-content: space-between; }
+  .barre .pastille { position: absolute; left: 50%; translate: -50% 0; }
+  .vide { inset: 60px 0 0; padding-bottom: 180px; }
   /* Accueil : la saisie se pose juste sous les suggestions, puis descend quand la conversation commence. */
   .pied { position: absolute; left: 0; right: 0; bottom: 0; transition: bottom .45s cubic-bezier(.25,.8,.25,1); }
-  .tel:not(.enconv) .pied { bottom: calc(50% - 250px); }
+  .tel:not(.enconv) .pied { bottom: calc(50% - 270px); }
   .fil { padding-bottom: 120px; }
-  .notes { position: fixed; z-index: 20; left: 20px; bottom: 16px; width: 210px; font-size: 12px; opacity: .55; }
-  .notes:hover { opacity: 1; }
-  @media (max-width: 1100px) { .notes { display: none; } }
+  .notes { display: none; }
+  /* Sur ordinateur : l'app dans un smartphone, écran rempli bord à bord, taille au choix. */
+  @media (min-width: 640px) {
+    body { display: grid; place-items: center; min-height: 100dvh; background: #dfe2e4; padding: 20px; }
+    .scene { display: flex; gap: 64px; align-items: center; }
+    .notes { display: block; position: static; width: 220px; font-size: 13px; opacity: 1; }
+    .tel { width: var(--w, 393px); height: min(var(--h, 852px), calc(100dvh - 40px)); border-radius: 50px;
+           box-shadow: 0 0 0 9px #1c1d1f, 0 0 0 10px #3a3c3f, 0 40px 80px -20px rgba(20,24,28,.35);
+           transition: width .35s, height .35s, background .4s, color .4s; }
+    .ilot, .etat { display: flex; }
+    .vide { inset: 110px 0 0; }
+  }
+  @media (min-width: 640px) and (max-width: 900px) { .notes { display: none; } }
   .tel .notif { top: 12px; left: 50%; right: auto; width: min(420px, calc(100% - 20px)); translate: -50% calc(-100% - 64px); }
   .tel .notif.vue { translate: -50% 0; }
-  @media (max-width: 560px) { .nom { position: static; text-align: left; padding-left: 4px; } .barre .pastille { margin-left: 0; } }
-
   .saisie { display: flex; align-items: center; gap: 2px; height: 62px; padding: 0 8px 0 10px; border-radius: 32px;
             background: #fff; box-shadow: 0 1px 3px rgba(20,24,28,.06), 0 14px 34px -14px rgba(20,24,28,.28);
             transition: box-shadow .2s; }
@@ -193,6 +201,18 @@
       <button class="essai" id="voirAlerte">Simuler une baisse rapide</button>
       <button class="essai" id="basculer">Passer en mode sombre</button>
     </p>
+    <p class="tailles">
+      <button class="essai" data-t="375x667">Petit · 375×667</button>
+      <button class="essai" data-t="393x852">Standard · 393×852</button>
+      <button class="essai" data-t="412x915">Android · 412×915</button>
+      <button class="essai" data-t="430x932">Grand · 430×932</button>
+    </p>
+    <script>
+      document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => {
+        const [w, h] = b.dataset.t.split('x');
+        const t = document.getElementById('tel'); t.style.setProperty('--w', w + 'px'); t.style.setProperty('--h', h + 'px');
+      });
+    </script>
   </div>
 
   <div class="tel" id="tel">

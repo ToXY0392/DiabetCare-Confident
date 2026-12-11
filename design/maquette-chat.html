@@ -385,10 +385,9 @@ async function traiter(m) {
   }
   if (/foot|sport|muscu|courir|salle|velo/.test(t)) return ia(['Bonne séance. Pense à activer le <b>mode Activité</b> de ton PDM avant de partir.']);
   if (/comme d.?hab/.test(t)) return bilan(ALIMENTS.chips, 150);
-  if (/^grignot/.test(t)) return ia(['Tu grignotes quoi ?'],
-    { reponses: [['Chips', 'des chips'], ['Biscuits', 'des biscuits'], ['Un fruit', 'un fruit'], ["Comme d'habitude", "comme d'hab"]] });
-  if (/^repas/.test(t)) return ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."],
-    { reponses: [['Pâtes', 'des pâtes'], ['Pizza', 'une pizza'], ['Sandwich', 'un sandwich']] });
+  // Pas de réponses suggérées : elles viendront plus tard, apprises des habitudes de l'utilisateur.
+  if (/^grignot/.test(t)) return ia(['Tu grignotes quoi ?']);
+  if (/^repas/.test(t)) return ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."]);
   if (/fete|soiree|sors/.test(t)) return ia(
     ["Bonne soirée.", "L'alcool peut faire baisser la glycémie, et les boissons sucrées la faire monter. Dis-moi ce que tu prends au fil de la soirée, je fais les calculs."],
     { reponses: [['Une pinte', 'une pinte'], ['Un paquet de chips', 'un paquet de chips']] });

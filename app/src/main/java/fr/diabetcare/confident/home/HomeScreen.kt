@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -42,7 +43,7 @@ private val FLECHES = mapOf(
 )
 
 @Composable
-fun HomeScreen(vm: HomeViewModel) {
+fun HomeScreen(vm: HomeViewModel, onParametresPdm: () -> Unit) {
     val context = LocalContext.current
     val app = context.applicationContext as DiabetCareApp
     var permission by remember { mutableStateOf(CompanionSensorLink.hasConnectPermission(context)) }
@@ -62,6 +63,7 @@ fun HomeScreen(vm: HomeViewModel) {
         } else {
             LectureCourante(lecture)
         }
+        OutlinedButton(onClick = onParametresPdm) { Text("Paramètres du PDM") }
     }
 }
 

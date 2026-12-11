@@ -11,6 +11,7 @@ import dagger.hilt.components.SingletonComponent
 import fr.diabetcare.confident.core.data.AppDatabase
 import fr.diabetcare.confident.core.data.ConsentementRepository
 import fr.diabetcare.confident.core.data.LectureRepository
+import fr.diabetcare.confident.core.data.ParametresPdmRepository
 import fr.diabetcare.confident.core.security.DatabaseKeyManager
 import fr.diabetcare.confident.feature.cgmbridge.G7CompanionListener
 import javax.inject.Inject
@@ -50,4 +51,7 @@ object DataModule {
 
     @Provides
     fun lectureRepository(db: AppDatabase) = LectureRepository(db.lectureDao())
+
+    @Provides
+    fun parametresPdmRepository(db: AppDatabase) = ParametresPdmRepository(db.parametresPdmDao())
 }

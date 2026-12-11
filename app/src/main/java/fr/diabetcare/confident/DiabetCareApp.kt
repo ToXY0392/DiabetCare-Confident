@@ -14,6 +14,7 @@ import fr.diabetcare.confident.core.data.LectureRepository
 import fr.diabetcare.confident.core.data.ParametresPdmRepository
 import fr.diabetcare.confident.core.security.DatabaseKeyManager
 import fr.diabetcare.confident.feature.cgmbridge.G7CompanionListener
+import fr.diabetcare.confident.feature.meal.BaseAliments
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlinx.coroutines.CoroutineScope
@@ -54,4 +55,10 @@ object DataModule {
 
     @Provides
     fun parametresPdmRepository(db: AppDatabase) = ParametresPdmRepository(db.parametresPdmDao())
+
+    /** Table Ciqual embarquée (~190 Ko), chargée une fois. */
+    @Provides
+    @Singleton
+    fun baseAliments(@ApplicationContext context: Context): BaseAliments =
+        context.assets.open(BaseAliments.FICHIER).reader().use(BaseAliments::depuisCsv)
 }

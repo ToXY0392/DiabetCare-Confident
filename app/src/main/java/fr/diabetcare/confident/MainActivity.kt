@@ -18,6 +18,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.hilt.navigation.compose.hiltViewModel
 import dagger.hilt.android.AndroidEntryPoint
+import fr.diabetcare.confident.chat.ChatScreen
 import fr.diabetcare.confident.feature.pdmscan.ParametresPdmScreen
 import fr.diabetcare.confident.home.HomeScreen
 import fr.diabetcare.confident.onboarding.EtatConsentement
@@ -35,14 +36,22 @@ class MainActivity : ComponentActivity() {
                 Surface(Modifier.fillMaxSize()) { Box(Modifier.safeDrawingPadding()) {
                     val vm: OnboardingViewModel = hiltViewModel()
                     val etat by vm.etat.collectAsState()
-                    var ecranPdm by rememberSaveable { mutableStateOf(false) }
+                    var ecran by rememberSaveable { mutableStateOf(Ecran.ACCUEIL) }
+                    val accueil = { ecran = Ecran.ACCUEIL }
                     when (etat) {
                         EtatConsentement.CHARGEMENT -> Unit
                         EtatConsentement.REQUIS -> OnboardingScreen(onAccepter = vm::accepter)
-                        EtatConsentement.DONNE -> if (ecranPdm) {
-                            EcranParametresPdm(onFermer = { ecranPdm = false })
-                        } else {
-                            HomeScreen(hiltViewModel(), onParametresPdm = { ecranPdm = true })
+                        EtatConsentement.DONNE -> when (ecran) {
+                            Ecran.ACCUEIL -> HomeScreen(
+                                hiltViewModel(),
+                                onParametresPdm = { ecran = Ecran.REGLAGES },
+                                onAssistant = { ecran = Ecran.ASSISTANT },
+                            )
+                            Ecran.REGLAGES -> EcranParametresPdm(onFermer = accueil)
+                            Ecran.ASSISTANT -> {
+                                BackHandler(onBack = accueil)
+                                ChatScreen(hiltViewModel(), onFermer = accueil)
+                            }
                         }
                     }
                 } }
@@ -50,6 +59,8 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
+
+private enum class Ecran { ACCUEIL, REGLAGES, ASSISTANT }
 
 /** Attend la lecture des derniers paramètres avant d'afficher le formulaire, pour le pré-remplir. */
 @Composable

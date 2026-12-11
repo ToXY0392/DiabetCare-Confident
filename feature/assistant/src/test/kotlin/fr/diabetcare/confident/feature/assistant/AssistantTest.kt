@@ -210,6 +210,21 @@ class AssistantTest {
     }
 
     @Test
+    fun ecran_portionProposeeEtCarteDuBilan() {
+        val a = assistant()
+        a.repondre("un paquet de chips", soiree)
+        assertEquals(45.0, a.portionProposee!!.grammes, 0.0)
+        assertEquals("Oui · 45 g", a.reponseRapide)
+        assertEquals(null, a.dernierBilan)
+        a.repondre("150", soiree)
+        assertEquals(null, a.portionProposee)
+        assertEquals(Assistant.Bilan(77, 6.4), a.dernierBilan)
+        a.repondre("zorglub", soiree)
+        assertEquals("pas de carte sans bilan", null, a.dernierBilan)
+        assertEquals("peu de glucides : pas de dose sur la carte", null, assistant().also { it.repondre("33 cl de coca zéro", soiree) }.dernierBilan?.insulineU)
+    }
+
+    @Test
     fun bouteilleDeCoca_portion500() {
         assertTrue("50 cl" in assistant().repondre("une bouteille de coca", soiree))
     }

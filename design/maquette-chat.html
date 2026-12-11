@@ -386,7 +386,11 @@ async function traiter(m) {
   if (/foot|sport|muscu|courir|salle|velo/.test(t)) return ia(['Bonne séance. Pense à activer le <b>mode Activité</b> de ton PDM avant de partir.']);
   if (/comme d.?hab/.test(t)) return bilan(ALIMENTS.chips, 150);
   // Pas de réponses suggérées : elles viendront plus tard, apprises des habitudes de l'utilisateur.
-  if (/^grignot/.test(t)) return ia(['Tu grignotes quoi ?']);
+  if (/^grignot/.test(t)) {
+    const q = ['Tu grignotes quoi ?', "Qu'est-ce qui te fait envie ?", "Qu'est-ce que tu as trouvé ?",
+               'Dis-moi tout, tu prends quoi ?', 'Une petite pause ? Tu manges quoi ?', 'Raconte, tu as pris quoi ?'];
+    return ia([q[Math.floor(Math.random() * q.length)]]);
+  }
   if (/^repas/.test(t)) return ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."]);
   if (/fete|soiree|sors/.test(t)) return ia(
     ["Bonne soirée.", "L'alcool peut faire baisser la glycémie, et les boissons sucrées la faire monter. Dis-moi ce que tu prends au fil de la soirée, je fais les calculs."],

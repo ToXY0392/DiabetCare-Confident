@@ -134,6 +134,11 @@
                background: radial-gradient(60% 50% at 50% 55%, #f3c46b, #e2a043 60%, transparent 62%),
                            radial-gradient(30% 22% at 35% 40%, #f7d68c, transparent 70%),
                            linear-gradient(160deg, #d9dfe3, #b9c3c9); }
+  .moi.photo.assiette { background:
+      radial-gradient(18% 14% at 44% 46%, #c8452f, transparent 70%),
+      radial-gradient(34% 30% at 50% 52%, #f0d48a, #e6c36e 70%, transparent 72%),
+      radial-gradient(46% 42% at 50% 52%, #ffffff 92%, transparent 94%),
+      linear-gradient(160deg, #8a6a4f, #6e533e); }
   /* Sur ordinateur : l'app dans un smartphone, écran rempli bord à bord, taille au choix. */
   @media (min-width: 640px) {
     body { display: grid; place-items: center; min-height: 100dvh; background: #dfe2e4; padding: 20px; }
@@ -402,7 +407,7 @@ async function traiter(m) {
                "C'est quoi, cette fois ?", 'Sucré ou salé ?', 'Tu as craqué pour quoi ?', 'Allez, tu goûtes quoi ?'];
     return ia([q[Math.floor(Math.random() * q.length)]]);
   }
-  if (/^repas/.test(t)) return ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."]);
+  if (/^repas/.test(t)) return (contexte = 'repas'), ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."]);
   if (/fete|soiree|sors/.test(t)) return ia(
     ["Bonne soirée.", "L'alcool peut faire baisser la glycémie, et les boissons sucrées la faire monter. Dis-moi ce que tu prends au fil de la soirée, je fais les calculs."],
     { reponses: [['Une pinte', 'une pinte'], ['Un paquet de chips', 'un paquet de chips']] });
@@ -426,13 +431,19 @@ async function photo() {
   if (occupe) return;
   tel.classList.add('enconv'); attente = null;
   fil.querySelectorAll('.reponses').forEach(r => r.remove());
-  const d = document.createElement('div'); d.className = 'moi photo nouveau';
+  const repas = contexte === 'repas'; contexte = null;
+  const d = document.createElement('div'); d.className = 'moi photo nouveau' + (repas ? ' assiette' : '');
   d.setAttribute('role', 'img'); d.setAttribute('aria-label', 'Photo envoyée (fictive)');
   fil.appendChild(d); fil.scrollTop = fil.scrollHeight;
-  proposition = { a: ALIMENTS.chips, q: 45 };
-  await ia(["On dirait <b>des chips</b>, un petit paquet d'environ <b>45&nbsp;g</b>. C'est bien ça ?"]);
+  if (repas) {
+    proposition = { a: ALIMENTS.pates, q: 250 };
+    await ia(["Je vois <b>une assiette de pâtes</b>, environ <b>250&nbsp;g</b>. C'est bien ça ?"]);
+  } else {
+    proposition = { a: ALIMENTS.chips, q: 45 };
+    await ia(["On dirait <b>des chips</b>, un petit paquet d'environ <b>45&nbsp;g</b>. C'est bien ça ?"]);
+  }
 }
-let proposition = null;
+let proposition = null, contexte = null;
 
 async function envoyer(m) {
   if (occupe || !m.trim()) return;

@@ -68,7 +68,7 @@ feature/charts       graphes à la demande
 | 8b | Mode vocal : écoute → réponse lue → réécoute ; on peut lui couper la parole (détection de voix pendant la lecture, micro source « appel » anti-écho) | À faire |
 | 3b | Réglages PDM : ajouter le programme basal (créneaux horaires et débit en U/h, saisi ou lu par photo du PDM). Usage à préciser ; ne modifie jamais une dose | À faire |
 | 9b | Tiroir « Mes données » (retiré de la maquette, gardé pour plus tard) : info (lectures 30 j, repas 90 j, rien ne quitte le téléphone) + « Oublier mes habitudes » (efface les repas → habitudes et heures de rappel repartent de zéro) + « Tout effacer » (retour au premier lancement), avec confirmation. Jamais de liste des repas ni d'export | Plus tard |
-| 6b | Bibliothèque cocktails : 102 IBA + classiques (London Mule, Jägerbomb…), glucides calculés par ingrédients (Ciqual + étiquettes) | À faire |
+| 6b | Bibliothèque cocktails : 102 IBA + classiques (London Mule, Jägerbomb…), glucides calculés par ingrédients (Ciqual + étiquettes). Comprendre le langage de soirée et les fautes (« du jager » = Jägerbomb, jaeger/jagger/jb…) | À faire |
 | 9 | Graphes à la demande, polish UI apaisante | À faire |
 
 ## 5. Points ouverts

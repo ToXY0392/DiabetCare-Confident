@@ -393,6 +393,8 @@ const ALIMENTS = {
   // Glucides : ginger beer Schweppes 4,3 g/100 ml (étiquette) → 5,4 g ; citron vert ≈ 1,3 g ; gin 0 → ≈ 6,7 g par verre.
   londonmule: { nom: 'London Mule', g100: 3.35, portions: [['Un verre', 200], ['Deux verres', 400]], cl: true, alcool: true },
   // Jägerbomb : 4 cl Jägermeister (13,2 g/100 ml, étiquette) + 12,5 cl Red Bull (11 g/100 ml, Red Bull) = 16,5 cl, ≈ 19 g.
+  // Jägermeister pur : shot de 2 cl, 13,2 g/100 ml (étiquette) → ≈ 2,6 g.
+  jager: { nom: 'Jägermeister', g100: 13.2, portions: [['Un shot', 20], ['Deux', 40]], cl: true, alcool: true },
   jagerbomb: { nom: 'Jägerbomb', g100: 11.5, portions: [['Un Jägerbomb', 165], ['Deux', 330]], cl: true, alcool: true },
   pain:  { nom: 'pain', g100: 55, portions: [['Une tranche', 40], ['Un quart de baguette', 60]], cl: false },
   biscuits: { nom: 'biscuits', g100: 68, portions: [['Deux biscuits', 25], ['Une poignée', 50]], cl: false },
@@ -503,6 +505,9 @@ function bilan(a, g, quoi) {
   return ia([`${quoi}, ça fait environ <b>${glu} g de glucides</b>. Ton PDM devrait te proposer autour de <b>${fmt(u)} U</b>.`, ...alcool], { chiffres });
 }
 
+// Langage de soirée, fautes comprises : jager, jaeger, jagger, jeger, yager, jag, jb, jagerbom… → Jägerbomb par défaut.
+const JAGER = /\b(j[ae]{1,2}g+[ea]?r?|y[ae]g+[ea]?r|jag|jb)\b|j[ae]{1,2}g+[ea]?r ?(bo+m|m[ea]i?ster)/;
+
 async function traiter(m) {
   const t = m.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
   const n = t.match(/(\d+(?:[.,]\d+)?)\s*(cl|g)?/);
@@ -535,7 +540,7 @@ async function traiter(m) {
   if (/^repas/.test(t)) return (contexte = 'repas'), ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."]);
   if (/fete|soiree|sors/.test(t)) return ia(
     ["Bonne soirée. Dis-moi ce que tu prends au fil de la soirée, je fais les calculs."]);
-  const cle = /chips/.test(t) ? 'chips' : /london|mule/.test(t) ? 'londonmule' : /jager/.test(t) ? 'jagerbomb' : /biere|pinte|demi/.test(t) ? 'biere' : /pain|baguette/.test(t) ? 'pain'
+  const cle = /chips/.test(t) ? 'chips' : /london|mule/.test(t) ? 'londonmule' : JAGER.test(t) ? ((/\b(pur|sec|nature|seul|shots?|cul sec)\b/.test(t) || /m[ea]i?ster/.test(t)) && !/bo+mb?e?|redbull|red bull/.test(t) ? 'jager' : 'jagerbomb') : /biere|pinte|demi/.test(t) ? 'biere' : /pain|baguette/.test(t) ? 'pain'
     : /biscuit/.test(t) ? 'biscuits' : /fruit|pomme/.test(t) ? 'fruit' : /pates/.test(t) ? 'pates'
     : /pizza/.test(t) ? 'pizza' : /sandwich/.test(t) ? 'sandwich' : null;
   if (!cle) return ia(["Je ne le trouve pas. Dans cette maquette, essaie chips, biscuits, pâtes, pizza, sandwich ou bière."]);

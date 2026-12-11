@@ -378,8 +378,7 @@ function bilan(a, g) {
   if (glu < 5) return ia([`${qte(a, g)} de ${a.nom}, c'est à peine <b>${glu} g de glucides</b>. Rien à prévoir côté insuline.`, ...alcool]);
   const chiffres = `<div class="chiffres">
       <div class="principal"><span>Insuline repas</span><strong>${fmt(u)} U</strong></div>
-      <div><span>Glucides</span><strong>${glu} g</strong></div>
-      <div><span>Glycémie</span><strong>${serie.at(-1)} ${tendanceDe()}</strong></div></div>`;
+      <div><span>Glucides</span><strong>${glu} g</strong></div></div>`;
   return ia([`${qte(a, g)} de ${a.nom}, ça fait environ <b>${glu} g de glucides</b>. Ton PDM devrait te proposer autour de <b>${fmt(u)} U</b>.`, ...alcool], { chiffres });
 }
 

@@ -307,6 +307,11 @@ setInterval(() => {
 const ALIMENTS = {
   chips: { nom: 'chips', g100: 51, portions: [['Petit paquet', 45], ['Grand paquet', 150]], cl: false },
   biere: { nom: 'bière', g100: 3.1, portions: [['Un demi', 250], ['Une pinte', 500]], cl: true, alcool: true },
+  // Recette classique : 6 cl gin + 1,5 cl citron vert + 12,5 cl ginger beer = 20 cl.
+  // Glucides : ginger beer Schweppes 4,3 g/100 ml (étiquette) → 5,4 g ; citron vert ≈ 1,3 g ; gin 0 → ≈ 6,7 g par verre.
+  londonmule: { nom: 'London Mule', g100: 3.35, portions: [['Un verre', 200], ['Deux verres', 400]], cl: true, alcool: true },
+  // Jägerbomb : 4 cl Jägermeister (13,2 g/100 ml, étiquette) + 12,5 cl Red Bull (11 g/100 ml, Red Bull) = 16,5 cl, ≈ 19 g.
+  jagerbomb: { nom: 'Jägerbomb', g100: 11.5, portions: [['Un Jägerbomb', 165], ['Deux', 330]], cl: true, alcool: true },
   pain:  { nom: 'pain', g100: 55, portions: [['Une tranche', 40], ['Un quart de baguette', 60]], cl: false },
   biscuits: { nom: 'biscuits', g100: 68, portions: [['Deux biscuits', 25], ['Une poignée', 50]], cl: false },
   fruit: { nom: 'pomme', g100: 11.6, portions: [['Une petite', 120], ['Une grosse', 200]], cl: false },
@@ -320,7 +325,7 @@ const IDEES = [
   ['🥂', 'On fait la fête ?', 'les bons réflexes', 'on fait la fête ce soir'],
   ['🏃', 'Je vais au sport', 'avant de partir', 'je vais au sport'],
 ];
-const qte = (a, g) => a.cl ? `${Math.round(g / 10)} cl` : `${Math.round(g)} g`;
+const qte = (a, g) => a.cl ? `${String(Math.round(g / 5) / 2).replace('.', ',')} cl` : `${Math.round(g)} g`;
 let attente = null, occupe = false;
 
 function accueil() {
@@ -371,15 +376,17 @@ async function ia(paragraphes, { chiffres, reponses } = {}) {
   occupe = false; maj();
 }
 
-function bilan(a, g) {
+function bilan(a, g, quoi) {
+  quoi ??= `${qte(a, g)} de ${a.nom}`;
   const glu = Math.round(a.g100 * g / 100);
   const u = Math.floor(glu / 12 / 0.05) * 0.05;
-  const alcool = a.alcool ? ["L'alcool peut faire baisser la glycémie, et une boisson sucrée la faire monter. Garde ça en tête, simplement."] : [];
-  if (glu < 5) return ia([`${qte(a, g)} de ${a.nom}, c'est à peine <b>${glu} g de glucides</b>. Rien à prévoir côté insuline.`, ...alcool]);
+  // Conseils de prévention reconnus (ADA, Diabetes UK) : pas à jeun, glycémie surveillée un peu plus, eau en alternance.
+  const alcool = a.alcool ? ["L'alcool peut faire baisser la glycémie dans les heures qui suivent. Évite de boire à jeun, jette un œil un peu plus souvent à ton taux, et alterne avec de l'eau."] : [];
+  if (glu < 5) return ia([`${quoi}, c'est à peine <b>${glu} g de glucides</b>. Rien à prévoir côté insuline.`, ...alcool]);
   const chiffres = `<div class="chiffres">
       <div class="principal"><span>Insuline repas</span><strong>${fmt(u)} U</strong></div>
       <div><span>Glucides</span><strong>${glu} g</strong></div></div>`;
-  return ia([`${qte(a, g)} de ${a.nom}, ça fait environ <b>${glu} g de glucides</b>. Ton PDM devrait te proposer autour de <b>${fmt(u)} U</b>.`, ...alcool], { chiffres });
+  return ia([`${quoi}, ça fait environ <b>${glu} g de glucides</b>. Ton PDM devrait te proposer autour de <b>${fmt(u)} U</b>.`, ...alcool], { chiffres });
 }
 
 async function traiter(m) {
@@ -392,10 +399,15 @@ async function traiter(m) {
     if (g && !/[a-z]{3}/.test(t.replace(/\b(cl|g|grammes?)\b/g, ''))) return bilan(a, g);
   }
   if (attente) {
-    const a = attente, p = a.portions.find(([l]) => t.includes(l.toLowerCase().split(' ').pop()));
-    const q = g ?? (p && p[1]);
+    const a = attente, p = a.portions.find(([l]) => t.includes(l.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').split(' ').pop()))
+      ?? (/^(un|une|1)\b/.test(t) ? a.portions[0] : null);
+    // Boisson : « 2 », « deux », « trois verres »… = nombre de verres de la dose du cocktail.
+    const MOTS = { un: 1, une: 1, deux: 2, trois: 3, quatre: 4, cinq: 5, six: 6, sept: 7, huit: 8 };
+    const mot = Object.keys(MOTS).find(k => new RegExp(`\\b${k}\\b`).test(t));
+    const nb = a.cl && !(n && n[2]) ? (g && g <= 10 ? g : mot ? MOTS[mot] : null) : null;
+    const q = nb ? nb * a.portions[0][1] : g ?? (p && p[1]);
     if (q == null) return ia([`Je n'ai pas saisi la quantité. Donne-moi un chiffre${a.cl ? ' en cl' : ' en grammes'}.`]);
-    attente = null; return bilan(a, q);
+    attente = null; return bilan(a, q, nb ? `${nb} ${a.nom}` : null);
   }
   if (/foot|sport|muscu|courir|salle|velo/.test(t)) return ia(['Bonne séance. Pense à activer le <b>mode Activité</b> de ton PDM avant de partir.']);
   if (/comme d.?hab/.test(t)) return bilan(ALIMENTS.chips, 150);
@@ -408,9 +420,8 @@ async function traiter(m) {
   }
   if (/^repas/.test(t)) return (contexte = 'repas'), ia(["Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."]);
   if (/fete|soiree|sors/.test(t)) return ia(
-    ["Bonne soirée.", "L'alcool peut faire baisser la glycémie, et les boissons sucrées la faire monter. Dis-moi ce que tu prends au fil de la soirée, je fais les calculs."],
-    { reponses: [['Une pinte', 'une pinte'], ['Un paquet de chips', 'un paquet de chips']] });
-  const cle = /chips/.test(t) ? 'chips' : /biere|pinte|demi/.test(t) ? 'biere' : /pain|baguette/.test(t) ? 'pain'
+    ["Bonne soirée. Dis-moi ce que tu prends au fil de la soirée, je fais les calculs."]);
+  const cle = /chips/.test(t) ? 'chips' : /london|mule/.test(t) ? 'londonmule' : /jager/.test(t) ? 'jagerbomb' : /biere|pinte|demi/.test(t) ? 'biere' : /pain|baguette/.test(t) ? 'pain'
     : /biscuit/.test(t) ? 'biscuits' : /fruit|pomme/.test(t) ? 'fruit' : /pates/.test(t) ? 'pates'
     : /pizza/.test(t) ? 'pizza' : /sandwich/.test(t) ? 'sandwich' : null;
   if (!cle) return ia(["Je ne le trouve pas. Dans cette maquette, essaie chips, biscuits, pâtes, pizza, sandwich ou bière."]);
@@ -420,9 +431,8 @@ async function traiter(m) {
   attente = a;
   const [p1, p2] = a.portions;
   return ia([a.cl
-      ? `Tu en as bu combien ? ${p1[0]}, c'est <b>${qte(a, p1[1])}</b> ; ${p2[0].toLowerCase()}, <b>${qte(a, p2[1])}</b>.`
-      : `Ça pesait combien ? ${p1[0]}, c'est souvent <b>${qte(a, p1[1])}</b> ; ${p2[0].toLowerCase()}, <b>${qte(a, p2[1])}</b>.`],
-    { reponses: a.portions.map(([l, q]) => [`${l}, ${qte(a, q)}`, qte(a, q)]) });
+      ? `Tu en as bu combien ? ${p1[0]}, c'est <b>${qte(a, p1[1])}</b>.`
+      : `Ça pesait combien ? ${p1[0]}, c'est souvent <b>${qte(a, p1[1])}</b> ; ${p2[0].toLowerCase()}, <b>${qte(a, p2[1])}</b>.`]);
 }
 
 /* Photo (fictive) : l'analyseur propose, l'utilisateur confirme ou corrige. */

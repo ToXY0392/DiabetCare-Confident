@@ -65,6 +65,8 @@ feature/charts       graphes à la demande
 | 6 | Repas : favoris, historique, boissons, puis photo | À faire |
 | 7 | Contexte (sport, soirée, alcool) + règles hypo retardée + notifications | À faire |
 | 8 | LLM local (ton) puis voix | À faire |
+| 8b | Mode vocal : écoute → réponse lue → réécoute ; on peut lui couper la parole (détection de voix pendant la lecture, micro source « appel » anti-écho) | À faire |
+| 6b | Bibliothèque cocktails : 102 IBA + classiques (London Mule, Jägerbomb…), glucides calculés par ingrédients (Ciqual + étiquettes) | À faire |
 | 9 | Graphes à la demande, polish UI apaisante | À faire |
 
 ## 5. Points ouverts

@@ -1,15 +1,26 @@
 # Session memory
 
+## Vision produit (dite par l'utilisateur, 2026-12-11) — PRIORITAIRE sur PLAN.md
+- Compagnon qui CONSEILLE, en conversation. Le téléphone n'est PAS un PDM : pas d'écran qui imite le PDM,
+  pas de « validation » façon PDM. L'utilisateur garde et utilise son PDM (Omnipod 5, unité mg/dL).
+- Scénario type : « je viens de manger un paquet de chips » → l'app demande le poids → calcule les glucides →
+  répond « ~75 g de glucides, avec tes réglages ça ferait ~6 U » (si bien configurée, même chiffre que le PDM).
+- Ton de l'assistant : amical, rassurant, clair, COURT (pas un pavé). Tutoiement. Rassurer quand le bolus paraît gros
+  (« ça peut sembler beaucoup, c'est normal pour X g de glucides »). Jamais formel ni alarmiste.
+- Glycémie : toujours depuis le G7, jamais saisie à la main.
+- Le chiffre d'insuline vient du calcul déterministe ; le LLM ne fait que la mise en mots.
+
 ## État
 - Phase 0 : faite.
-- Phase 1 (onboarding, consentement, stockage chiffré) : fusionnée, PR #40.
+- Phase 1 (onboarding, consentement, stockage chiffré) : fusionnée, PR #40. ChiffrementTest vert sur émulateur.
 - Phase 2 (bridge G7 compagnon porté depuis GfW) : fusionnée, PR #41 (481040c).
-- Phase 3 (scan PDM + validation + saisie manuelle) : branche `feat/phase-3-pdm-scan`, PR ouverte.
-  - Vu sur émulateur : saisie, validation, persistance, ouverture caméra, capture + OCR (« aucun texte lu », aperçu noir).
-  - 6 paramètres Omnipod 5 : ratio I/G, facteur de correction, cible, corriger au-dessus de, durée d'action, bolus max.
+- Phase 3 (réglages PDM + scan) : fusionnée, PR #42 (b7727c9). Conservée : sert à configurer l'app.
+  - Case « J'ai comparé chaque valeur… » retirée (branche feat/calcul-dose).
+- Phase 4 (calcul de dose) : PR #43 fermée (écran calculette refusé). Calcul seul remis sur `feat/calcul-dose`.
+  Sans écran ni saisie manuelle de glycémie (SaisieGlycemie non reprise). Le chiffre sera donné par l'assistant.
+- Prochaine phase : scénario « paquet de chips » — base d'aliments locale + conversation texte, puis voix.
 
 ## Non vérifié
-- `./gradlew :core:data:connectedAndroidTest` (ChiffrementTest, critère phase 1).
 - Réception réelle G7 + app Dexcom (critère phase 2) : téléphone physique requis.
 - OCR sur un vrai écran Omnipod 5 : mise en page inconnue, analyseur testé sur textes fictifs seulement.
   Demander à l'utilisateur une photo de chaque écran de réglage (chiffres masqués).

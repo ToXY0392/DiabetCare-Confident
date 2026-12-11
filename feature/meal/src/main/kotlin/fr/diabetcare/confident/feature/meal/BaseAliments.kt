@@ -20,6 +20,9 @@ class BaseAliments(aliments: List<Aliment>) {
 
     /** Meilleures correspondances d'abord ; vide si aucun mot ne correspond. */
     fun rechercher(texte: String, max: Int = 3): List<Aliment> {
+        val dit = " ${Texte.normaliser(texte)} "
+        Boissons.ALIAS.firstOrNull { (expr, _) -> " $expr " in dit || " ${expr}s " in dit }
+            ?.let { (_, code) -> trouver(code)?.let { return listOf(it) } }
         val mots = Texte.motsUtiles(texte)
         if (mots.isEmpty()) return emptyList()
         return index

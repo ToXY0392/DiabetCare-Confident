@@ -58,12 +58,26 @@ class ChatViewModel @Inject constructor(
     private val repas: RepasRepository,
     @ApplicationContext private val contexteApp: Context,
 ) : ViewModel() {
-    private val assistant = Assistant(aliments) { aliment, grammes, glucides ->
-        viewModelScope.launch {
-            repas.noter(aliment.code, grammes, glucides)
-            // Les habitudes ont pu changer : on recale le prochain rappel.
-            RappelRepas.planifier(contexteApp, repas)
-        }
+    private val prefs = contexteApp.getSharedPreferences("reglages", Context.MODE_PRIVATE)
+
+    private val assistant = Assistant(
+        aliments,
+        noterRepas = { aliment, grammes, glucides ->
+            viewModelScope.launch {
+                repas.noter(aliment.code, grammes, glucides)
+                // Les habitudes ont pu changer : on recale le prochain rappel.
+                RappelRepas.planifier(contexteApp, repas)
+            }
+        },
+        // Une seule date, écrasée à chaque annonce : rien ne s'accumule.
+        noterSport = { prefs.edit().putLong(CLE_SPORT, System.currentTimeMillis()).apply() },
+    )
+
+    private fun sportRecent() = System.currentTimeMillis() - prefs.getLong(CLE_SPORT, 0L) < SPORT_RECENT_MS
+
+    private companion object {
+        const val CLE_SPORT = "sport_annonce_le"
+        const val SPORT_RECENT_MS = 24L * 60 * 60 * 1000
     }
 
     val bulles = mutableStateListOf(
@@ -81,6 +95,7 @@ class ChatViewModel @Inject constructor(
                 glycemieMgDl = lectures.derniere.first()?.takeUnless { it.stale }?.valueMgDl,
                 minuteDuJour = maintenant.hour * 60 + maintenant.minute,
                 habitudes = repas.habitudes(),
+                sportRecent = sportRecent(),
             )
             bulles += Bulle(assistant.repondre(texte, contexte), deMoi = false)
         }

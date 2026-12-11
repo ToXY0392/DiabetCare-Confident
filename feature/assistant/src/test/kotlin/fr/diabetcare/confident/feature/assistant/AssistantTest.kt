@@ -160,10 +160,50 @@ class AssistantTest {
     @Test
     fun repasChiffre_estNote() {
         val notes = mutableListOf<Triple<Int, Double, Int>>()
-        val a = Assistant(base, Redaction(Random(1))) { al, g, gl -> notes += Triple(al.code, g, gl) }
+        val a = Assistant(base, Redaction(Random(1)), noterRepas = { al, g, gl -> notes += Triple(al.code, g, gl) })
         a.repondre("150 g de chips", soiree)
         a.repondre("zorglub", soiree)
         assertEquals(listOf(Triple(4004, 150.0, 77)), notes)
+    }
+
+    @Test
+    fun sportAnnonce_modeActivite_etNote() {
+        var sport = 0
+        val a = Assistant(base, Redaction(Random(1)), noterSport = { sport++ })
+        val m = a.repondre("je vais au foot ce soir", soiree)
+        assertTrue(m, "mode Activité" in m)
+        assertEquals(1, sport)
+        verifierTon(m)
+    }
+
+    @Test
+    fun soireeAnnoncee_rappelAlcoolSansSurveillanceNocturne() {
+        val m = assistant().repondre("je sors ce soir", soiree)
+        assertTrue(m, "baisser" in m && "monter" in m)
+        assertFalse("pas de « surveille cette nuit »", "nuit" in m.lowercase())
+    }
+
+    @Test
+    fun alcoolSec_rappelHypo() {
+        val m = assistant().repondre("4 cl de vodka", soiree)
+        assertTrue(m, "alcool peut faire baisser" in m)
+        assertFalse(m, "monter" in m)
+    }
+
+    @Test
+    fun cocktailSucre_hypoEtHyper() {
+        val a = assistant()
+        val q = a.repondre("un mojito au bar", soiree)
+        assertTrue("portion cocktail proposée : $q", "200 g" in q)
+        val m = a.repondre("oui", soiree)
+        // 200 g × 7,74 g/100 g ≈ 15 g : on vérifie le message, pas l'arrondi.
+        assertTrue(m, "glucides" in m && "baisser" in m && "monter" in m)
+    }
+
+    @Test
+    fun sportRecent_noteDansLeBilan() {
+        val m = assistant().repondre("100 g de pain", soiree.copy(sportRecent = true))
+        assertTrue(m, "sport" in m)
     }
 
     @Test

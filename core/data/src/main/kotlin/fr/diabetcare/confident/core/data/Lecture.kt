@@ -9,8 +9,12 @@ import androidx.room.PrimaryKey
 import androidx.room.Query
 import fr.diabetcare.confident.core.model.GlucoseFreshness
 import fr.diabetcare.confident.core.model.GlucoseReading
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 
 /** Lecture CGM. Unicité (capteur, horodatage) : un backfill répété n'est pas stocké deux fois. */
 @Entity(
@@ -41,19 +45,30 @@ interface LectureDao {
 class LectureRepository(
     private val dao: LectureDao,
     private val nowEpochMs: () -> Long = System::currentTimeMillis,
+    private val intervalleFraicheurMs: Long = 60_000L,
 ) {
-    /** Fraîcheur évaluée à l'émission (au changement de lecture). */
-    val derniere: Flow<GlucoseReading?> = dao.derniere().map { e ->
-        e?.let {
-            GlucoseReading(
-                valueMgDl = it.valeurMgDl,
-                trend = it.tendance,
-                deltaMgDl = it.deltaMgDl,
-                timestampEpochMs = it.horodatageEpochMs,
-                stale = GlucoseFreshness.isStale(it.horodatageEpochMs, nowEpochMs()),
-            )
+    /**
+     * Fraîcheur réévaluée à chaque nouvelle lecture ET chaque minute : une lecture affichée
+     * passe « ancienne » d'elle-même, sans attendre la suivante.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val derniere: Flow<GlucoseReading?> = dao.derniere().flatMapLatest { e ->
+        flow {
+            while (true) {
+                emit(e?.versModele())
+                if (e == null) break
+                delay(intervalleFraicheurMs)
+            }
         }
-    }
+    }.distinctUntilChanged()
+
+    private fun LectureEntity.versModele() = GlucoseReading(
+        valueMgDl = valeurMgDl,
+        trend = tendance,
+        deltaMgDl = deltaMgDl,
+        timestampEpochMs = horodatageEpochMs,
+        stale = GlucoseFreshness.isStale(horodatageEpochMs, nowEpochMs()),
+    )
 
     /** True si la lecture est nouvelle, false si déjà stockée. */
     suspend fun enregistrer(capteur: String, reading: GlucoseReading): Boolean =

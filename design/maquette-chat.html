@@ -370,8 +370,7 @@ function bilan(a, g) {
       <div class="principal"><span>Insuline repas</span><strong>${fmt(u)} U</strong></div>
       <div><span>Glucides</span><strong>${glu} g</strong></div>
       <div><span>Glycémie</span><strong>${serie.at(-1)} ${tendanceDe()}</strong></div></div>`;
-  const rassure = u >= 5 ? ["Ça peut sembler beaucoup : c'est cohérent pour cette quantité."] : [];
-  return ia([`${qte(a, g)} de ${a.nom}, ça fait environ <b>${glu} g de glucides</b>. Ton PDM devrait te proposer autour de <b>${fmt(u)} U</b>.`, ...rassure, ...alcool], { chiffres });
+  return ia([`${qte(a, g)} de ${a.nom}, ça fait environ <b>${glu} g de glucides</b>. Ton PDM devrait te proposer autour de <b>${fmt(u)} U</b>.`, ...alcool], { chiffres });
 }
 
 async function traiter(m) {

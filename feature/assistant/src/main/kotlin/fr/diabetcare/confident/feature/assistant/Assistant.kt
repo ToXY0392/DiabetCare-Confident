@@ -80,7 +80,7 @@ class Assistant(
     private fun poidsRecu(attente: EnAttente, message: String, contexte: Contexte): String {
         val grammes = Quantites.grammes(message)
             ?: attente.portion?.takeIf { accepte(message) }?.grammes
-            ?: return redaction.poidsIncompris(attente.portion)
+            ?: return redaction.poidsIncompris(attente.aliment, attente.portion)
         enAttente = null
         return bilan(attente.aliment, grammes, contexte)
     }

@@ -7,7 +7,7 @@ package fr.diabetcare.confident.feature.meal
 object Boissons {
     /** Codes Ciqual des boissons alcoolisées (hors versions sans alcool et alcools cuisinés). */
     private val ALCOOLS = setOf(
-        1000, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1010, 1012, 1013, 1017, 1018, 1019, 1022, 1023,
+        1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1010, 1012, 1013, 1017, 1018, 1019, 1022, 1023, 1024,
         5000, 5001, 5002, 5003, 5004, 5006, 5007, 5008, 5009, 5010, 5011, 5020, 5021, 5022,
         5201, 5207, 5209, 5210, 5214, 5215, 5216,
     )
@@ -31,6 +31,14 @@ object Boissons {
     )
 
     fun estAlcool(a: Aliment) = a.code in ALCOOLS
+
+    private val DEBUTS_BOISSON = listOf(
+        "boisson", "cola", "limonade", "jus ", "nectar", "soda", "sirop", "eau ", "cocktail", "panache",
+    )
+
+    /** Se boit : on en parle en cl, pas en grammes. */
+    fun estBoisson(a: Aliment) = estAlcool(a) || Texte.normaliser(a.nom).let { n -> DEBUTS_BOISSON.any { n.startsWith(it) } } ||
+        a.code == 5030 || a.code == 5029
 
     fun estSucree(a: Aliment) = estAlcool(a) && a.glucidesPour100g >= SUCRE_G_100G
 

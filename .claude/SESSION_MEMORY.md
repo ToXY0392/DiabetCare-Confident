@@ -18,7 +18,9 @@
   - Case « J'ai comparé chaque valeur… » retirée (branche feat/calcul-dose).
 - Phase 4 (calcul de dose) : PR #43 fermée (écran calculette refusé). Calcul seul remis sur `feat/calcul-dose`.
   Sans écran ni saisie manuelle de glycémie (SaisieGlycemie non reprise). Le chiffre sera donné par l'assistant.
-- Prochaine phase : scénario « paquet de chips » — base d'aliments locale + conversation texte, puis voix.
+- Phase 5 (assistant texte, scénario chips) : branche `feat/assistant-repas`, PR ouverte. Vu sur émulateur.
+  Ciqual 2025 embarquée (feature/meal/assets, extracteur hors dépôt). PLAN.md, README, roadmap GitHub mis à jour.
+  Suite : favoris/historique repas, boissons, LLM local (ton), voix, contexte sport/alcool.
 
 ## Non vérifié
 - Réception réelle G7 + app Dexcom (critère phase 2) : téléphone physique requis.

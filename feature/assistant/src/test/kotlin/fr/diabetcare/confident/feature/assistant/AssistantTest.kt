@@ -1,0 +1,126 @@
+package fr.diabetcare.confident.feature.assistant
+
+import fr.diabetcare.confident.core.model.ParametresPdm
+import fr.diabetcare.confident.core.model.Segment
+import fr.diabetcare.confident.core.model.SourceParametres
+import fr.diabetcare.confident.core.model.UniteGlycemie
+import fr.diabetcare.confident.feature.meal.BaseAliments
+import java.io.File
+import kotlin.random.Random
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+/** Valeurs fictives uniquement. */
+class AssistantTest {
+    private val base = File("../meal/src/main/assets/${BaseAliments.FICHIER}").reader().use(BaseAliments::depuisCsv)
+
+    private val parametres = ParametresPdm(
+        unite = UniteGlycemie.MG_DL,
+        ratioIG = listOf(Segment(0, 12.0)),
+        facteurCorrection = listOf(Segment(0, 50.0)),
+        glycemieCible = listOf(Segment(0, 120.0)),
+        corrigerAuDessusDe = listOf(Segment(0, 150.0)),
+        dureeActionInsulineHeures = 3.0,
+        bolusMaxU = 10.0,
+        source = SourceParametres.MANUEL,
+        valideLeEpochMs = 0,
+    )
+    private val soiree = Contexte(parametres, glycemieMgDl = 140, minuteDuJour = 22 * 60)
+
+    private fun assistant(graine: Int = 1) = Assistant(base, Redaction(Random(graine)))
+
+    private fun verifierTon(message: String) {
+        assertTrue("trop long (${message.length}) : $message", message.length <= 260)
+        listOf("danger", "urgence", "grave", "alerte", "attention").forEach {
+            assertFalse("mot alarmiste « $it » : $message", it in message.lowercase())
+        }
+    }
+
+    @Test
+    fun scenarioChips_poidsDemandePuisBilan() {
+        val a = assistant()
+        val question = a.repondre("je viens de m'envoyer un paquet de chips", soiree)
+        assertTrue(question, "45 g" in question)
+        verifierTon(question)
+
+        // 150 g × 51 g/100 g = 76,5 → 77 g ; 77 / 12 = 6,42 → 6,4 U (arrondi au 0,05 vers le bas).
+        val bilan = a.repondre("150", soiree)
+        assertTrue(bilan, "77 g de glucides" in bilan)
+        assertTrue(bilan, "6,4 U" in bilan)
+        assertTrue("gros bolus : rassurer — $bilan", "beaucoup" in bilan || "impressionner" in bilan)
+        verifierTon(bilan)
+    }
+
+    @Test
+    fun portionAcceptee() {
+        val a = assistant()
+        a.repondre("un paquet de chips", soiree)
+        // 45 g × 0,51 = 22,95 → 23 g ; 23 / 12 = 1,92 → 1,9 U.
+        val bilan = a.repondre("oui", soiree)
+        assertTrue(bilan, "23 g de glucides" in bilan && "1,9 U" in bilan)
+        verifierTon(bilan)
+    }
+
+    @Test
+    fun poidsDansLaPhrase_bilanDirect() {
+        val bilan = assistant().repondre("un coca de 33 cl", soiree)
+        assertTrue(bilan, "33 g de glucides" in bilan)
+        verifierTon(bilan)
+    }
+
+    @Test
+    fun poidsIncompris_redemande() {
+        val a = assistant()
+        a.repondre("un croissant", soiree)
+        val relance = a.repondre("euh je sais pas", soiree)
+        assertTrue(relance, "grammes" in relance)
+        assertTrue("une fois le poids donné, bilan", "glucides" in a.repondre("60 g", soiree))
+    }
+
+    @Test
+    fun hypo_pasDeBolus() {
+        val m = assistant().repondre("150 g de chips", soiree.copy(glycemieMgDl = 62))
+        assertTrue(m, "pas de bolus" in m && "62 mg/dL" in m)
+        verifierTon(m)
+    }
+
+    @Test
+    fun sansReglages_glucidesSeuls() {
+        val m = assistant().repondre("150 g de chips", soiree.copy(parametres = null))
+        assertTrue(m, "77 g de glucides" in m && "réglages" in m)
+        assertFalse(m, " U " in m)
+    }
+
+    @Test
+    fun plafondBolusMax() {
+        val m = assistant().repondre("400 g de chips", soiree)
+        assertTrue(m, "bolus maximum" in m)
+        verifierTon(m)
+    }
+
+    @Test
+    fun alimentInconnu() {
+        val m = assistant().repondre("zorglub", soiree)
+        assertTrue(m, "autrement" in m || "autre mot" in m)
+    }
+
+    @Test
+    fun petitRepas_rassure() {
+        val m = assistant().repondre("un coca zéro", soiree)
+        verifierTon(m)
+        val bilan = assistant().repondre("33 cl de coca zéro", soiree)
+        assertTrue(bilan, "peu" in bilan)
+    }
+
+    @Test
+    fun toutesLesVariantes_restentCourtesEtCalmes() {
+        repeat(20) { graine ->
+            val a = assistant(graine)
+            verifierTon(a.repondre("un paquet de chips", soiree))
+            verifierTon(a.repondre("150", soiree))
+            verifierTon(assistant(graine).repondre("zorglub", soiree))
+            verifierTon(assistant(graine).repondre("20 g de chips", soiree))
+        }
+    }
+}

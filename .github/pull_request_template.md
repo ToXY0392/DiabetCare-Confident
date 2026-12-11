@@ -6,10 +6,10 @@
 
 - [ ] Aucune donnée de santé réelle (glycémie, paramètres PDM, photos) dans le code, les tests ou captures
 - [ ] Aucun accès réseau ajouté (ou opt-in explicite documenté)
-- [ ] Toute estimation de dose rappelle que **le PDM reste l'unique décisionnaire**
-- [ ] Les valeurs extraites (OCR, photo) passent par une validation explicite
-- [ ] Notifications au format observation → conseil → réassurance
-- [ ] `feature/dose` touché → tests unitaires ajoutés
+- [ ] Aucun écran qui imite le PDM ; toute idée d'insuline est dite en conseil et renvoie au PDM
+- [ ] Les chiffres viennent du calcul déterministe, jamais du LLM
+- [ ] Messages : observation → conseil → réassurance, courts, amicaux, jamais alarmistes
+- [ ] `feature/dose` touché → couverture Kover toujours à 100 %
 
 ## Vérification
 

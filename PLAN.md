@@ -66,8 +66,8 @@ feature/charts       graphes à la demande
 | 7 | Contexte (sport, soirée, alcool) + règles hypo retardée + notifications | Partiel : service G7 (#46), rappels repas (#49), mode Activité (#52), alertes G7 (#53, à valider sur vrai téléphone) ; hypo retardée à faire |
 | D | Design : maquette conversation, tiroir, premier lancement (`design/`) | Base faite (PR #55) |
 | P | Portage du design dans l'app (Compose) : thème, premier lancement, accueil, conversation, tiroir | Fait (PR #58, #59, #60) ; non vérifié sur vrai téléphone ; logo à changer |
-| 8 | LLM local Gemma 4 E2B (ton, conversation) puis voix | **En cours** |
-| 8b | Mode vocal : écoute → réponse lue → réécoute ; on peut lui couper la parole (détection de voix pendant la lecture, micro source « appel » anti-écho) | À faire |
+| 8 | LLM local Gemma 4 E2B (ton, conversation) | Code fait (PR #62) : reformule, chiffres verrouillés (garde-fou) ; modèle non livré, jamais testé sur téléphone |
+| 8b | Mode vocal : écoute → réponse lue → réécoute ; on peut lui couper la parole (écoute pendant la lecture, filtre anti-écho par les mots lus) | Fait (PR #63, #64) ; non testé sur vrai téléphone (écho haut-parleur à valider) |
 | 3b | Réglages PDM : ajouter le programme basal (créneaux horaires et débit en U/h, saisi ou lu par photo du PDM). Usage à préciser ; ne modifie jamais une dose | À faire |
 | 9b | Tiroir « Mes données » (retiré de la maquette, gardé pour plus tard) : info (lectures 30 j, repas 90 j, rien ne quitte le téléphone) + « Oublier mes habitudes » (efface les repas → habitudes et heures de rappel repartent de zéro) + « Tout effacer » (retour au premier lancement), avec confirmation. Jamais de liste des repas ni d'export | Plus tard |
 | 6b | Bibliothèque cocktails : 102 IBA + classiques (London Mule, Jägerbomb…), glucides calculés par ingrédients (Ciqual + étiquettes). Comprendre le langage de soirée et les fautes (« du jager » = Jägerbomb, jaeger/jagger/jb…) | À faire |
@@ -82,8 +82,12 @@ feature/charts       graphes à la demande
 4. **LLM local** → **Gemma 4 E2B seul** (décidé le 2026-12-12). Licence Apache 2.0 (usage commercial permis).
    Écartés : LLM cloud (Claude ou autre : payant par message, données de santé hors du téléphone, HDS) ;
    Gemini Nano (quelques téléphones haut de gamme seulement, premier plan obligatoire, quota ; à reconsidérer plus tard).
-   Reste ouvert : modèle de ~2,6 Go (≈ 8 Go de RAM conseillés) téléchargé au premier lancement ou intégré ?
-   Le téléchargement imposerait un accès internet ponctuel → adapter les textes légaux.
+   Livraison **pour l'instant par adb** (build debug), le temps de tester qualité et vitesse sur un vrai téléphone :
+   `adb push gemma-4-E2B-it.litertlm /data/local/tmp/` puis
+   `adb shell run-as fr.diabetcare.confident cp /data/local/tmp/gemma-4-E2B-it.litertlm files/`.
+   Sans fichier, l'assistant répond sans LLM. « Tout effacer » supprime aussi le modèle (à recopier).
+   Décision après ce test : téléchargement au premier lancement (accès internet ponctuel → textes légaux v3) ou autre.
    Téléphones trop faibles : assistant actuel sans LLM. À tester : qualité du français, vitesse sur un téléphone moyen.
 5. **Statut réglementaire** : une idée de dose, même en conseil, peut faire qualifier l'app de dispositif médical
    (MDR classe IIa+). Tranché provisoirement : usage personnel uniquement.
+6. **Promesses des textes légaux** : « tout effacer depuis les réglages » → tiroir, section « Mes données » (efface toutes les données de l'app, avec confirmation) ; « photos non conservées » → vérifié : la photo du PDM reste en mémoire, rien n'est écrit sur le disque. Pas encore de photo de repas dans l'app.

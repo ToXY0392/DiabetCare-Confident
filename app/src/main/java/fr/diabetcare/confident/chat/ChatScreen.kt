@@ -1,6 +1,13 @@
 package fr.diabetcare.confident.chat
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
+import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import androidx.core.content.ContextCompat
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -193,6 +200,30 @@ fun ChatScreen(vm: ChatViewModel, prenom: String?, barreHaute: @Composable () ->
         saisie = ""
     }
 
+    // Mode vocal : on parle → réponse lue → réécoute. Taper au clavier ou retoucher le micro l'arrête.
+    val context = LocalContext.current
+    val voix = rememberVoix()
+    var modeVocal by remember { mutableStateOf(false) }
+    val ecouter = { modeVocal = true; voix.ecouter { envoyer(it) } }
+    val permissionMicro = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { ok ->
+        if (ok) ecouter()
+    }
+    val onMicro = {
+        when {
+            voix.ecoute || voix.parle || modeVocal -> { modeVocal = false; voix.arreterEcoute(); voix.arreterLecture() }
+            !voix.disponible -> Toast.makeText(
+                context, "La dictée hors ligne n'est pas disponible sur ce téléphone.", Toast.LENGTH_LONG,
+            ).show()
+            ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED -> ecouter()
+            else -> permissionMicro.launch(Manifest.permission.RECORD_AUDIO)
+        }
+    }
+    LaunchedEffect(vm.bulles.size) {
+        val derniere = vm.bulles.lastOrNull() ?: return@LaunchedEffect
+        // Émojis retirés : la voix les lirait en toutes lettres.
+        if (modeVocal && !derniere.deMoi) voix.lire(derniere.texte.replace(Regex("""[\p{So}\p{Sk}\x{FE0F}\x{200D}]"""), "")) { if (modeVocal) voix.ecouter { envoyer(it) } }
+    }
+
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).drawBehind { halo() }) {
         barreHaute()
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -220,7 +251,14 @@ fun ChatScreen(vm: ChatViewModel, prenom: String?, barreHaute: @Composable () ->
                 }
             }
         }
-        BarreSaisie(saisie, onChange = { saisie = it }, onEnvoyer = { envoyer(saisie) }, actif = !vm.reflechit)
+        BarreSaisie(
+            saisie,
+            onChange = { saisie = it; if (modeVocal) onMicro() },
+            onEnvoyer = { envoyer(saisie) },
+            actif = !vm.reflechit,
+            vocal = voix.ecoute || voix.parle || modeVocal,
+            onMicro = onMicro,
+        )
     }
 }
 
@@ -407,7 +445,14 @@ private fun Reflexion() {
 }
 
 @Composable
-private fun BarreSaisie(texte: String, onChange: (String) -> Unit, onEnvoyer: () -> Unit, actif: Boolean) {
+private fun BarreSaisie(
+    texte: String,
+    onChange: (String) -> Unit,
+    onEnvoyer: () -> Unit,
+    actif: Boolean,
+    vocal: Boolean,
+    onMicro: () -> Unit,
+) {
     val peutEnvoyer = actif && texte.isNotBlank()
     // Saisie flottante de la maquette : pilule ombrée au-dessus du halo.
     Row(
@@ -435,14 +480,32 @@ private fun BarreSaisie(texte: String, onChange: (String) -> Unit, onEnvoyer: ()
                 modifier = Modifier.fillMaxWidth(),
             )
         }
-        Box(
-            Modifier
-                .size(40.dp)
-                .alpha(if (peutEnvoyer) 1f else 0.35f)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
-                .clickable(enabled = peutEnvoyer, onClick = onEnvoyer),
-            contentAlignment = Alignment.Center,
-        ) { Text("➤", color = MaterialTheme.colorScheme.onPrimary, fontSize = 15.sp) }
+        if (texte.isBlank()) {
+            // Champ vide : micro (mode vocal). En écoute ou en lecture : carré pour arrêter.
+            Box(
+                Modifier
+                    .size(40.dp)
+                    .clip(CircleShape)
+                    .background(if (vocal) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.surfaceVariant)
+                    .clickable(onClick = onMicro),
+                contentAlignment = Alignment.Center,
+            ) {
+                Text(
+                    if (vocal) "■" else "🎙",
+                    color = if (vocal) MaterialTheme.colorScheme.onSecondary else MaterialTheme.colorScheme.onSurface,
+                    fontSize = 15.sp,
+                )
+            }
+        } else {
+            Box(
+                Modifier
+                    .size(40.dp)
+                    .alpha(if (peutEnvoyer) 1f else 0.35f)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .clickable(enabled = peutEnvoyer, onClick = onEnvoyer),
+                contentAlignment = Alignment.Center,
+            ) { Text("➤", color = MaterialTheme.colorScheme.onPrimary, fontSize = 15.sp) }
+        }
     }
 }

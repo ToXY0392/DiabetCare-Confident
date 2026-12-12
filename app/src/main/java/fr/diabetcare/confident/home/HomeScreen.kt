@@ -1,6 +1,9 @@
 package fr.diabetcare.confident.home
 
 import android.Manifest
+import android.app.ActivityManager
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
@@ -213,6 +216,24 @@ fun MenuLateral(
             Ligne("🔔", "Rappels de repas", "Aux heures où tu manges d'habitude",
                 fin = { Switch(checked = rappels, onCheckedChange = onRappels) }, onClick = { onRappels(!rappels) })
             Ligne("☼", "Apparence", fin = { ChoixApparence(sombre, onSombre) })
+            Section("Mes données")
+            var confirmer by remember { mutableStateOf(false) }
+            Ligne("⌫", "Tout effacer", "Retour au premier lancement", onClick = { confirmer = true })
+            if (confirmer) {
+                val context = LocalContext.current
+                AlertDialog(
+                    onDismissRequest = { confirmer = false },
+                    title = { Text("Tout effacer ?") },
+                    text = { Text("Glycémies, repas, réglages PDM, prénom et préférences seront supprimés de ce téléphone. C'est définitif.") },
+                    confirmButton = {
+                        TextButton(onClick = {
+                            // Efface toutes les données de l'app (base chiffrée, clé, préférences) et la ferme.
+                            context.getSystemService(ActivityManager::class.java).clearApplicationUserData()
+                        }) { Text("Tout effacer", color = MaterialTheme.colorScheme.error) }
+                    },
+                    dismissButton = { TextButton(onClick = { confirmer = false }) { Text("Annuler") } },
+                )
+            }
             Spacer(Modifier.weight(1f))
             Text(
                 "Usage personnel, non certifié comme dispositif médical. Ton PDM décide de la dose.",

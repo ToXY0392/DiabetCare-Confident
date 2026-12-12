@@ -88,3 +88,16 @@
 - Plan : 3b basal, 6b bibliothèque cocktails, 8b mode vocal avec coupure de parole, 9b « Mes données » (plus tard).
 - Règles : un seul onglet Chrome pour la maquette ; rester sur la maquette tant que l'utilisateur ne demande pas le portage.
 - Suite : poursuivre le design (premier lancement à affiner), puis portage dans l'app quand l'utilisateur le décide.
+
+## 2026-12-12 — PR #55 fusionnée (8a2c410, merge classique)
+- Premier lancement : bienvenue (bille en grand, « DiabetCare Confident », accroche « Vivre avec son diabète, simplement. »,
+  bouton Commencer) → 3 textes légaux en page entière, l'un après l'autre (« 1 sur 3 »), au VOUVOIEMENT,
+  bouton « Faites défiler pour continuer » → « J'accepte » une fois lu jusqu'en bas. Plus de cases ni de bouton « Lire ».
+  « Tu » à partir de l'écran prénom. Étapes : 0 bienvenue, 1 textes, 2 prénom, 3 capteur, 4 PDM.
+- Textes légaux rédigés (avertissement médical, « Vos données », CGU 7 articles, à relire par un juriste).
+  Promesses pas encore tenues par l'app : « tout effacer depuis les réglages », « photos non conservées » (non vérifié).
+- design/planche.html : 1 écran interactif pour le premier lancement + accueil, chips, photo, soirée, tiroir
+  (maquette-chat.html#ecran ouvre un état). Servie par `npx http-server -a 127.0.0.1 -p 8766 -c-1` depuis design/.
+- README refait sur le modèle de Glucose For Watch.
+- Règles user durcies : AUCUNE initiative (ne faire que ce qui est demandé), ne jamais jouer l'animation ni quitter
+  la planche, un seul onglet. Dictée vocale : bruits parasites possibles → demander si une phrase paraît hors sujet.

@@ -15,6 +15,7 @@ androidxTestCore = "1.7.0"
 camerax = "1.7.0"
 mlkitTextRecognition = "16.0.1"
 kover = "0.9.11"
+litertlm = "0.20.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -39,6 +40,8 @@ androidx-camera-lifecycle = { group = "androidx.camera", name = "camera-lifecycl
 androidx-camera-view = { group = "androidx.camera", name = "camera-view", version.ref = "camerax" }
 # Modèle OCR embarqué dans l'APK : aucun téléchargement, aucun envoi réseau.
 mlkit-text-recognition = { group = "com.google.mlkit", name = "text-recognition", version.ref = "mlkitTextRecognition" }
+# IA locale Gemma 4 E2B (LiteRT-LM) : inférence sur le téléphone, aucun envoi réseau.
+litertlm-android = { group = "com.google.ai.edge.litertlm", name = "litertlm-android", version.ref = "litertlm" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

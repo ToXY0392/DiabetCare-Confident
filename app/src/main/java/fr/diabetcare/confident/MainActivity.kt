@@ -17,7 +17,10 @@ import fr.diabetcare.confident.home.BarreHaute
 import fr.diabetcare.confident.home.HomeViewModel
 import fr.diabetcare.confident.home.MenuLateral
 import fr.diabetcare.confident.home.rememberPermissionCapteur
+import fr.diabetcare.confident.ui.Apparence
 import fr.diabetcare.confident.ui.DiabetCareTheme
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.remember
 import kotlinx.coroutines.launch
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
@@ -43,7 +46,11 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         setContent {
-            DiabetCareTheme {
+            // Apparence choisie dans le tiroir ; sinon suit le téléphone.
+            var choixSombre by remember { mutableStateOf(Apparence.lire(this)) }
+            val sombre = choixSombre ?: isSystemInDarkTheme()
+            val reglerSombre = { s: Boolean -> choixSombre = s; Apparence.ecrire(this, s) }
+            DiabetCareTheme(sombre) {
                 // safeDrawingPadding : rien sous la barre d'état, la barre de navigation ni le clavier.
                 Surface(Modifier.fillMaxSize()) { Box(Modifier.safeDrawingPadding()) {
                     val vm: OnboardingViewModel = hiltViewModel()
@@ -56,7 +63,10 @@ class MainActivity : ComponentActivity() {
                         etat == EtatConsentement.CHARGEMENT -> Unit
                         intro -> Intro(vm, onTerminer = { reglerPdm -> intro = false; reglages = reglerPdm })
                         reglages -> EcranParametresPdm(onFermer = { reglages = false })
-                        else -> Conversation(onReglagesPdm = { reglages = true })
+                        else -> {
+                            val prenom by vm.prenom.collectAsState()
+                            Conversation(prenom, sombre, reglerSombre, onReglagesPdm = { reglages = true })
+                        }
                     }
                 } }
             }
@@ -66,7 +76,7 @@ class MainActivity : ComponentActivity() {
 
 /** L'app, c'est la conversation : menu latéral pour le reste, comme les assistants IA. */
 @Composable
-private fun Conversation(onReglagesPdm: () -> Unit, home: HomeViewModel = hiltViewModel(), chat: ChatViewModel = hiltViewModel()) {
+private fun Conversation(prenom: String?, sombre: Boolean, onSombre: (Boolean) -> Unit, onReglagesPdm: () -> Unit, home: HomeViewModel = hiltViewModel(), chat: ChatViewModel = hiltViewModel()) {
     val tiroir = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
     val lecture by home.derniere.collectAsState(initial = null)
@@ -82,12 +92,16 @@ private fun Conversation(onReglagesPdm: () -> Unit, home: HomeViewModel = hiltVi
                 onAutoriserCapteur = autoriserCapteur,
                 rappels = home.rappels,
                 onRappels = home::reglerRappels,
+                sombre = sombre,
+                onSombre = onSombre,
                 onNouvelleConversation = { chat.nouvelleConversation(); fermer() },
                 onReglagesPdm = { fermer(); onReglagesPdm() },
             )
         },
     ) {
-        ChatScreen(chat) { BarreHaute(lecture, onMenu = { scope.launch { tiroir.open() } }) }
+        ChatScreen(chat, prenom) {
+            BarreHaute(lecture, onMenu = { scope.launch { tiroir.open() } }, onNouvelle = chat::nouvelleConversation)
+        }
     }
 }
 

@@ -65,7 +65,14 @@ import fr.diabetcare.confident.core.data.RepasRepository
 import fr.diabetcare.confident.feature.assistant.Assistant
 import fr.diabetcare.confident.feature.assistant.Contexte
 import fr.diabetcare.confident.feature.meal.BaseAliments
+import fr.diabetcare.confident.ui.Bille
 import fr.diabetcare.confident.veille.RappelRepas
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import java.time.LocalTime
 import javax.inject.Inject
 import kotlin.math.roundToInt
@@ -161,15 +168,16 @@ class ChatViewModel @Inject constructor(
 
 val FLECHES = mapOf("UP" to "↑", "UP_RIGHT" to "↗", "FLAT" to "→", "DOWN_RIGHT" to "↘", "DOWN" to "↓")
 
+/** Entrées de l'accueil (maquette) : titre, précision, message envoyé. */
 private val SUGGESTIONS = listOf(
-    Triple("🍟 Paquet de chips", "je calcule les glucides", "je viens de m'envoyer un paquet de chips"),
-    Triple("🎉 On fait la fête ?", "les bons réflexes", "on fait la fête ce soir"),
-    Triple("🔁 Comme d'hab", "ton repas habituel", "comme d'hab"),
-    Triple("⚽ Je vais au sport", "le bon réflexe PDM", "je vais au sport"),
+    Triple("🍪  Grignotage", "un petit creux", "Grignotage"),
+    Triple("🍽️  Repas", "je passe à table", "Repas"),
+    Triple("🥂  On fait la fête ?", "les bons réflexes", "On fait la fête"),
+    Triple("🏃  Je vais au sport", "avant de partir", "Je vais au sport"),
 )
 
 @Composable
-fun ChatScreen(vm: ChatViewModel, barreHaute: @Composable () -> Unit) {
+fun ChatScreen(vm: ChatViewModel, prenom: String?, barreHaute: @Composable () -> Unit) {
     var saisie by remember { mutableStateOf("") }
     val liste = rememberLazyListState()
     LaunchedEffect(vm.bulles.size, vm.reflechit) {
@@ -181,11 +189,11 @@ fun ChatScreen(vm: ChatViewModel, barreHaute: @Composable () -> Unit) {
         saisie = ""
     }
 
-    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+    Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).drawBehind { halo() }) {
         barreHaute()
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (vm.bulles.isEmpty()) {
-                Accueil(onSuggestion = envoyer)
+                Accueil(prenom, onSuggestion = envoyer)
             } else {
                 LazyColumn(
                     Modifier.fillMaxSize().padding(horizontal = 18.dp),
@@ -209,44 +217,56 @@ fun ChatScreen(vm: ChatViewModel, barreHaute: @Composable () -> Unit) {
             }
         }
         BarreSaisie(saisie, onChange = { saisie = it }, onEnvoyer = { envoyer(saisie) }, actif = !vm.reflechit)
-        Text(
-            "Le PDM reste l'unique décisionnaire.",
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.fillMaxWidth().padding(bottom = 10.dp),
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-        )
     }
 }
 
+/** Fond vivant de la maquette : halo vert d'eau et bleu, doux, en bas de l'écran. */
+private fun DrawScope.halo() {
+    drawRect(
+        Brush.radialGradient(
+            listOf(Color(0xFF6CC3C9).copy(alpha = .16f), Color.Transparent),
+            center = Offset(size.width * .2f, size.height * .95f),
+            radius = size.width * .8f,
+        ),
+    )
+    drawRect(
+        Brush.radialGradient(
+            listOf(Color(0xFF8FB4F0).copy(alpha = .14f), Color.Transparent),
+            center = Offset(size.width * .85f, size.height),
+            radius = size.width * .7f,
+        ),
+    )
+}
+
+private fun salutation(heure: Int = LocalTime.now().hour) = if (heure in 5..17) "Bonjour" else "Bonsoir"
+
 @Composable
-private fun Accueil(onSuggestion: (String) -> Unit) {
+private fun Accueil(prenom: String?, onSuggestion: (String) -> Unit) {
     Column(
         Modifier.fillMaxSize().padding(horizontal = 18.dp),
         verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Text("Salut 👋", style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.SemiBold)
+        Bille()
         Text(
-            "Qu'est-ce qui te ferait plaisir ?",
-            style = MaterialTheme.typography.titleLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(top = 6.dp, bottom = 24.dp),
+            if (prenom.isNullOrBlank()) "${salutation()}." else "${salutation()}, $prenom.",
+            fontSize = 32.sp, fontWeight = FontWeight.Medium, letterSpacing = (-1).sp,
+            modifier = Modifier.padding(top = 18.dp, bottom = 22.dp),
         )
-        SUGGESTIONS.chunked(2).forEach { ligne ->
-            Row(Modifier.fillMaxWidth().padding(bottom = 10.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ligne.forEach { (titre, detail, message) ->
-                    Column(
-                        Modifier
-                            .weight(1f)
-                            .clip(MaterialTheme.shapes.medium)
-                            .background(MaterialTheme.colorScheme.surfaceContainer)
-                            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.medium)
-                            .clickable { onSuggestion(message) }
-                            .padding(12.dp),
-                    ) {
-                        Text(titre, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
-                        Text(detail, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+        Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            SUGGESTIONS.forEach { (titre, detail, message) ->
+                Row(
+                    Modifier
+                        .shadow(6.dp, CircleShape, ambientColor = Color.Black.copy(alpha = .08f), spotColor = Color.Black.copy(alpha = .08f))
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.background)
+                        .clickable { onSuggestion(message) }
+                        .padding(horizontal = 16.dp, vertical = 9.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(titre, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                    Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -265,14 +285,6 @@ private fun MessageMoi(texte: String) {
                 .padding(horizontal = 14.dp, vertical = 10.dp),
         )
     }
-}
-
-@Composable
-private fun Avatar() {
-    Box(
-        Modifier.size(26.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
-        contentAlignment = Alignment.Center,
-    ) { Text("✦", color = MaterialTheme.colorScheme.primary, fontSize = 13.sp) }
 }
 
 /** Chiffres clés en gras : « 77 g de glucides », « 6,4 U », « 150 g », « 33 cl ». */
@@ -306,8 +318,8 @@ private fun MessageAssistant(
         onEcrite()
     }
     val fini = visibles >= b.texte.length
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Box(Modifier.padding(top = 2.dp)) { Avatar() }
+    // Comme la maquette : réponse en texte libre, sans bulle ni avatar.
+    Row {
         Column {
             Text(enGras(b.texte.take(visibles)), style = MaterialTheme.typography.bodyLarge.copy(lineHeight = 23.sp))
             AnimatedVisibility(fini && b.bilan != null, enter = fadeIn() + slideInVertically { it / 3 }) {
@@ -334,21 +346,15 @@ private fun MessageAssistant(
     }
 }
 
+/** Bilan de la maquette : insuline puis glucides, en grand ; la glycémie est déjà en haut de l'écran. */
 @Composable
-private fun CarteBilan(bilan: Assistant.Bilan, glycemie: String?) {
-    Row(
-        Modifier
-            .padding(top = 10.dp)
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(14.dp))
-            .padding(horizontal = 12.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-    ) {
-        Chiffre("Glucides", "${bilan.glucidesG} g")
-        bilan.insulineU?.let { Chiffre("Insuline repas", "${formaterU(it)} U") }
-        glycemie?.let { Chiffre("Glycémie", it) }
+private fun CarteBilan(bilan: Assistant.Bilan, @Suppress("UNUSED_PARAMETER") glycemie: String?) {
+    Column(Modifier.padding(top = 12.dp).fillMaxWidth()) {
+        androidx.compose.material3.HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+        Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
+            bilan.insulineU?.let { Chiffre("Insuline repas", "${formaterU(it)} U") }
+            Chiffre("Glucides", "${bilan.glucidesG} g")
+        }
     }
 }
 
@@ -361,15 +367,14 @@ private fun formaterU(u: Double): String {
 private fun Chiffre(libelle: String, valeur: String) {
     Column {
         Text(libelle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(valeur, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+        Text(valeur, fontSize = 28.sp, fontWeight = FontWeight.Medium, letterSpacing = (-.6).sp)
     }
 }
 
 @Composable
 private fun Reflexion() {
     val transition = rememberInfiniteTransition(label = "points")
-    Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        Avatar()
+    Row {
         Row(Modifier.padding(top = 10.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
             repeat(3) { i ->
                 val haut by transition.animateFloat(
@@ -400,19 +405,20 @@ private fun Reflexion() {
 @Composable
 private fun BarreSaisie(texte: String, onChange: (String) -> Unit, onEnvoyer: () -> Unit, actif: Boolean) {
     val peutEnvoyer = actif && texte.isNotBlank()
+    // Saisie flottante de la maquette : pilule ombrée au-dessus du halo.
     Row(
         Modifier
-            .padding(horizontal = 12.dp, vertical = 6.dp)
+            .padding(horizontal = 14.dp, vertical = 12.dp)
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(MaterialTheme.colorScheme.surfaceContainer)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.large)
-            .padding(start = 18.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+            .shadow(14.dp, CircleShape, ambientColor = Color.Black.copy(alpha = .10f), spotColor = Color.Black.copy(alpha = .10f))
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.background)
+            .padding(start = 20.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.weight(1f)) {
             if (texte.isEmpty()) {
-                Text("Écris-moi…", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("Écris un message", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             BasicTextField(
                 value = texte,

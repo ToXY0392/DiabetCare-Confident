@@ -57,6 +57,8 @@ class Assistant(
         dernierBilan = null
         enAttente?.let { attente -> return poidsRecu(attente, message, contexte) }
 
+        if (GRIGNOTAGE.matches(message.trim())) return redaction.grignotage()
+        if (REPAS.matches(message.trim())) return redaction.repas()
         if (COMME_D_HAB.containsMatchIn(message)) return commeDHab(contexte)
 
         val trouve = aliments.rechercher(message, max = 1).firstOrNull()
@@ -119,6 +121,9 @@ class Assistant(
             .containsMatchIn(message.replace("à", "a").replace("ç", "c").replace("ê", "e"))
 
     private companion object {
+        /** Entrées de l'accueil, envoyées telles quelles. */
+        val GRIGNOTAGE = Regex("""grignotage|je grignote""", RegexOption.IGNORE_CASE)
+        val REPAS = Regex("""repas|je passe à table""", RegexOption.IGNORE_CASE)
         val COMME_D_HAB = Regex("""comme d.hab|comme d.habitude|l.habituel""", RegexOption.IGNORE_CASE)
     }
 }

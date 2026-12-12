@@ -107,3 +107,30 @@
   écriture au stylet désactivée sur l'AVD (`settings secure stylus_handwriting_enabled 0`).
 - Règles user durcies : AUCUNE initiative (ne faire que ce qui est demandé), ne jamais jouer l'animation ni quitter
   la planche, un seul onglet. Dictée vocale : bruits parasites possibles → demander si une phrase paraît hors sujet.
+
+## 2026-12-12 soir — vocal, Gemma, premier test sur vrai téléphone
+- Fusionnées : #62 Gemma 4 E2B (reformule, garde-fou chiffres), #63 mode vocal (reco sur l'appareil + TTS + réécoute),
+  #64 coupure de parole (écoute pendant la lecture, filtre anti-écho par mots lus), #65 « Tout effacer » (tiroir,
+  section « Mes données », clearApplicationUserData) + plan. Photos PDM : en mémoire seulement (vérifié).
+- PR #66 OUVERTE (branche feat/marques-photo-bolus), CI non surveillée, pas fusionnée (user : « on arrête ») :
+  extrait Open Food Facts embarqué (75 983 produits FR, glucides, scans ≥ 5, flag boisson, ODbL cité dans README),
+  Ciqual prioritaire à égalité, « redbull » → Red Bull ; photo unique de l'écran « Bolus » Omnipod 5 remplit
+  cible, corriger si sup., ratio, facteur, durée (boutons Scanner par champ retirés).
+- Téléphone réel : Pixel 8a (`41031JEKB03416`), 8 Go RAM. Pixel Watch 2 aussi connectée en adb sans fil.
+  Modèle Gemma copié dans l'app : `adb push` vers /data/local/tmp puis `run-as fr.diabetcare.confident cp … files/`
+  (MSYS_NO_PATHCONV=1 obligatoire). Fichier local : scratchpad/gemma (temporaire). Source :
+  huggingface.co/litert-community/gemma-4-E2B-it-litert-lm, fichier gemma-4-E2B-it.litertlm (2,59 Go, Apache 2.0).
+- Vu sur téléphone : G7 en direct OK (268 →). Premier lancement, prénom OK.
+- Retours utilisateur (problèmes ouverts) :
+  1. Gemma lent et « merdique » : reformule de façon confuse, n'apporte aucune compréhension. Proposé : le désactiver
+     pour l'instant, retenter plus tard (consigne revue, GPU). Non décidé.
+  2. « vodka redbull » non compris (un seul aliment par phrase, repose la même question) → phase 6b cocktails, priorité.
+  3. Photo Bolus : la durée d'action n'est pas reprise (cause inconnue : besoin du texte OCR réel, proposé de le logger
+     en debug). Non fait.
+  4. Bolus maximum : « chacun son choix » → le rendre facultatif (modèle, migration 5→6, calcul, assistant, formulaire).
+     Plan présenté, NON validé.
+  5. L'utilisateur : « si l'IA et l'app ne sont pas plus performantes, elle est inutile » → priorité à la compréhension
+     (cocktails, marques, phrases libres), pas au ton.
+- Textes légaux citent encore seulement Ciqual (changer = nouvelle version à ré-accepter).
+- Vraies photos PDM de l'utilisateur (écran Bolus, basal, programmes basaux) : dans le dossier images de la session
+  497eaad5 (Temp\claude\…\images\4-6.jpg), jamais dans le dépôt.

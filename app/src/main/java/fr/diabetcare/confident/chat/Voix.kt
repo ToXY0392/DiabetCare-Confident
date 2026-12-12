@@ -48,46 +48,80 @@ class Voix(private val context: Context) {
     val disponible: Boolean
         get() = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && SpeechRecognizer.isOnDeviceRecognitionAvailable(context)
 
+    /** Texte en cours de lecture : ce que le micro en capte est de l'écho, pas l'utilisateur. */
+    private var texteLu = ""
+
     /** Écoute une phrase ; [onTexte] reçoit la transcription (rien si silence ou erreur). */
     fun ecouter(onTexte: (String) -> Unit) {
-        if (!disponible || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
         arreterLecture()
+        demarrer(onTexte)
+    }
+
+    private fun demarrer(onTexte: (String) -> Unit) {
+        if (!disponible || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
         val r = reconnaissance ?: SpeechRecognizer.createOnDeviceSpeechRecognizer(context).also { reconnaissance = it }
         r.setRecognitionListener(object : RecognitionListener {
             override fun onResults(resultats: Bundle?) {
                 ecoute = false
-                resultats?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
-                    ?.takeIf { it.isNotBlank() }?.let(onTexte)
+                val texte = resultats?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+                if (texte.isNullOrBlank() || (parle && estEcho(texte))) {
+                    if (parle) demarrer(onTexte) // écho ou silence pendant la lecture : on continue d'écouter
+                    return
+                }
+                arreterLecture()
+                onTexte(texte)
             }
-            override fun onError(erreur: Int) { ecoute = false }
+            override fun onError(erreur: Int) {
+                ecoute = false
+                if (parle) demarrer(onTexte)
+            }
             override fun onReadyForSpeech(params: Bundle?) { ecoute = true }
             override fun onBeginningOfSpeech() = Unit
             override fun onRmsChanged(rms: Float) = Unit
             override fun onBufferReceived(buffer: ByteArray?) = Unit
             override fun onEndOfSpeech() = Unit
-            override fun onPartialResults(partiels: Bundle?) = Unit
+            override fun onPartialResults(partiels: Bundle?) {
+                // L'utilisateur coupe la parole : la voix se tait, l'écoute continue.
+                val texte = partiels?.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION)?.firstOrNull()
+                if (parle && !texte.isNullOrBlank() && !estEcho(texte)) arreterLecture()
+            }
             override fun onEvent(type: Int, params: Bundle?) = Unit
         })
         r.startListening(
             Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE, "fr-FR")
-                .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true),
+                .putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true)
+                .putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true),
         )
         ecoute = true
     }
+
+    /** Vrai si presque tous les mots entendus figurent dans le texte lu (la voix de l'app captée par le micro). */
+    private fun estEcho(entendu: String): Boolean {
+        val lus = mots(texteLu).toSet()
+        val mots = mots(entendu)
+        return mots.isNotEmpty() && mots.count { it in lus } * 10 >= mots.size * 8
+    }
+
+    private fun mots(texte: String) = texte.lowercase(Locale.FRANCE).split(Regex("""[^\p{L}\p{N}]+""")).filter { it.isNotEmpty() }
 
     fun arreterEcoute() {
         reconnaissance?.cancel()
         ecoute = false
     }
 
-    /** Lit [texte] à voix haute, puis appelle [ensuite] (réécoute). */
-    fun lire(texte: String, ensuite: () -> Unit = {}) {
-        if (!lecteurPret) return ensuite()
-        apresLecture = ensuite
+    /**
+     * Lit [texte] à voix haute en écoutant déjà : l'utilisateur peut couper la parole.
+     * [onTexte] reçoit ce qu'il dit, pendant ou après la lecture.
+     */
+    fun lire(texte: String, onTexte: (String) -> Unit) {
+        if (!lecteurPret) return ecouter(onTexte)
+        texteLu = texte
+        apresLecture = { if (!ecoute) demarrer(onTexte) }
         parle = true
         lecteur.speak(texte, TextToSpeech.QUEUE_FLUSH, null, "reponse")
+        demarrer(onTexte)
     }
 
     fun arreterLecture() {

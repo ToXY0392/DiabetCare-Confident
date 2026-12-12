@@ -65,3 +65,26 @@
 - Build complet local ~10 min : lancer en arrière-plan.
 - Pas de Python sur le PC ; commit multi-ligne via Bash (heredoc), pas PowerShell.
 - `bin/` (artefacts IDE) ignoré.
+
+## 2026-12-11 — suite (PR #46 à #53 fusionnées)
+- #46 service G7 au premier plan (notif imposée par Android, gardée) ; fraîcheur réévaluée toutes les 5 min.
+- #47 historique repas invisible (« comme la dernière fois », « comme d'hab ») — JAMAIS d'écran journal.
+- #48 mémoire bornée : repas 90 j (dernier par aliment gardé), lectures 30 j.
+- #49 rappels avant heures de repas apprises (≥3 jours, 15 min avant, 1 par créneau, interrupteur accueil).
+- #50/#51 alcools Ciqual + alias cocktails, boissons en cl ; #52 sport = « mode Activité » seulement, sans mémoire.
+- #53 alertes G7 : ↓ et ≤90 / ↑ et ≥250, 1 par épisode, rien sous 70 (Dexcom). À valider sur vrai téléphone.
+- Règles user : pas de journal, pas anxiogène, l'assistant ne parle pas s'il n'est pas sollicité (sauf rappels repas/alertes).
+- Suite : LLM local pour le ton (#28/#34), puis voix (#30). Pas encore testé : vrai G7, OCR Omnipod réel.
+
+## 2026-12-11 soir — branche design/interface-chat (maquette uniquement, rien dans l'app)
+- Maquette design/maquette-chat.html (servie par node sur 127.0.0.1:8766, script dans le scratchpad) :
+  cadre smartphone + tailles, glycémie centrée en haut, saisie en bas, pas de réponses suggérées,
+  10 formulations « Tu grignotes quoi ? », réponse par photo (chips / assiette), bilan = insuline + glucides.
+- Soirée : London Mule, Jägerbomb, Jäger pur (recettes et étiquettes réelles), quantité en verres,
+  langage de soirée tolérant (« du jager » = Jägerbomb), prévention alcool seulement en fin.
+- Tiroir : capteur G7, Réglages PDM (calculateur complet + programme basal en escalier), rappels, apparence Clair/Sombre.
+- Premier lancement : consentement (médical, données, CGU brouillon) → prénom → capteur (Dexcom G7 seul) → PDM (Plus tard) → « Bonsoir, prénom ».
+- Vraies valeurs PDM de l'utilisateur : design/donnees-perso.json, IGNORÉ par git, jamais dans le dépôt.
+- Plan : 3b basal, 6b bibliothèque cocktails, 8b mode vocal avec coupure de parole, 9b « Mes données » (plus tard).
+- Règles : un seul onglet Chrome pour la maquette ; rester sur la maquette tant que l'utilisateur ne demande pas le portage.
+- Suite : poursuivre le design (premier lancement à affiner), puis portage dans l'app quand l'utilisateur le décide.

@@ -50,7 +50,7 @@ class AssistantTest {
         val bilan = a.repondre("150", soiree)
         assertTrue(bilan, "77 g de glucides" in bilan)
         assertTrue(bilan, "6,4 U" in bilan)
-        assertTrue("gros bolus : rassurer — $bilan", "beaucoup" in bilan || "impressionner" in bilan)
+        assertTrue("gros bolus : pas de commentaire sur la taille — $bilan", "beaucoup" !in bilan && "inquiét" !in bilan)
         verifierTon(bilan)
     }
 

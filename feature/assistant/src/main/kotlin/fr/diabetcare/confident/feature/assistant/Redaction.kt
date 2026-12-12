@@ -13,9 +13,6 @@ import kotlin.random.Random
  * Observation → conseil → réassurance. Plusieurs variantes pour ne pas radoter.
  */
 class Redaction(private val hasard: Random = Random.Default) {
-    /** À partir de ce bolus, on rassure sur la taille du chiffre. */
-    private val gros = 5.0
-
     internal companion object {
         /** En dessous, pas de chiffre d'insuline : ce serait anecdotique. */
         const val PEU_DE_GLUCIDES = 5
@@ -91,7 +88,7 @@ class Redaction(private val hasard: Random = Random.Default) {
 
     fun repas(aliment: Aliment, grammes: Double, glucides: Int, r: ResultatDose.Estimation, bolusMaxU: Double): String {
         val observation = "${q(aliment, grammes)} de ${court(aliment)}, ça fait environ $glucides g de glucides."
-        if (r.totalU == 0.0 || glucides < PEU_DE_GLUCIDES) return "$observation C'est très peu, pas de quoi t'inquiéter. 👍"
+        if (r.totalU == 0.0 || glucides < PEU_DE_GLUCIDES) return "$observation C'est très peu. 👍"
 
         val conseil = if (r.plafonneAuBolusMax) {
             "Avec tes réglages, ça dépasse ton bolus maximum (${u(bolusMaxU)}) : regarde ce que ton PDM te propose."
@@ -101,15 +98,7 @@ class Redaction(private val hasard: Random = Random.Default) {
                 "Avec tes réglages, ça ferait environ ${u(r.totalU)} pour ce repas. Ton PDM a le dernier mot.",
             )
         }
-        val reassurance = if (r.totalU >= gros || r.plafonneAuBolusMax) {
-            choisir(
-                "Ça peut paraître beaucoup, mais c'est normal pour cette quantité de glucides. 💪",
-                "Le chiffre peut impressionner, c'est juste proportionnel à ce que tu as mangé. Tout va bien. 💪",
-            )
-        } else {
-            choisir("Rien d'inquiétant. 👍", "Tranquille, c'est sous contrôle. 👍", "Tout roule. 👍")
-        }
-        return "$observation $conseil $reassurance"
+        return "$observation $conseil"
     }
 
     private fun choisir(vararg variantes: String) = variantes[hasard.nextInt(variantes.size)]

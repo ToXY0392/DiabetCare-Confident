@@ -65,13 +65,18 @@ feature/charts       graphes à la demande
 | 6 | Repas : favoris, historique, boissons, puis photo | À faire |
 | 7 | Contexte (sport, soirée, alcool) + règles hypo retardée + notifications | À faire |
 | 8 | LLM local (ton) puis voix | À faire |
+| 8b | Mode vocal : écoute → réponse lue → réécoute ; on peut lui couper la parole (détection de voix pendant la lecture, micro source « appel » anti-écho) | À faire |
+| 3b | Réglages PDM : ajouter le programme basal (créneaux horaires et débit en U/h, saisi ou lu par photo du PDM). Usage à préciser ; ne modifie jamais une dose | À faire |
+| 9b | Tiroir « Mes données » (retiré de la maquette, gardé pour plus tard) : info (lectures 30 j, repas 90 j, rien ne quitte le téléphone) + « Oublier mes habitudes » (efface les repas → habitudes et heures de rappel repartent de zéro) + « Tout effacer » (retour au premier lancement), avec confirmation. Jamais de liste des repas ni d'export | Plus tard |
+| 6b | Bibliothèque cocktails : 102 IBA + classiques (London Mule, Jägerbomb…), glucides calculés par ingrédients (Ciqual + étiquettes). Comprendre le langage de soirée et les fautes (« du jager » = Jägerbomb, jaeger/jagger/jb…) | À faire |
 | 9 | Graphes à la demande, polish UI apaisante | À faire |
 
 ## 5. Points ouverts
 
 1. ~~Open Food Facts vs 100 % local~~ → **100 % local, Ciqual 2025.**
 2. ~~Code BLE Glucose For Watch~~ → porté (phase 2).
-3. **iOS** : hors périmètre ? (le mode compagnon G7 est spécifique Android.)
+3. **Capteurs** : seul le Dexcom G7 est pris en charge. Aucune recherche faite sur FreeStyle Libre (Abbott) pour l'instant.
+4. **iOS** : hors périmètre ? (le mode compagnon G7 est spécifique Android.)
 4. **Taille modèle LLM** (~1–2 Go) : téléchargement au premier lancement ou intégré ?
 5. **Statut réglementaire** : une idée de dose, même en conseil, peut faire qualifier l'app de dispositif médical
    (MDR classe IIa+). Tranché provisoirement : usage personnel uniquement.

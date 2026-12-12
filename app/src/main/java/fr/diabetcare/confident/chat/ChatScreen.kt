@@ -64,6 +64,7 @@ import fr.diabetcare.confident.core.data.ParametresPdmRepository
 import fr.diabetcare.confident.core.data.RepasRepository
 import fr.diabetcare.confident.feature.assistant.Assistant
 import fr.diabetcare.confident.feature.assistant.Contexte
+import fr.diabetcare.confident.feature.llm.Reformulateur
 import fr.diabetcare.confident.feature.meal.BaseAliments
 import fr.diabetcare.confident.ui.Bille
 import fr.diabetcare.confident.veille.RappelRepas
@@ -98,6 +99,7 @@ class ChatViewModel @Inject constructor(
     private val parametres: ParametresPdmRepository,
     private val lectures: LectureRepository,
     private val repas: RepasRepository,
+    private val reformulateur: Reformulateur,
     @ApplicationContext private val contexteApp: Context,
 ) : ViewModel() {
     private var assistant = nouvelAssistant()
@@ -143,7 +145,9 @@ class ChatViewModel @Inject constructor(
                 minuteDuJour = maintenant.hour * 60 + maintenant.minute,
                 habitudes = repas.habitudes(),
             )
-            val reponse = assistant.repondre(texte, contexte)
+            // Chiffres et contenu : assistant déterministe. Gemma ne fait que la mise en mots (garde-fou sur les chiffres).
+            val brute = assistant.repondre(texte, contexte)
+            val reponse = reformulateur.reformuler(brute) ?: brute
             delay(PAUSE_REFLEXION_MS)
             bulles += Bulle(
                 prochainId++,

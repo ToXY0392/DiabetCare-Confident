@@ -15,6 +15,8 @@ import fr.diabetcare.confident.core.data.ParametresPdmRepository
 import fr.diabetcare.confident.core.data.ProfilRepository
 import fr.diabetcare.confident.core.data.RepasRepository
 import fr.diabetcare.confident.core.security.DatabaseKeyManager
+import fr.diabetcare.confident.feature.llm.GemmaReformulateur
+import fr.diabetcare.confident.feature.llm.Reformulateur
 import fr.diabetcare.confident.feature.meal.BaseAliments
 import fr.diabetcare.confident.veille.VeilleCapteurService
 import javax.inject.Singleton
@@ -47,6 +49,11 @@ object DataModule {
 
     @Provides
     fun repasRepository(db: AppDatabase) = RepasRepository(db.repasDao())
+
+    /** Gemma 4 E2B local : chargé une fois, à la première réponse, si le fichier du modèle est présent. */
+    @Provides
+    @Singleton
+    fun reformulateur(@ApplicationContext context: Context): Reformulateur = GemmaReformulateur(context)
 
     /** Table Ciqual embarquée (~190 Ko), chargée une fois. */
     @Provides

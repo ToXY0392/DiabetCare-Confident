@@ -42,6 +42,7 @@ dependencies {
     implementation(project(":feature:dose"))
     implementation(project(":feature:context"))
     implementation(project(":feature:assistant"))
+    implementation(project(":feature:llm"))
     implementation(project(":feature:charts"))
 
     implementation(libs.androidx.core.ktx)

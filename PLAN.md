@@ -65,8 +65,8 @@ feature/charts       graphes à la demande
 | 6 | Repas : favoris, historique, boissons, puis photo | Partiel : « comme d'hab » invisible (#47), mémoire bornée (#48), boissons/alcools (#50, #51) ; photo à faire |
 | 7 | Contexte (sport, soirée, alcool) + règles hypo retardée + notifications | Partiel : service G7 (#46), rappels repas (#49), mode Activité (#52), alertes G7 (#53, à valider sur vrai téléphone) ; hypo retardée à faire |
 | D | Design : maquette conversation, tiroir, premier lancement (`design/`) | Base faite (PR #55) |
-| P | **Portage du design dans l'app** (Compose) | **En cours** |
-| 8 | LLM local Gemma 4 E2B (ton, conversation) puis voix | À faire |
+| P | Portage du design dans l'app (Compose) : thème, premier lancement, accueil, conversation, tiroir | Fait (PR #58, #59, #60) ; non vérifié sur vrai téléphone ; logo à changer |
+| 8 | LLM local Gemma 4 E2B (ton, conversation) puis voix | **En cours** |
 | 8b | Mode vocal : écoute → réponse lue → réécoute ; on peut lui couper la parole (détection de voix pendant la lecture, micro source « appel » anti-écho) | À faire |
 | 3b | Réglages PDM : ajouter le programme basal (créneaux horaires et débit en U/h, saisi ou lu par photo du PDM). Usage à préciser ; ne modifie jamais une dose | À faire |
 | 9b | Tiroir « Mes données » (retiré de la maquette, gardé pour plus tard) : info (lectures 30 j, repas 90 j, rien ne quitte le téléphone) + « Oublier mes habitudes » (efface les repas → habitudes et heures de rappel repartent de zéro) + « Tout effacer » (retour au premier lancement), avec confirmation. Jamais de liste des repas ni d'export | Plus tard |

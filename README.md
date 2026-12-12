@@ -2,98 +2,102 @@
 
 # DiabetCare Confident
 
-### Vivre avec son diabète, simplement.
+### Living with diabetes, simply.
 
-<img alt="En développement" src="https://img.shields.io/badge/statut-en%20d%C3%A9veloppement-F2B705?style=for-the-badge">
-<img alt="100 % local" src="https://img.shields.io/badge/donn%C3%A9es-100%20%25%20locales-34A853?style=for-the-badge">
-<img alt="Dexcom G7" src="https://img.shields.io/badge/capteur-Dexcom%20G7-C0CA33?style=for-the-badge">
+**English** · [Français](README.fr.md)
+
+<img alt="In development" src="https://img.shields.io/badge/status-in%20development-F2B705?style=for-the-badge">
+<img alt="100% local" src="https://img.shields.io/badge/data-100%25%20local-34A853?style=for-the-badge">
+<img alt="Dexcom G7" src="https://img.shields.io/badge/sensor-Dexcom%20G7-C0CA33?style=for-the-badge">
 <img alt="Omnipod 5" src="https://img.shields.io/badge/PDM-Omnipod%205-7CB342?style=for-the-badge">
-<img alt="Pas un dispositif médical" src="https://img.shields.io/badge/pas%20un-dispositif%20m%C3%A9dical-EA4335?style=for-the-badge">
+<img alt="Not a medical device" src="https://img.shields.io/badge/not%20a-medical%20device-EA4335?style=for-the-badge">
 
 </div>
 
 > [!CAUTION]
-> **⚕️ Pas un dispositif médical.**
-> L'appli est une aide à la réflexion. Elle ne pilote pas la pompe : **votre PDM reste le seul à décider** de toute dose.
-> Elle ne remplace ni votre PDM, ni l'avis de votre équipe soignante.
+> **⚕️ Not a medical device.**
+> The app is a thinking aid. It does not control the pump: **your PDM is the only one that decides** on any dose.
+> It replaces neither your PDM nor the advice of your care team.
 
-## 🩺 Ce que fait l'appli
+## 🩺 What the app does
 
-DiabetCare Confident est un compagnon Android qui **se parle comme un ami** : vous dites ce que vous mangez, il estime les glucides et vous donne la dose que votre PDM devrait proposer.
+DiabetCare Confident is an Android companion that **talks like a friend**: you say what you are eating, it estimates the carbs and gives you the dose your PDM should suggest.
 
-> « Je viens de manger un paquet de chips. »
-> « Ça pesait combien ? » — « 150 g. »
-> « Ça fait environ 77 g de glucides. Ton PDM devrait te proposer autour de 7 U. »
+> “I just ate a bag of chips.”
+> “How much did it weigh?” — “150 g.”
+> “That's about 77 g of carbs. Your PDM should suggest around 7 U.”
 
-- 💬 **Conversation** courte, amicale et rassurante, jamais alarmiste.
-- 🍽️ **Glucides** estimés depuis la table Ciqual, au poids, à la portion ou en photo.
-- 📡 **Glycémie** lue en direct sur le **Dexcom G7**, en Bluetooth, jamais saisie à la main.
-- 🧮 **Dose** calculée de façon déterministe avec les réglages de votre PDM ; l'IA ne fait que la mise en mots.
-- 🎉 **Situations atypiques** : sport, soirée, alcool.
+The app itself speaks French.
 
-## 🔒 Vos données restent chez vous
+- 💬 **Conversation**: short, friendly and reassuring, never alarming.
+- 🍽️ **Carbs** estimated from the Ciqual table, by weight, by portion or from a photo.
+- 📡 **Glucose** read live from the **Dexcom G7** over Bluetooth, never typed in by hand.
+- 🧮 **Dose** computed deterministically from your PDM settings; the AI only puts it into words.
+- 🎉 **Unusual situations**: sport, parties, alcohol.
 
-- 📍 Tout reste sur le téléphone, dans une base **chiffrée**. L'appli n'a **pas accès à internet**.
-- 🚫 Aucun compte, aucun serveur, aucune publicité, aucune mesure d'audience.
-- 🗓️ Mémoire bornée : lectures du capteur 30 jours, repas 90 jours. Pas de journal à consulter.
+## 🔒 Your data stays with you
 
-## 🚧 Où en est le projet
+- 📍 Everything stays on the phone, in an **encrypted** database. The app has **no internet access**.
+- 🚫 No account, no server, no ads, no analytics.
+- 🗓️ Bounded memory: sensor readings 30 days, meals 90 days. No log to browse.
 
-| Étape | État |
+## 🚧 Project status
+
+| Step | Status |
 |---|---|
-| Onboarding, consentement, stockage chiffré | ✅ |
-| Lecture du Dexcom G7 (mode compagnon) | ✅ |
-| Réglages PDM (saisie ou photo) | ✅ |
-| Calcul de dose déterministe | ✅ |
-| Assistant texte (repas, boissons, sport, rappels) | ✅ |
-| Nouvelle interface conversationnelle | 🎨 maquette en cours |
-| IA locale pour le ton, puis voix | ⏳ |
+| Onboarding, consent, encrypted storage | ✅ |
+| Dexcom G7 reading (companion mode) | ✅ |
+| PDM settings (manual entry or photo) | ✅ |
+| Deterministic dose calculation | ✅ |
+| Text assistant (meals, drinks, sport, reminders) | ✅ |
+| New conversational interface | 🎨 mockup in progress |
+| Local AI for tone, then voice | ⏳ |
 
-Détail : [PLAN.md](PLAN.md) et le tableau GitHub Projects.
+Details: [PLAN.md](PLAN.md) (in French) and the GitHub Projects board.
 
-## 📚 Données
+## 📚 Data
 
-Glucides des aliments : Table de composition nutritionnelle **Ciqual 2025**, ANSES (doi:10.57745/RDMHWY), Licence Ouverte Etalab 2.0. Extrait embarqué : `feature/meal/src/main/assets/ciqual_glucides.csv`.
+Food carbohydrates: **Ciqual 2025** food composition table, ANSES (doi:10.57745/RDMHWY), Etalab Open Licence 2.0. Embedded extract: `feature/meal/src/main/assets/ciqual_glucides.csv`.
 
-## ⚖️ Licence
+## ⚖️ License
 
-Aucune licence : tous droits réservés.
+No license: all rights reserved.
 
-## 🛠️ Développeurs
+## 🛠️ Developers
 
 <details>
-<summary><b>Compiler depuis les sources</b></summary>
+<summary><b>Build from source</b></summary>
 
 <br>
 
-Il faut un **JDK 17+** (celui d'Android Studio convient) et le SDK Android `platforms;android-37.1`.
+You need **JDK 17+** (the one bundled with Android Studio works) and the Android SDK `platforms;android-37.1`.
 
 ```bash
-./gradlew build          # compilation, tests unitaires, lint
-./gradlew assembleDebug  # APK debug : app/build/outputs/apk/debug/
+./gradlew build          # compile, unit tests, lint
+./gradlew assembleDebug  # debug APK: app/build/outputs/apk/debug/
 ```
 
 </details>
 
 <details>
-<summary><b>Structure du projet</b></summary>
+<summary><b>Project structure</b></summary>
 
 <br>
 
-| Module | Rôle |
+| Module | Role |
 |---|---|
 | `app` | Navigation, onboarding |
-| `core/model` | Entités (Kotlin pur) |
-| `core/data` | Stockage chiffré |
-| `core/security` | Keystore, consentement |
-| `feature/cgm-bridge` | Lecture Dexcom G7 en Bluetooth (écoute seule) |
-| `feature/pdm-scan` | Réglages PDM (saisie ou photo) |
-| `feature/meal` | Base aliments Ciqual, quantités, portions |
-| `feature/dose` | Calcul déterministe, sans écran (sert l'assistant) |
-| `feature/context` | Sport, soirée, alcool |
-| `feature/assistant` | Conversation, puis IA locale et voix |
-| `feature/charts` | Graphiques à la demande |
-| `design/` | Maquette de l'interface |
+| `core/model` | Entities (pure Kotlin) |
+| `core/data` | Encrypted storage |
+| `core/security` | Keystore, consent |
+| `feature/cgm-bridge` | Dexcom G7 over Bluetooth (listen only) |
+| `feature/pdm-scan` | PDM settings (manual entry or photo) |
+| `feature/meal` | Ciqual food database, quantities, portions |
+| `feature/dose` | Deterministic calculation, no screen (used by the assistant) |
+| `feature/context` | Sport, parties, alcohol |
+| `feature/assistant` | Conversation, then local AI and voice |
+| `feature/charts` | Charts on demand |
+| `design/` | Interface mockup |
 
 </details>
 
@@ -102,11 +106,11 @@ Il faut un **JDK 17+** (celui d'Android Studio convient) et le SDK Android `plat
 
 <br>
 
-- `main` : publication, protégée (PR + CI verte).
-- `develop/integration` : intégration ; branches de travail `feat/…`, `fix/…`, `design/…`.
+- `main`: release, protected (PR + green CI).
+- `develop/integration`: integration; working branches `feat/…`, `fix/…`, `design/…`.
 
 </details>
 
 <br>
 
-<sub>Dexcom et Dexcom G7 sont des marques de Dexcom, Inc. ; Omnipod 5 est une marque d'Insulet Corporation ; Android est une marque de Google LLC. Ce projet indépendant n'est ni affilié à ces sociétés, ni approuvé par elles.</sub>
+<sub>Dexcom and Dexcom G7 are trademarks of Dexcom, Inc.; Omnipod 5 is a trademark of Insulet Corporation; Android is a trademark of Google LLC. This independent project is neither affiliated with nor endorsed by these companies.</sub>

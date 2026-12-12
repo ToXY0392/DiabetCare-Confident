@@ -12,6 +12,7 @@ import fr.diabetcare.confident.core.data.AppDatabase
 import fr.diabetcare.confident.core.data.ConsentementRepository
 import fr.diabetcare.confident.core.data.LectureRepository
 import fr.diabetcare.confident.core.data.ParametresPdmRepository
+import fr.diabetcare.confident.core.data.ProfilRepository
 import fr.diabetcare.confident.core.data.RepasRepository
 import fr.diabetcare.confident.core.security.DatabaseKeyManager
 import fr.diabetcare.confident.feature.meal.BaseAliments
@@ -34,6 +35,9 @@ object DataModule {
 
     @Provides
     fun consentementRepository(db: AppDatabase) = ConsentementRepository(db.consentementDao())
+
+    @Provides
+    fun profilRepository(db: AppDatabase) = ProfilRepository(db.profilDao())
 
     @Provides
     fun lectureRepository(db: AppDatabase) = LectureRepository(db.lectureDao())

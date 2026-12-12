@@ -32,7 +32,7 @@ import dagger.hilt.android.AndroidEntryPoint
 import fr.diabetcare.confident.chat.ChatScreen
 import fr.diabetcare.confident.feature.pdmscan.ParametresPdmScreen
 import fr.diabetcare.confident.onboarding.EtatConsentement
-import fr.diabetcare.confident.onboarding.OnboardingScreen
+import fr.diabetcare.confident.onboarding.PremierLancement
 import fr.diabetcare.confident.onboarding.OnboardingViewModel
 import fr.diabetcare.confident.pdm.ParametresPdmViewModel
 
@@ -49,12 +49,14 @@ class MainActivity : ComponentActivity() {
                     val vm: OnboardingViewModel = hiltViewModel()
                     val etat by vm.etat.collectAsState()
                     var reglages by rememberSaveable { mutableStateOf(false) }
-                    when (etat) {
-                        EtatConsentement.CHARGEMENT -> Unit
-                        EtatConsentement.REQUIS -> OnboardingScreen(onAccepter = vm::accepter)
-                        EtatConsentement.DONNE ->
-                            if (reglages) EcranParametresPdm(onFermer = { reglages = false })
-                            else Conversation(onReglagesPdm = { reglages = true })
+                    // Le consentement est enregistré au milieu du premier lancement : on garde l'intro jusqu'au bout.
+                    var intro by rememberSaveable { mutableStateOf(false) }
+                    if (etat == EtatConsentement.REQUIS) intro = true
+                    when {
+                        etat == EtatConsentement.CHARGEMENT -> Unit
+                        intro -> Intro(vm, onTerminer = { reglerPdm -> intro = false; reglages = reglerPdm })
+                        reglages -> EcranParametresPdm(onFermer = { reglages = false })
+                        else -> Conversation(onReglagesPdm = { reglages = true })
                     }
                 } }
             }
@@ -87,6 +89,21 @@ private fun Conversation(onReglagesPdm: () -> Unit, home: HomeViewModel = hiltVi
     ) {
         ChatScreen(chat) { BarreHaute(lecture, onMenu = { scope.launch { tiroir.open() } }) }
     }
+}
+
+@Composable
+private fun Intro(vm: OnboardingViewModel, onTerminer: (Boolean) -> Unit, home: HomeViewModel = hiltViewModel()) {
+    val lecture by home.derniere.collectAsState(initial = null)
+    val etat by vm.etat.collectAsState()
+    val (capteurAutorise, autoriserCapteur) = rememberPermissionCapteur(etat == EtatConsentement.DONNE)
+    PremierLancement(
+        lecture = lecture,
+        capteurAutorise = capteurAutorise,
+        onAutoriserCapteur = autoriserCapteur,
+        onConsentement = vm::accepter,
+        onPrenom = vm::enregistrerPrenom,
+        onTerminer = onTerminer,
+    )
 }
 
 /** Attend la lecture des derniers paramètres avant d'afficher le formulaire, pour le pré-remplir. */

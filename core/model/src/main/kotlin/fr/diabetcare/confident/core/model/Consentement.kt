@@ -7,4 +7,4 @@ data class Consentement(
 )
 
 /** Incrémenter à chaque changement du texte des avertissements : force un nouveau consentement. */
-const val VERSION_AVERTISSEMENTS_COURANTE = 1
+const val VERSION_AVERTISSEMENTS_COURANTE = 2 // 2 : avertissement médical, données, CGU (premier lancement de la maquette)

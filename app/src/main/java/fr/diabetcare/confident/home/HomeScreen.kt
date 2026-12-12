@@ -82,14 +82,15 @@ class HomeViewModel @Inject constructor(
  * Renvoie l'état de la permission Bluetooth et l'action pour la demander.
  */
 @Composable
-fun rememberPermissionCapteur(): Pair<Boolean, () -> Unit> {
+fun rememberPermissionCapteur(consentementDonne: Boolean = true): Pair<Boolean, () -> Unit> {
     val context = LocalContext.current
     val app = context.applicationContext as DiabetCareApp
     var accordee by remember { mutableStateOf(CompanionSensorLink.hasConnectPermission(context)) }
     val demande = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { accordee = it }
     val demandeNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
-    LaunchedEffect(accordee) {
-        if (!accordee) return@LaunchedEffect
+    // Écoute du G7 seulement après consentement.
+    LaunchedEffect(accordee, consentementDonne) {
+        if (!accordee || !consentementDonne) return@LaunchedEffect
         app.demarrerEcouteCapteur()
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=

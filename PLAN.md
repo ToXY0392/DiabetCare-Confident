@@ -20,7 +20,7 @@ bolus paraît gros.
 | Architecture | Multi-modules Gradle, MVVM + UDF, Hilt | Isoler le bridge BLE et le calcul |
 | Stockage | Room + SQLCipher, clé dans Android Keystore | Chiffré, 100 % local |
 | Aliments | Table Ciqual 2025 (ANSES, Licence Ouverte Etalab 2.0), embarquée | Glucides de ~3 400 aliments, hors ligne |
-| LLM local | Gemma (MediaPipe LLM Inference / AI Edge) | Reformulation du ton uniquement |
+| LLM local | **Gemma 4 E2B** (LiteRT-LM), seul modèle ; pas de Gemini Nano ni de LLM cloud | Conversation et ton ; jamais les chiffres |
 | Réglages PDM | Saisie ou photo (ML Kit Text Recognition, on-device) | Configurer les conseils, une fois |
 | Vision repas | TFLite (classif. aliments) + saisie poids | Estimation glucides |
 | Voix | SpeechRecognizer offline + TextToSpeech | Interaction vocale locale |
@@ -61,10 +61,12 @@ feature/charts       graphes à la demande
 | 2 | Bridge G7 porté depuis GfW | Fait (PR #41) ; service au premier plan à faire |
 | 3 | Réglages PDM (saisie ou photo) pour configurer les conseils | Fait (PR #42, #44) |
 | 4 | Calcul déterministe glucides → insuline, sans écran, 100 % couvert | Fait (PR #44) |
-| 5 | Assistant texte : « j'ai mangé X » → poids → glucides → conseil rassurant | En cours |
-| 6 | Repas : favoris, historique, boissons, puis photo | À faire |
-| 7 | Contexte (sport, soirée, alcool) + règles hypo retardée + notifications | À faire |
-| 8 | LLM local (ton) puis voix | À faire |
+| 5 | Assistant texte : « j'ai mangé X » → poids → glucides → conseil rassurant | Fait (PR #45) |
+| 6 | Repas : favoris, historique, boissons, puis photo | Partiel : « comme d'hab » invisible (#47), mémoire bornée (#48), boissons/alcools (#50, #51) ; photo à faire |
+| 7 | Contexte (sport, soirée, alcool) + règles hypo retardée + notifications | Partiel : service G7 (#46), rappels repas (#49), mode Activité (#52), alertes G7 (#53, à valider sur vrai téléphone) ; hypo retardée à faire |
+| D | Design : maquette conversation, tiroir, premier lancement (`design/`) | Base faite (PR #55) |
+| P | **Portage du design dans l'app** (Compose) | **En cours** |
+| 8 | LLM local Gemma 4 E2B (ton, conversation) puis voix | À faire |
 | 8b | Mode vocal : écoute → réponse lue → réécoute ; on peut lui couper la parole (détection de voix pendant la lecture, micro source « appel » anti-écho) | À faire |
 | 3b | Réglages PDM : ajouter le programme basal (créneaux horaires et débit en U/h, saisi ou lu par photo du PDM). Usage à préciser ; ne modifie jamais une dose | À faire |
 | 9b | Tiroir « Mes données » (retiré de la maquette, gardé pour plus tard) : info (lectures 30 j, repas 90 j, rien ne quitte le téléphone) + « Oublier mes habitudes » (efface les repas → habitudes et heures de rappel repartent de zéro) + « Tout effacer » (retour au premier lancement), avec confirmation. Jamais de liste des repas ni d'export | Plus tard |
@@ -77,6 +79,11 @@ feature/charts       graphes à la demande
 2. ~~Code BLE Glucose For Watch~~ → porté (phase 2).
 3. **Capteurs** : seul le Dexcom G7 est pris en charge. Aucune recherche faite sur FreeStyle Libre (Abbott) pour l'instant.
 4. **iOS** : hors périmètre ? (le mode compagnon G7 est spécifique Android.)
-4. **Taille modèle LLM** (~1–2 Go) : téléchargement au premier lancement ou intégré ?
+4. **LLM local** → **Gemma 4 E2B seul** (décidé le 2026-12-12). Licence Apache 2.0 (usage commercial permis).
+   Écartés : LLM cloud (Claude ou autre : payant par message, données de santé hors du téléphone, HDS) ;
+   Gemini Nano (quelques téléphones haut de gamme seulement, premier plan obligatoire, quota ; à reconsidérer plus tard).
+   Reste ouvert : modèle de ~2,6 Go (≈ 8 Go de RAM conseillés) téléchargé au premier lancement ou intégré ?
+   Le téléchargement imposerait un accès internet ponctuel → adapter les textes légaux.
+   Téléphones trop faibles : assistant actuel sans LLM. À tester : qualité du français, vitesse sur un téléphone moyen.
 5. **Statut réglementaire** : une idée de dose, même en conseil, peut faire qualifier l'app de dispositif médical
    (MDR classe IIa+). Tranché provisoirement : usage personnel uniquement.

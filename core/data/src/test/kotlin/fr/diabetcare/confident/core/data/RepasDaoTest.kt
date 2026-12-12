@@ -115,7 +115,7 @@ class RepasDaoTest {
         }
 
         db = Room.databaseBuilder(context, AppDatabase::class.java, nom)
-            .addMigrations(AppDatabase.MIGRATION_3_4)
+            .addMigrations(AppDatabase.MIGRATION_3_4, AppDatabase.MIGRATION_4_5)
             .allowMainThreadQueries()
             .build()
 

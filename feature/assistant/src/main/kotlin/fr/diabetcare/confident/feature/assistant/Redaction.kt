@@ -18,6 +18,16 @@ class Redaction(private val hasard: Random = Random.Default) {
         const val PEU_DE_GLUCIDES = 5
     }
 
+    /** Entrée « Grignotage » de l'accueil : une seule question, formulée de dix façons. */
+    fun grignotage() = choisir(
+        "Tu grignotes quoi ?", "Qu'est-ce qui te fait envie ?", "Qu'est-ce que tu as trouvé ?",
+        "Dis-moi tout, tu prends quoi ?", "Une petite pause ? Tu manges quoi ?", "Raconte, tu as pris quoi ?",
+        "C'est quoi, cette fois ?", "Sucré ou salé ?", "Tu as craqué pour quoi ?", "Allez, tu goûtes quoi ?",
+    )
+
+    /** Entrée « Repas » de l'accueil. */
+    fun repas() = "Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros."
+
     fun inconnu() = choisir(
         "Je ne retrouve pas cet aliment 🤔 Tu peux me le dire autrement ? Par exemple « chips », « coca » ou « pizza ».",
         "Hmm, celui-là je ne le connais pas. Essaie avec un autre mot, genre « croissant » ou « bière » ?",

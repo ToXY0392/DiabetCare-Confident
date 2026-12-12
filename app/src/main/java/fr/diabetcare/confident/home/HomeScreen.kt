@@ -20,7 +20,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -104,22 +108,18 @@ fun rememberPermissionCapteur(consentementDonne: Boolean = true): Pair<Boolean, 
 }
 
 @Composable
-fun BarreHaute(lecture: GlucoseReading?, onMenu: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().padding(start = 8.dp, end = 14.dp, top = 6.dp, bottom = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+/** Barre de la maquette : menu à gauche, glycémie au centre, nouvelle conversation à droite. */
+fun BarreHaute(lecture: GlucoseReading?, onMenu: () -> Unit, onNouvelle: () -> Unit) {
+    Box(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 6.dp)) {
         Box(
-            Modifier.size(42.dp).clip(CircleShape).clickable(onClick = onMenu),
+            Modifier.size(42.dp).clip(CircleShape).clickable(onClick = onMenu).align(Alignment.CenterStart),
             contentAlignment = Alignment.Center,
         ) { Text("≡", style = MaterialTheme.typography.headlineSmall) }
-        Text(
-            "DiabetCare",
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.weight(1f).padding(start = 4.dp),
-        )
-        PuceGlycemie(lecture)
+        Box(Modifier.align(Alignment.Center)) { PuceGlycemie(lecture) }
+        Box(
+            Modifier.size(42.dp).clip(CircleShape).clickable(onClick = onNouvelle).align(Alignment.CenterEnd),
+            contentAlignment = Alignment.Center,
+        ) { Text("✎", style = MaterialTheme.typography.titleLarge) }
     }
 }
 
@@ -167,6 +167,7 @@ private fun PuceGlycemie(lecture: GlucoseReading?) {
     }
 }
 
+/** Tiroir de la maquette : nouvelle conversation, capteur, Traitement (PDM), Assistant (rappels, apparence). */
 @Composable
 fun MenuLateral(
     lecture: GlucoseReading?,
@@ -174,56 +175,104 @@ fun MenuLateral(
     onAutoriserCapteur: () -> Unit,
     rappels: Boolean,
     onRappels: (Boolean) -> Unit,
+    sombre: Boolean,
+    onSombre: (Boolean) -> Unit,
     onNouvelleConversation: () -> Unit,
     onReglagesPdm: () -> Unit,
 ) {
-    ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.padding(horizontal = 12.dp, vertical = 20.dp)) {
-            Text(
-                "DiabetCare",
-                style = MaterialTheme.typography.titleLarge,
-                fontWeight = FontWeight.SemiBold,
-                modifier = Modifier.padding(start = 12.dp, bottom = 14.dp),
-            )
-            NavigationDrawerItem(label = { Text("💬  Nouvelle conversation") }, selected = false, onClick = onNouvelleConversation)
-            NavigationDrawerItem(label = { Text("⚙️  Mes réglages PDM") }, selected = false, onClick = onReglagesPdm)
-            NavigationDrawerItem(
-                label = { Text("🔔  Rappels de repas") },
-                badge = { Switch(checked = rappels, onCheckedChange = onRappels) },
-                selected = false,
-                onClick = { onRappels(!rappels) },
-            )
-            HorizontalDivider(Modifier.padding(vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
-            NavigationDrawerItem(
-                label = { Text("📡  Capteur G7") },
-                badge = {
+    val connecte = capteurAutorise && lecture != null && !lecture.stale
+    ModalDrawerSheet(drawerContainerColor = MaterialTheme.colorScheme.background) {
+        Column(Modifier.fillMaxHeight().padding(horizontal = 14.dp, vertical = 20.dp)) {
+            Ligne("✎", "Nouvelle conversation", onClick = onNouvelleConversation)
+            Spacer(Modifier.height(10.dp))
+            // Carte capteur.
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(MaterialTheme.colorScheme.surfaceVariant)
+                    .clickable(enabled = !capteurAutorise, onClick = onAutoriserCapteur).padding(14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                Box(Modifier.size(9.dp).background(
+                    if (connecte) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outline, CircleShape))
+                Column {
+                    Text("Capteur G7", style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
                     Text(
                         when {
-                            !capteurAutorise -> "Autoriser"
-                            lecture != null && !lecture.stale -> "connecté"
-                            else -> "en attente"
+                            !capteurAutorise -> "Toucher pour autoriser le Bluetooth"
+                            connecte -> "Dernière valeur il y a ${depuis(lecture!!.timestampEpochMs)}"
+                            else -> "En attente · l'app Dexcom doit rester active"
                         },
-                        color = if (capteurAutorise && lecture != null && !lecture.stale) MaterialTheme.colorScheme.tertiary
-                        else MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                },
-                selected = false,
-                onClick = { if (!capteurAutorise) onAutoriserCapteur() },
-            )
-            if (capteurAutorise && (lecture == null || lecture.stale)) {
-                Text(
-                    "L'app Dexcom doit rester active : DiabetCare écoute en parallèle, sans rien modifier.",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(horizontal = 16.dp),
-                )
+                }
             }
-            Spacer(Modifier.height(24.dp))
+            Section("Traitement")
+            Ligne("⇄", "Réglages PDM", "Ratio, sensibilité, cible", fin = { Text("›", color = MaterialTheme.colorScheme.onSurfaceVariant) },
+                onClick = onReglagesPdm)
+            Section("Assistant")
+            Ligne("🔔", "Rappels de repas", "Aux heures où tu manges d'habitude",
+                fin = { Switch(checked = rappels, onCheckedChange = onRappels) }, onClick = { onRappels(!rappels) })
+            Ligne("☼", "Apparence", fin = { ChoixApparence(sombre, onSombre) })
+            Spacer(Modifier.weight(1f))
             Text(
-                "Usage personnel · non certifié dispositif médical",
+                "Usage personnel, non certifié comme dispositif médical. Ton PDM décide de la dose.",
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp),
+                modifier = Modifier.padding(horizontal = 6.dp),
+            )
+        }
+    }
+}
+
+private fun depuis(epochMs: Long): String {
+    val min = ((System.currentTimeMillis() - epochMs) / 60_000).coerceAtLeast(0)
+    return if (min < 1) "moins d'une minute" else "$min min"
+}
+
+@Composable
+private fun Section(titre: String) = Text(
+    titre, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    modifier = Modifier.padding(start = 6.dp, top = 20.dp, bottom = 4.dp),
+)
+
+@Composable
+private fun Ligne(
+    icone: String,
+    titre: String,
+    detail: String? = null,
+    fin: (@Composable () -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
+) {
+    Row(
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
+            .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
+            .padding(horizontal = 6.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text(icone, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(20.dp))
+        Column(Modifier.weight(1f)) {
+            Text(titre, style = MaterialTheme.typography.bodyLarge)
+            detail?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+        }
+        fin?.invoke()
+    }
+}
+
+/** Sélecteur Clair / Sombre en pastilles. */
+@Composable
+private fun ChoixApparence(sombre: Boolean, onSombre: (Boolean) -> Unit) {
+    Row(Modifier.clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant).padding(3.dp)) {
+        listOf(false to "Clair", true to "Sombre").forEach { (valeur, libelle) ->
+            val actif = valeur == sombre
+            Text(
+                libelle,
+                style = MaterialTheme.typography.labelMedium,
+                color = if (actif) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.clip(CircleShape)
+                    .background(if (actif) MaterialTheme.colorScheme.background else Color.Transparent)
+                    .clickable { onSombre(valeur) }
+                    .padding(horizontal = 12.dp, vertical = 5.dp),
             )
         }
     }

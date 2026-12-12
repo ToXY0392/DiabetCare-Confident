@@ -32,6 +32,22 @@ class AssistantTest {
 
     private fun assistant(graine: Int = 1) = Assistant(base, Redaction(Random(graine)))
 
+    @Test
+    fun entreesAccueil_grignotageEtRepas_posentUneQuestion() {
+        val a = assistant()
+        val g = a.repondre("Grignotage", soiree)
+        assertTrue(g, g.endsWith("?"))
+        assertEquals("Qu'est-ce qu'il y a au menu ? Décris-moi ton assiette, même en gros.", a.repondre("Repas", soiree))
+        // Puis la conversation continue normalement.
+        assertTrue(a.repondre("des chips", soiree).contains("?"))
+    }
+
+    @Test
+    fun motRepasDansUnePhrase_neDeclenchePasLaQuestion() {
+        val r = assistant().repondre("un repas de pâtes 250 g", soiree)
+        assertFalse(r, r.startsWith("Qu'est-ce qu'il y a au menu"))
+    }
+
     private fun verifierTon(message: String) {
         assertTrue("trop long (${message.length}) : $message", message.length <= 260)
         listOf("danger", "urgence", "grave", "alerte", "attention").forEach {

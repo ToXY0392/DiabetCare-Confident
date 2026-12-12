@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
 import fr.diabetcare.confident.core.data.ConsentementRepository
+import fr.diabetcare.confident.core.data.ProfilRepository
 import fr.diabetcare.confident.core.model.Consentement
 import fr.diabetcare.confident.core.model.VERSION_AVERTISSEMENTS_COURANTE
 import javax.inject.Inject
@@ -18,7 +19,15 @@ enum class EtatConsentement { CHARGEMENT, REQUIS, DONNE }
 @HiltViewModel
 class OnboardingViewModel @Inject constructor(
     private val repository: ConsentementRepository,
+    private val profil: ProfilRepository,
 ) : ViewModel() {
+
+    val prenom: StateFlow<String?> = profil.prenom
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    fun enregistrerPrenom(prenom: String) {
+        viewModelScope.launch { profil.enregistrerPrenom(prenom.replaceFirstChar { it.uppercase() }) }
+    }
 
     val etat: StateFlow<EtatConsentement> = repository.dernier
         .map { c ->

@@ -27,7 +27,15 @@ fun Bille(modifier: Modifier = Modifier, taille: Dp = 44.dp) {
     val echelle by t.animateFloat(1f, 1.08f, infiniteRepeatable(tween(2250), RepeatMode.Reverse), label = "echelle")
     val angle by t.animateFloat(0f, 8f, infiniteRepeatable(tween(2250), RepeatMode.Reverse), label = "angle")
     Canvas(modifier.size(taille).scale(echelle).rotate(angle)) {
-        drawCircle(Brush.sweepGradient(Teintes))
+        // Dégradés superposés, sans point de jonction (le dégradé circulaire laissait une couture).
+        drawCircle(Brush.linearGradient(listOf(Teintes[2], Teintes[0], Teintes[1]), start = Offset.Zero, end = Offset(size.width, size.height)))
+        drawCircle(
+            Brush.radialGradient(
+                listOf(Teintes[1].copy(alpha = .7f), Teintes[1].copy(alpha = 0f)),
+                center = Offset(size.width * .25f, size.height * .85f),
+                radius = size.width * .6f,
+            ),
+        )
         drawCircle(
             Brush.radialGradient(
                 listOf(Color.White, Color.White.copy(alpha = 0f)),

@@ -37,7 +37,7 @@ object Boissons {
     )
 
     /** Se boit : on en parle en cl, pas en grammes. */
-    fun estBoisson(a: Aliment) = estAlcool(a) || Texte.normaliser(a.nom).let { n -> DEBUTS_BOISSON.any { n.startsWith(it) } } ||
+    fun estBoisson(a: Aliment) = a.boisson || estAlcool(a) || Texte.normaliser(a.nom).let { n -> DEBUTS_BOISSON.any { n.startsWith(it) } } ||
         a.code == 5030 || a.code == 5029
 
     fun estSucree(a: Aliment) = estAlcool(a) && a.glucidesPour100g >= SUCRE_G_100G

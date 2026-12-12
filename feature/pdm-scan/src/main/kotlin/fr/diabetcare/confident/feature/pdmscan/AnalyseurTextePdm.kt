@@ -30,6 +30,40 @@ object AnalyseurTextePdm {
         return trouves.sortedBy { it.debutMinutes }
     }
 
+    /** Libellés de l'écran « Bolus » de l'Omnipod 5 (Réglages > Bolus), en minuscules sans accents. */
+    private val LIBELLES_BOLUS = listOf(
+        Champ.CORRIGER_AU_DESSUS_DE to "corriger si superieur",
+        Champ.GLYCEMIE_CIBLE to "glucose cible",
+        Champ.RATIO_IG to "rapport insuline",
+        Champ.FACTEUR_CORRECTION to "facteur de correction",
+        Champ.DUREE_ACTION to "duree d'action",
+    )
+
+    /**
+     * Écran « Bolus » en une photo : chaque libellé est suivi de sa valeur, sur la même ligne
+     * (« Glucose Cible 110 mg/dL ») ou sur la suivante (« Rapport Insuline/Glucides » puis « 11 g de glucides »).
+     */
+    fun ecranBolus(texte: String): Map<Champ, Double> {
+        val lignes = texte.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val normalisees = lignes.map(::normaliser)
+        val trouves = mutableMapOf<Champ, Double>()
+        for ((i, ligne) in normalisees.withIndex()) {
+            // Titre de section « Glucose Cible et Corriger si Supérieur à » : deux libellés, pas de valeur.
+            val champs = LIBELLES_BOLUS.filter { it.second in ligne }
+            if (champs.size != 1) continue
+            val (champ, libelle) = champs.single()
+            val valeur = premierNombre(ligne.substringAfter(libelle))
+                ?: normalisees.getOrNull(i + 1)?.takeIf { suivante -> LIBELLES_BOLUS.none { it.second in suivante } }
+                    ?.let(::premierNombre)
+                ?: continue
+            trouves.putIfAbsent(champ, valeur)
+        }
+        return trouves
+    }
+
+    private fun normaliser(texte: String) = java.text.Normalizer.normalize(texte.lowercase(), java.text.Normalizer.Form.NFD)
+        .replace(Regex("""\p{M}"""), "").replace('’', '\'')
+
     /** Valeur unique (durée d'action, bolus maximum) : premier nombre hors heures. */
     fun valeurUnique(texte: String): Double? =
         texte.lines().firstNotNullOfOrNull { ligne ->

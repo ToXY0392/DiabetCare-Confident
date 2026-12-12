@@ -39,22 +39,23 @@ fun ParametresPdmScreen(
     onAnnuler: () -> Unit,
 ) {
     val formulaire = remember(initial) { FormulairePdm(initial) }
-    var champEnScan by remember { mutableStateOf<Champ?>(null) }
+    var scan by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var erreurs by remember { mutableStateOf(emptyList<String>()) }
 
-    champEnScan?.let { champ ->
+    if (scan) {
         return ScanOcrScreen(
-            consigne = champ.consigneScan,
+            consigne = "Sur le PDM : Réglages > Bolus. Toutes les valeurs doivent être visibles.",
             onTexte = { texte ->
-                message = if (formulaire.appliquerScan(champ, texte)) {
-                    "${champ.titre} : valeurs lues."
+                val lus = formulaire.appliquerEcranBolus(texte)
+                message = if (lus.isEmpty()) {
+                    "Rien de reconnu. Réessayez ou saisissez à la main."
                 } else {
-                    "${champ.titre} : rien de reconnu. Réessayez ou saisissez à la main."
+                    "Lu : ${lus.joinToString { it.titre }}. Vérifiez avant d'enregistrer."
                 }
-                champEnScan = null
+                scan = false
             },
-            onAnnuler = { champEnScan = null },
+            onAnnuler = { scan = false },
         )
     }
 
@@ -76,14 +77,13 @@ fun ParametresPdmScreen(
             }
         }
 
+        Button(onClick = { scan = true }, modifier = Modifier.fillMaxWidth()) { Text("Photographier l'écran Bolus du PDM") }
+
         message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
 
         Champ.entries.forEach { champ ->
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(titre(champ, formulaire.unite), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                    TextButton(onClick = { champEnScan = champ }) { Text("Scanner") }
-                }
+                Text(titre(champ, formulaire.unite), style = MaterialTheme.typography.titleMedium)
                 if (champ.parSegment) {
                     Segments(formulaire, champ) {}
                 } else {

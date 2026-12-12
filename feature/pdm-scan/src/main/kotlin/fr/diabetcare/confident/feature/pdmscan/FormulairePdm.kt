@@ -73,6 +73,20 @@ class FormulairePdm(initial: ParametresPdm?) {
         return true
     }
 
+    /** Remplit tous les champs lus sur l'écran « Bolus » (une seule photo). Renvoie les champs reconnus. */
+    fun appliquerEcranBolus(texte: String): Set<Champ> {
+        val lus = AnalyseurTextePdm.ecranBolus(texte)
+        lus.forEach { (champ, valeur) ->
+            if (champ.parSegment) {
+                segments.getValue(champ).apply { clear(); add(LigneSegment("00:00", formater(valeur))) }
+            } else if (champ == Champ.DUREE_ACTION) {
+                dureeAction = formater(valeur)
+            }
+        }
+        if (lus.isNotEmpty()) scanUtilise = true
+        return lus.keys
+    }
+
     /** Paramètres prêts à enregistrer, ou la liste des erreurs à corriger. */
     fun versParametres(maintenantEpochMs: Long): Result {
         val erreurs = mutableListOf<String>()

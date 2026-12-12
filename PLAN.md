@@ -75,7 +75,7 @@ feature/charts       graphes à la demande
 
 ## 5. Points ouverts
 
-1. ~~Open Food Facts vs 100 % local~~ → **100 % local, Ciqual 2025.**
+1. ~~Open Food Facts vs 100 % local~~ → **100 % local** : Ciqual 2025 + extrait Open Food Facts embarqué (76 000 produits de marque vendus en France, ODbL), sans accès internet.
 2. ~~Code BLE Glucose For Watch~~ → porté (phase 2).
 3. **Capteurs** : seul le Dexcom G7 est pris en charge. Aucune recherche faite sur FreeStyle Libre (Abbott) pour l'instant.
 4. **iOS** : hors périmètre ? (le mode compagnon G7 est spécifique Android.)

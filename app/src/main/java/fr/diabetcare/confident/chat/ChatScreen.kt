@@ -221,7 +221,7 @@ fun ChatScreen(vm: ChatViewModel, prenom: String?, barreHaute: @Composable () ->
     LaunchedEffect(vm.bulles.size) {
         val derniere = vm.bulles.lastOrNull() ?: return@LaunchedEffect
         // Émojis retirés : la voix les lirait en toutes lettres.
-        if (modeVocal && !derniere.deMoi) voix.lire(derniere.texte.replace(Regex("""[\p{So}\p{Sk}\x{FE0F}\x{200D}]"""), "")) { if (modeVocal) voix.ecouter { envoyer(it) } }
+        if (modeVocal && !derniere.deMoi) voix.lire(derniere.texte.replace(Regex("""[\p{So}\p{Sk}\x{FE0F}\x{200D}]"""), "")) { envoyer(it) }
     }
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).drawBehind { halo() }) {

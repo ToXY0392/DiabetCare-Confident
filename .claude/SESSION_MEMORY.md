@@ -99,5 +99,11 @@
 - design/planche.html : 1 écran interactif pour le premier lancement + accueil, chips, photo, soirée, tiroir
   (maquette-chat.html#ecran ouvre un état). Servie par `npx http-server -a 127.0.0.1 -p 8766 -c-1` depuis design/.
 - README refait sur le modèle de Glucose For Watch.
+- Portage du design fait (PR #58 thème + premier lancement, #59 accueil/conversation/tiroir, #60 bille) :
+  prénom en base chiffrée (table `profil`, migration 4→5), consentement v2, apparence Clair/Sombre (SharedPreferences),
+  « Grignotage »/« Repas » posent une question. Logo (bille) va changer. Pas vu sur vrai téléphone.
+- IA locale : Gemma 4 E2B seul (LiteRT-LM), décidé ; phase 8 en cours.
+- Émulateur : le montrer AVEC sa fenêtre (jamais un PNG) ; `adb -s emulator-5554` (Pixel Watch aussi branchée) ;
+  écriture au stylet désactivée sur l'AVD (`settings secure stylus_handwriting_enabled 0`).
 - Règles user durcies : AUCUNE initiative (ne faire que ce qui est demandé), ne jamais jouer l'animation ni quitter
   la planche, un seul onglet. Dictée vocale : bruits parasites possibles → demander si une phrase paraît hors sujet.

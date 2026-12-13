@@ -255,9 +255,11 @@ if (process.argv[4]) {
   const sansAcc = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   // Mots courants hors boisson : jamais seuls comme variante (« blanc de poulet », « mousse au chocolat »)
   const AMBIGU = new Set('blanc blanche blonde brune rouge rose jaune poire tomate demi grande triple champ coupe mousse chemical love lit illegal paradise momie alice alibi zone zero get ti jb rb cardinal cardinale casino coccinelle fenouil barbarie scandinave fantasia halloween sombrero summit revolver poudreuse taureau epo viagra bmw tgv speciale jack parrain vento flai zone'.split(' '));
+  // Un surnom qui est le nom exact d'une autre boisson ne désigne que celle-ci (« desperados » → Desperados, pas Bière aromatisée)
+  const noms = new Set(appli.map(b => sansAcc(b.nom)));
   const csv = ['code;nom;glucides_100g;boisson;alcool;portion_ml;variantes', ...appli.map((b, i) =>
     [900000 + i, b.nom, Math.round(b.g100 * 100) / 100, 1, b.alcool ? 1 : 0, Math.round(b.volume),
-      [...new Set([b.nom, ...b.variantes.split('|')].map(sansAcc).filter(v => v && !AMBIGU.has(v.replace(/^(un verre de |verre de |un |une )/, ""))))].join('|')].join(';'))];
+      [...new Set([b.nom, ...b.variantes.split('|')].map(sansAcc).filter(v => v && !AMBIGU.has(v.replace(/^(un verre de |verre de |un |une )/, "")) && (v === sansAcc(b.nom) || !noms.has(v))))].join('|')].join(';'))];
   fs.writeFileSync(process.argv[4], csv.join('\n') + '\n');
   console.log(`appli : ${appli.length} boissons -> ${process.argv[4]}`);
 }

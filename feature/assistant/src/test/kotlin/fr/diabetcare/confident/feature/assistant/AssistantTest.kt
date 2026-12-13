@@ -96,7 +96,21 @@ class AssistantTest {
         val reponse = Assistant(avecBoissons, Redaction(Random(1))).repondre("je bois un vodka redbull", soiree)
         // Vodka 4 cl + Red Bull 25 cl (11 g/100) = 27,5 g, arrondi à 27 : bilan direct, sans demander de quantité.
         assertTrue(reponse, "27 g de glucides" in reponse)
+        assertTrue(reponse, "pour ce verre" in reponse)
+        assertTrue(reponse, reponse.startsWith("Un verre de vodka red bull"))
         verifierTon(reponse)
+    }
+
+    @Test
+    fun cocktailACompleter_pasDeVolumeInvente() {
+        val avecBoissons = BaseAliments(
+            listOf(BaseAliments.FICHIER, BaseAliments.FICHIER_BOISSONS)
+                .flatMap { File("../meal/src/main/assets/$it").reader().use(BaseAliments::lireCsv) },
+        )
+        // Mojito IBA : eau gazeuse « compléter », sans dose : on dit « un verre », jamais « 6,5 cl ».
+        val reponse = Assistant(avecBoissons, Redaction(Random(1))).repondre("je bois un mojito", soiree)
+        assertTrue(reponse, reponse.startsWith("Un verre de mojito"))
+        assertTrue(reponse, " cl" !in reponse)
     }
 
     @Test

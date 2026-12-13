@@ -139,6 +139,27 @@ function varie() {
   const [mot, n] = choix([['une dizaine', 10], ['une douzaine', 12]]);
   return elem(`${mot} ${de(nom + 's')}`, nom, n);
 }
+// Un aliment et ce qu'il y a dessus ou dedans : une seule ligne
+function garni() {
+  const [base, g] = choix([['yaourt', 'm'], ['fromage blanc', 'm'], ['crêpe', 'f'], ['gaufre', 'f'], ['pancake', 'm'], ['brioche', 'f'], ['tartine', 'f'], ['glace', 'f']]);
+  const nom = `${base} ${choix(['au miel', 'au sucre', 'au chocolat', 'à la confiture', 'à la chantilly', 'à la vanille', 'au caramel', 'à la crème de marron'])}`;
+  return chance(0.75) ? elem(`${dire(1, g)} ${nom}`, nom, 1) : elem(`${g === 'f' ? 'de la' : 'du'} ${nom}`, nom);
+}
+// « un verre de blanc » est un vin ; certains noms contiennent un chiffre qui n'est pas une quantité
+function piege() {
+  if (chance(0.6)) {
+    const c = choix(['blanc', 'rouge', 'rosé']);
+    const n = choix([1, 1, 1, 2, 3]);
+    return elem(`${dire(n, 'm')} verre${n > 1 ? 's' : ''} de ${c}`, `vin ${c}`, n);
+  }
+  const [nom, g] = choix([['pizza 4 saisons', 'f'], ['pizza trois fromages', 'f'], ['sandwich trois fromages', 'm'], ['7up', 'm'], ['1664', 'f'], ['quatre quarts', 'm'], ['get 27', 'm']]);
+  return elem(`${dire(1, g)} ${nom}`, nom, 1);
+}
+// « du X et du Y » : deux lignes sans quantité, jamais « aucun »
+function paire() {
+  const a = choix(masses), b = choix(masses);
+  return [elem(`${a.partitif}${a.nom}`, a.nom), elem(`${b.partitif}${b.nom}`, b.nom)];
+}
 function plat() {
   const p = choix(plats);
   if (chance(0.3)) return elem(`${choix(['une assiette', 'une portion'])} ${de(p.nom)}`, p.nom, 1);
@@ -182,7 +203,7 @@ function cocktail() {
   return elem(`un ${choix(['verre', 'verre', 'shot'])} ${de(nom)}`, nom, 1);
 }
 
-const MANGER = [[piece, 24], [part, 12], [pluriel, 10], [masse, 14], [pesee, 6], [plat, 9], [marque, 7], [varie, 20]];
+const MANGER = [[piece, 24], [part, 12], [pluriel, 10], [masse, 14], [pesee, 6], [plat, 9], [marque, 7], [varie, 20], [garni, 8], [piege, 5]];
 const BOIRE = [[froide, 9], [chaude, 3], [biere, 4], [cocktail, 12]];
 function tirer(familles) {
   let r = hasard() * familles.reduce((a, [, p]) => a + p, 0);
@@ -212,6 +233,10 @@ const BOISSONS = new Set([...froides, ...chaudes, ...bieres.map(b => b.nom)]);
 
 function exemple() {
   if (chance(0.03)) return { phrase: brouiller(choix(HORS_SUJET)), reponse: 'aucun' };
+  if (chance(0.06)) {
+    const [a, b] = paire();
+    if (a.nom !== b.nom) return { phrase: brouiller(choix(DEBUTS) + `${a.texte} et ${b.texte}` + choix(FINS)), reponse: `${a.nom} ;\n${b.nom} ;` };
+  }
   const n = choix([1, 1, 1, 2, 2, 2, 2, 3, 3, 4]);
   const boireSeul = chance(0.18);
   const elements = [];

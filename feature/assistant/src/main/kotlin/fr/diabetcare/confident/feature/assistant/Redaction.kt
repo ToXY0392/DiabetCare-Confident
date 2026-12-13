@@ -89,7 +89,7 @@ class Redaction(private val hasard: Random = Random.Default) {
     }
 
     fun glucidesSeuls(aliment: Aliment, grammes: Double, glucides: Int) =
-        "${q(aliment, grammes)} de ${court(aliment)}, ça fait environ $glucides g de glucides. " +
+        "${majuscule(q(aliment, grammes))} de ${court(aliment)}, ça fait environ $glucides g de glucides. " +
             "Renseigne tes réglages PDM et je pourrai te donner une idée d'insuline. 👍"
 
     fun hypo(glycemieMgDl: Int) =
@@ -97,15 +97,16 @@ class Redaction(private val hasard: Random = Random.Default) {
             "Ça va remonter, je garde un œil sur ton capteur. 💙"
 
     fun repas(aliment: Aliment, grammes: Double, glucides: Int, r: ResultatDose.Estimation, bolusMaxU: Double): String {
-        val observation = "${q(aliment, grammes)} de ${court(aliment)}, ça fait environ $glucides g de glucides."
+        val observation = "${majuscule(q(aliment, grammes))} de ${court(aliment)}, ça fait environ $glucides g de glucides."
         if (r.totalU == 0.0 || glucides < PEU_DE_GLUCIDES) return "$observation C'est très peu. 👍"
 
         val conseil = if (r.plafonneAuBolusMax) {
             "Avec tes réglages, ça dépasse ton bolus maximum (${u(bolusMaxU)}) : regarde ce que ton PDM te propose."
         } else {
+            val ce = if (Boissons.estBoisson(aliment)) "ce verre" else "ce repas"
             choisir(
-                "Avec tes réglages, compte autour de ${u(r.totalU)} pour ce repas, à confirmer sur ton PDM.",
-                "Avec tes réglages, ça ferait environ ${u(r.totalU)} pour ce repas. Ton PDM a le dernier mot.",
+                "Avec tes réglages, compte autour de ${u(r.totalU)} pour $ce, à confirmer sur ton PDM.",
+                "Avec tes réglages, ça ferait environ ${u(r.totalU)} pour $ce. Ton PDM a le dernier mot.",
             )
         }
         return "$observation $conseil"
@@ -120,8 +121,13 @@ class Redaction(private val hasard: Random = Random.Default) {
 
     private fun g(grammes: Double) = "${grammes.roundToInt()} g"
 
-    /** Boisson : en cl (1 ml ≈ 1 g, la table Ciqual étant pour 100 g) ; sinon en grammes. */
+    /**
+     * Boisson : en cl (1 ml ≈ 1 g, la table Ciqual étant pour 100 g) ; sinon en grammes.
+     * Boisson de la liste à la dose de sa recette : « un verre », le volume exact étant inconnu
+     * quand la recette dit « compléter » (eau gazeuse du Mojito…).
+     */
     private fun q(aliment: Aliment, grammes: Double): String {
+        if (aliment.portionMl == grammes) return "un verre"
         if (!Boissons.estBoisson(aliment)) return g(grammes)
         val cl = (grammes / 10 * 10).roundToInt() / 10.0
         return (if (cl % 1.0 == 0.0) cl.toInt().toString() else cl.toString().replace('.', ',')) + " cl"

@@ -47,6 +47,11 @@ class GardeFouTest {
     }
 
     @Test
+    fun exemplesDeLaConsigne_passentLeGardeFou() {
+        EXEMPLES.forEach { (avant, apres) -> assertTrue(apres, GardeFou.accepte(avant, apres)) }
+    }
+
+    @Test
     fun nombres_normalises() {
         assertEquals(listOf("150", "6,4", "77"), GardeFou.nombres(original))
     }

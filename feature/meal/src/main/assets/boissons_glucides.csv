@@ -41,7 +41,7 @@ code;nom;glucides_100g;boisson;alcool;portion_ml;variantes
 900039;Communard;5.2;1;1;100;communard|rouge cassis
 900040;Picon Bière;4.82;1;1;280;picon biere|picon|amer biere
 900041;Monaco;9.74;1;1;215;monaco|un demi monaco
-900042;Panaché;6.33;1;1;250;panache|shandy|radler|clara
+900042;Panaché;6.33;1;1;250;panache|radler|clara
 900043;Tango;10.2;1;1;165;tango
 900044;Spritz;12.89;1;1;180;spritz|aperol spritz|aperol|spritz aperol
 900045;Campari Spritz;9.22;1;1;180;campari spritz|spritz campari|spritz bitter
@@ -211,7 +211,7 @@ code;nom;glucides_100g;boisson;alcool;portion_ml;variantes
 900209;Cidre;3.67;1;1;250;cidre|bolee
 900210;Bière;3.12;1;1;250;biere|binouze|biere blonde|pression
 900211;Pinte;3.12;1;1;500;pinte
-900212;Bière aromatisée;6.3;1;1;330;biere aromatisee|desperados|despe|biere tequila
+900212;Bière aromatisée;6.3;1;1;330;biere aromatisee|despe|biere tequila
 900213;Vin rouge;0;1;1;100;vin rouge|pinard|ballon de rouge
 900214;Vin blanc;0.17;1;1;100;vin blanc
 900215;Vin rosé;1.4;1;1;100;vin rose

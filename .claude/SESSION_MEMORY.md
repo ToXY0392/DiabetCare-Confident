@@ -134,3 +134,23 @@
 - Textes légaux citent encore seulement Ciqual (changer = nouvelle version à ré-accepter).
 - Vraies photos PDM de l'utilisateur (écran Bolus, basal, programmes basaux) : dans le dossier images de la session
   497eaad5 (Temp\claude\…\images\4-6.jpg), jamais dans le dépôt.
+
+## 2026-12-13 — boissons, retour PDM, Gemma
+- Fusionnées : #66 (marques OFF, photo Bolus, bouton retour PDM), #68 (boissons sourcées ; #67 fermée seule à la
+  suppression de sa branche de base → recréée en #68 : NE PAS supprimer la base d'une PR empilée avant de la recibler).
+- Boissons : data/boissons/cocktails.csv (620, 0 « déduite »), générateur tools/boissons/generer.js →
+  assets/boissons_glucides.csv (619, codes 900000+). Boisson de la liste = dose de la recette, JAMAIS de question
+  de quantité ; affichée « un verre » (volume inconnu si « compléter »). Surnom = nom exact d'une boisson → cette boisson.
+  Soju, Smirnoff Ice non ajoutés (sources contradictoires).
+- Retour sur Réglages PDM : quitte le scan, sinon enregistre si valide, sinon affiche les erreurs (vu sur émulateur).
+- Réglages perso : data/perso/donnees-perso.json (ignoré). bolusMax = 20. Maquette servie depuis la RACINE du dépôt :
+  http://127.0.0.1:8766/design/planche.html.
+- Travail Gemma sur `develop/integration` (mise à jour avec main le 13/12 ; branche protégée, push admin contourne).
+  Consigne avec 6 exemples (EXEMPLES, testés contre le GardeFou), température 0,2. Banc : app/src/androidTest
+  BancGemmaTest (lancer par `am instrument`, PAS connectedAndroidTest qui désinstalle l'app et le modèle) →
+  files/banc_gemma.tsv. Modèle local : C:\Users\Utilisateur\Models\gemma4 ; copie dans l'app par
+  `adb exec-in run-as fr.diabetcare.confident sh -c 'cat > files/…' < fichier` (pas de place pour /data/local/tmp + copie).
+  Résultat banc émulateur (123 phrases, consigne + exemples, temp 0,2) : 122 gardées (chiffres intacts), 1 refusée
+  (1re phrase : 13,6 s, chargement du modèle > délai 12 s), ~3,1 s/phrase, 21 inchangées. Défaut vu : « ça compte
+  autour de » (grammaire) ; apport de Gemma faible.
+- KSP : builds avec "-Pksp.incremental=false" (cache cassé).

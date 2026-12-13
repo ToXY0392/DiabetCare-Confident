@@ -15,6 +15,7 @@ android {
         targetSdk = 37
         versionCode = 1
         versionName = "0.1.0"
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
     buildTypes {
@@ -57,4 +58,9 @@ dependencies {
     ksp(libs.kotlin.metadata.jvm)
     annotationProcessor(libs.kotlin.metadata.jvm)
     implementation(libs.androidx.hilt.navigation.compose)
+
+    // Banc de mesure de Gemma, sur l'émulateur (le modèle doit être dans le dossier de l'app).
+    androidTestImplementation(libs.junit)
+    androidTestImplementation(libs.androidx.test.core)
+    androidTestImplementation(libs.androidx.test.runner)
 }

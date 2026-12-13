@@ -26,24 +26,27 @@ class GemmaReformulateur(private val context: Context) : Reformulateur {
     private var moteur: Engine? = null
     private var indisponible = false
 
-    override suspend fun reformuler(texte: String): String? = withContext(Dispatchers.Default) {
-        withTimeoutOrNull(DELAI_MAX_MS) {
-            verrou.withLock {
-                val engine = moteur() ?: return@withLock null
-                runCatching {
-                    engine.createConversation(
-                        ConversationConfig(
-                            systemInstruction = Contents.of(CONSIGNE),
-                            samplerConfig = SamplerConfig(40, 0.95, 0.6, 0),
-                            maxOutputToken = 160,
-                        ),
-                    ).use { conversation ->
-                        conversation.sendMessage(texte).contents.contents
-                            .filterIsInstance<Content.Text>().joinToString("") { it.text }.trim()
-                    }
-                }.onFailure { Log.w(TAG, "reformulation impossible", it) }.getOrNull()
-            }
-        }?.takeIf { GardeFou.accepte(texte, it) }
+    override suspend fun reformuler(texte: String): String? =
+        withTimeoutOrNull(DELAI_MAX_MS) { brut(texte) }?.takeIf { GardeFou.accepte(texte, it) }
+
+    /** Sortie du modèle avant le [GardeFou] et sans délai max : pour le banc de mesure. */
+    suspend fun brut(texte: String): String? = withContext(Dispatchers.Default) {
+        verrou.withLock {
+            val engine = moteur() ?: return@withLock null
+            runCatching {
+                engine.createConversation(
+                    ConversationConfig(
+                        systemInstruction = Contents.of(CONSIGNE),
+                        // Peu de hasard : mêmes tournures d'une réponse à l'autre.
+                        samplerConfig = SamplerConfig(20, 0.9, 0.2, 0),
+                        maxOutputToken = 160,
+                    ),
+                ).use { conversation ->
+                    conversation.sendMessage(texte).contents.contents
+                        .filterIsInstance<Content.Text>().joinToString("") { it.text }.trim()
+                }
+            }.onFailure { Log.w(TAG, "reformulation impossible", it) }.getOrNull()
+        }
     }
 
     /** Chargement unique (lent : plusieurs secondes), seulement si le fichier du modèle est présent. */
@@ -63,7 +66,7 @@ class GemmaReformulateur(private val context: Context) : Reformulateur {
     companion object {
         /** À copier dans le dossier privé de l'app (adb, pour l'instant). */
         const val FICHIER_MODELE = "gemma-4-E2B-it.litertlm"
-        private const val DELAI_MAX_MS = 12_000L
+        const val DELAI_MAX_MS = 12_000L
         private const val TAG = "GemmaReformulateur"
     }
 }

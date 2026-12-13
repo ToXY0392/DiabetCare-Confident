@@ -6,7 +6,8 @@ import fr.diabetcare.confident.core.model.erreurs
 import kotlin.math.floor
 
 /**
- * Estimation déterministe d'un bolus : `glucides / ratio I/G + (glycémie − cible) / facteur de correction`.
+ * Estimation déterministe d'un bolus : `glucides / ratio I/G + (glycémie − cible) / facteur de correction`,
+ * le second terme étant négatif sous la cible (correction inverse).
  * Jamais de LLM ici. Le PDM reste l'unique décisionnaire : ce calcul n'est qu'une indication.
  */
 object CalculateurDose {
@@ -29,15 +30,17 @@ object CalculateurDose {
         val minute = demande.minuteDuJour
         val doseRepas = demande.glucidesG / parametres.ratioIG.enVigueur(minute)
 
+        val cible = parametres.glycemieCible.enVigueur(minute)
         val (correction, sansCorrection) = when {
             glycemie == null -> 0.0 to SansCorrection.GLYCEMIE_INCONNUE
+            // Correction inverse, comme le PDM : sous la cible, la dose repas est réduite, même après un bolus récent.
+            glycemie < cible -> (glycemie - cible) / parametres.facteurCorrection.enVigueur(minute) to null
             demande.bolusRecent -> 0.0 to SansCorrection.BOLUS_RECENT
             glycemie <= parametres.corrigerAuDessusDe.enVigueur(minute) -> 0.0 to SansCorrection.SOUS_LE_SEUIL
-            else -> (glycemie - parametres.glycemieCible.enVigueur(minute)) /
-                parametres.facteurCorrection.enVigueur(minute) to null
+            else -> (glycemie - cible) / parametres.facteurCorrection.enVigueur(minute) to null
         }
 
-        val brut = arrondirAuPas(doseRepas + correction)
+        val brut = arrondirAuPas((doseRepas + correction).coerceAtLeast(0.0))
         val plafonne = brut > parametres.bolusMaxU
         return ResultatDose.Estimation(
             doseRepasU = arrondirAuPas(doseRepas),

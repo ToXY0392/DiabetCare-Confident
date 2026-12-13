@@ -40,6 +40,7 @@ The app itself speaks French.
 - 📍 Everything stays on the phone, in an **encrypted** database. The app has **no internet access**.
 - 🚫 No account, no server, no ads, no analytics.
 - 🗓️ Bounded memory: sensor readings 30 days, meals 90 days. No log to browse.
+- 🔑 *Planned, off by default:* an online AI with **your own** API key (Gemini, Claude, OpenAI). Only the sentence you type would be sent, after a dedicated consent; never your glucose or settings.
 
 ## 🚧 Project status
 
@@ -50,8 +51,12 @@ The app itself speaks French.
 | PDM settings (manual entry or photo) | ✅ |
 | Deterministic dose calculation | ✅ |
 | Text assistant (meals, drinks, sport, reminders) | ✅ |
-| New conversational interface | 🎨 mockup in progress |
-| Local AI for tone, then voice | ⏳ |
+| Conversational interface, voice mode, "erase everything" | ✅ |
+| Drinks and cocktails library (620 sourced drinks) | ✅ |
+| Local AI (Gemma 4 E2B) to understand free sentences | 🧪 measured: 57/60 on the emulator |
+| Several foods in one sentence | ⏳ |
+| Optional personal API key | ⏳ |
+| Test on a real phone | ⏳ |
 
 Details: [PLAN.md](PLAN.md) (in French) and the GitHub Projects board.
 

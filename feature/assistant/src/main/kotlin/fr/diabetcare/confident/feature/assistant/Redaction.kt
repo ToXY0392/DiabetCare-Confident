@@ -88,22 +88,28 @@ class Redaction(private val hasard: Random = Random.Default) {
         else "Je n'ai pas saisi la quantité 😅 Dis-moi juste un chiffre $unite."
     }
 
-    fun glucidesSeuls(aliment: Aliment, grammes: Double, glucides: Int) =
-        "${majuscule(q(aliment, grammes))} de ${court(aliment)}, ça fait environ $glucides g de glucides. " +
+    fun glucidesSeuls(aliment: Aliment, grammes: Double, glucides: Int) = glucidesSeuls(listOf(aliment to grammes), glucides)
+
+    fun glucidesSeuls(items: List<Pair<Aliment, Double>>, glucides: Int) =
+        "${quoi(items)}, ça fait environ $glucides g de glucides. " +
             "Renseigne tes réglages PDM et je pourrai te donner une idée d'insuline. 👍"
 
     fun hypo(glycemieMgDl: Int) =
         "Tu es à $glycemieMgDl mg/dL, donc un peu bas : pas de bolus pour l'instant, resucre-toi d'abord selon ton protocole. " +
             "Ça va remonter, je garde un œil sur ton capteur. 💙"
 
-    fun repas(aliment: Aliment, grammes: Double, glucides: Int, r: ResultatDose.Estimation, bolusMaxU: Double): String {
-        val observation = "${majuscule(q(aliment, grammes))} de ${court(aliment)}, ça fait environ $glucides g de glucides."
+    fun repas(aliment: Aliment, grammes: Double, glucides: Int, r: ResultatDose.Estimation, bolusMaxU: Double) =
+        repas(listOf(aliment to grammes), glucides, r, bolusMaxU)
+
+    /** Bilan d'un ou plusieurs aliments : glucides au total, une seule idée d'insuline. */
+    fun repas(items: List<Pair<Aliment, Double>>, glucides: Int, r: ResultatDose.Estimation, bolusMaxU: Double): String {
+        val observation = "${quoi(items)}, ça fait environ $glucides g de glucides."
         if (r.totalU == 0.0 || glucides < PEU_DE_GLUCIDES) return "$observation C'est très peu. 👍"
 
         val conseil = if (r.plafonneAuBolusMax) {
             "Avec tes réglages, ça dépasse ton bolus maximum (${u(bolusMaxU)}) : regarde ce que ton PDM te propose."
         } else {
-            val ce = if (Boissons.estBoisson(aliment)) "ce verre" else "ce repas"
+            val ce = if (items.size == 1 && Boissons.estBoisson(items[0].first)) "ce verre" else "ce repas"
             choisir(
                 "Avec tes réglages, compte autour de ${u(r.totalU)} pour $ce, à confirmer sur ton PDM.",
                 "Avec tes réglages, ça ferait environ ${u(r.totalU)} pour $ce. Ton PDM a le dernier mot.",
@@ -113,6 +119,13 @@ class Redaction(private val hasard: Random = Random.Default) {
     }
 
     private fun choisir(vararg variantes: String) = variantes[hasard.nextInt(variantes.size)]
+
+    /** « Un verre de mojito », « 2 parts… » : « 200 g de pâtes, un verre de coca et 50 g de pain ». */
+    private fun quoi(items: List<Pair<Aliment, Double>>): String {
+        val morceaux = items.map { (a, g) -> "${q(a, g)} de ${court(a)}" }
+        val texte = if (morceaux.size == 1) morceaux[0] else morceaux.dropLast(1).joinToString(", ") + " et " + morceaux.last()
+        return majuscule(texte)
+    }
 
     /** « Chips de pommes de terre nature ou aromatisées » → « chips de pommes de terre ». */
     private fun court(a: Aliment) = a.nom.replace(Regex("""\s*".*?""""), "").substringBefore(",").substringBefore(" nature").substringBefore(" (").lowercase()

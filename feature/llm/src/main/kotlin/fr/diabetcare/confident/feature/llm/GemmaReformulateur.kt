@@ -21,7 +21,11 @@ import kotlinx.coroutines.withTimeoutOrNull
  * ([FICHIER_MODELE]) ; absent, trop lent ou en erreur : null, l'assistant garde sa réponse d'origine.
  * Chaque réponse passe par le [GardeFou] (mêmes chiffres, pas de mot alarmiste).
  */
-class GemmaReformulateur(private val context: Context) : Reformulateur {
+class GemmaReformulateur(
+    private val context: Context,
+    /** Consigne système ; une autre que [CONSIGNE] seulement pour les bancs de mesure. */
+    private val consigne: String = CONSIGNE,
+) : Reformulateur {
     private val verrou = Mutex()
     private var moteur: Engine? = null
     private var indisponible = false
@@ -36,7 +40,7 @@ class GemmaReformulateur(private val context: Context) : Reformulateur {
             runCatching {
                 engine.createConversation(
                     ConversationConfig(
-                        systemInstruction = Contents.of(CONSIGNE),
+                        systemInstruction = Contents.of(consigne),
                         // Peu de hasard : mêmes tournures d'une réponse à l'autre.
                         samplerConfig = SamplerConfig(20, 0.9, 0.2, 0),
                         maxOutputToken = 160,

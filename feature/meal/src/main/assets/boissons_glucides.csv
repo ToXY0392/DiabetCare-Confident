@@ -1,0 +1,620 @@
+code;nom;glucides_100g;boisson;alcool;portion_ml;variantes
+900000;Jägerbomb;11.53;1;1;240;jagerbomb|jager bomb|jaeger bomb|jagger bomb|bombe jager|turbojager|flying hirsch
+900001;Vodka Red Bull;9.48;1;1;290;vodka red bull|vodka redbull|vodka energy|vodka rb|vrb|vodka taurine
+900002;Gin Red Bull;9.17;1;1;300;gin red bull|gin redbull|gin rb|gin bull
+900003;Whisky Red Bull;8.27;1;1;160;whisky red bull|whisky redbull|sky red bull|sky rb
+900004;Vodka Champagne Red Bull;5.46;1;1;550;vodka champagne red bull
+900005;Whisky Coca;7.91;1;1;190;whisky coca|whisky cola|sky coca|un sky coca|whisky coke|jack coca|jack coke|jack and coke|jack daniel s coca
+900006;Rhum Coca;6.76;1;1;180;rhum coca|rhum cola|rum coke|rhum coke|rum and coke
+900007;Cuba Libre;6.76;1;1;180;cuba libre|cuba
+900008;Vodka Orange;6.39;1;1;150;vodka orange|vodka jus d orange|screwdriver|tournevis
+900009;Vodka Coca;8;1;1;150;vodka coca|vodka cola|vodka coke
+900010;Vodka Pomme;9.42;1;1;180;vodka pomme|vodka jus de pomme
+900011;Vodka Cranberry;9.22;1;1;210;vodka cranberry|vodka canneberge|cape codder
+900012;Vodka Sprite;6.18;1;1;200;vodka sprite|vodka limonade|vodka 7up
+900013;Vodka Tonic;5.81;1;1;168;vodka tonic|vodka schweppes
+900014;Vodka Champagne;1.15;1;1;110;vodka champagne
+900015;Gin Tonic;6.62;1;1;200;gin tonic|gin to|g t|gin and tonic|gin schweppes
+900016;Rhum Orange;6.39;1;1;177;rhum orange|rhum jus d orange
+900017;Rhum Ginger;3.8;1;1;150;rhum ginger|rum ginger
+900018;Whisky Ginger;4.3;1;1;200;whisky ginger|sky ginger
+900019;Whisky Perrier;0.02;1;1;200;whisky perrier|whisky eau gazeuse|whisky soda|highball
+900020;Cognac Coca;7.25;1;1;148;cognac coca
+900021;Tequila Tonic;6.21;1;1;177;tequila tonic
+900022;Malibu Ananas;14.1;1;1;150;malibu ananas|malibu jus d ananas
+900023;Malibu Coca;12.7;1;1;135;malibu coca|malibu cola
+900024;Malibu Orange;11.38;1;1;190;malibu orange
+900025;Get Tonic;16.18;1;1;180;get tonic
+900026;Vodka Get;12.8;1;1;50;vodka get|vodka get 27
+900027;Kalimotxo;5;1;1;200;kalimotxo|calimocho|calimucho|kalimocho
+900028;Tinto de verano;4.12;1;1;200;tinto de verano|tinto verano
+900029;Pastis;0.41;1;1;140;pastis|ricard|51|pernod|casanis|pastaga|mominette|janot
+900030;Gainsbourg;0.72;1;1;160;gainsbourg|102|double pastis
+900031;Perroquet;4.07;1;1;200;perroquet|perroget
+900032;Tomate;6.67;1;1;130;ricard grenadine|pastis grenadine
+900033;Mauresque;6.06;1;1;130;mauresque|pastis orgeat
+900034;Rourou;5.25;1;1;130;rourou|pastis fraise
+900035;Kir;5.35;1;1;100;kir|kir blanc|kir cassis|blanc cassis
+900036;Kir Royal;6.46;1;1;100;kir royal|kir champagne|kir royale
+900037;Kir Pêche;3.55;1;1;100;kir peche
+900038;Kir Mûre;6.15;1;1;115;kir mure
+900039;Communard;5.2;1;1;100;communard|rouge cassis
+900040;Picon Bière;4.82;1;1;280;picon biere|picon|amer biere
+900041;Monaco;9.74;1;1;215;monaco|un demi monaco
+900042;Panaché;6.33;1;1;250;panache|shandy|radler|clara
+900043;Tango;10.2;1;1;165;tango
+900044;Spritz;12.89;1;1;180;spritz|aperol spritz|aperol|spritz aperol
+900045;Campari Spritz;9.22;1;1;180;campari spritz|spritz campari|spritz bitter
+900046;Hugo;6.54;1;1;250;hugo|hugo spritz|spritz saint germain|st germain spritz|saint germain spritz
+900047;Mojito;13.44;1;1;65;mojito|mojit
+900048;Caipirinha;32.11;1;1;60;caipirinha|caipi
+900049;Caipiroska;15.75;1;1;60;caipiroska|caipivodka
+900050;Daiquiri;10.92;1;1;80;daiquiri|daikiri
+900051;Piña Colada;15.89;1;1;130;pina colada|pinacolada|pina
+900052;Ti' Punch;16.5;1;1;75;ti punch|tipunch
+900053;Planteur;11.43;1;1;200;planteur|punch planteur|punch
+900054;Sex on the Beach;10.35;1;1;140;sex on the beach|sotb|sex on beach
+900055;Long Island Iced Tea;5.72;1;1;115;long island iced tea|long island|long island coca
+900056;Margarita;5.52;1;1;85;margarita|marga
+900057;Tommy's Margarita;19.92;1;1;120;tommy s margarita|tommys
+900058;Grand Margarita;6.95;1;1;90;grand margarita
+900059;Paloma;7.34;1;1;155;paloma
+900060;Tequila Sunrise;13.85;1;1;150;tequila sunrise|sunrise
+900061;Tequila Paf;4.12;1;1;40;tequila paf|tequila boom|tequila frappee|tequila slammer|slammer
+900062;Moscow Mule;7.02;1;1;175;moscow mule|mule
+900063;London Mule;6.92;1;1;180;london mule|gin mule
+900064;Kentucky Mule;6.26;1;1;200;kentucky mule|whiskey mule
+900065;Mexican Mule;6.35;1;1;195;mexican mule|tequila mule
+900066;Dark 'n' Stormy;6.31;1;1;160;dark n stormy|dark and stormy
+900067;Cosmopolitan;7.26;1;1;100;cosmopolitan|cosmo
+900068;Bloody Mary;2.49;1;1;150;bloody mary|bloody
+900069;Mimosa;5.69;1;1;150;mimosa
+900070;Bellini;4.69;1;1;150;bellini
+900071;French 75;11.33;1;1;120;french 75|soixante quinze
+900072;Champagne Cocktail;7.27;1;1;100;champagne cocktail
+900073;Negroni;12.1;1;1;90;negroni
+900074;Americano;18.15;1;1;60;americano
+900075;Garibaldi;13.79;1;1;165;garibaldi|campari orange
+900076;Boulevardier;10.41;1;1;105;boulevardier
+900077;Cardinale;6.8;1;1;70;
+900078;Old Fashioned;13.28;1;1;45;old fashioned|old fashion
+900079;Manhattan;3.3;1;1;70;manhattan
+900080;Rob Roy;4.1;1;1;70;rob roy
+900081;Whisky Sour;19.08;1;1;90;whisky sour|whiskey sour
+900082;New York Sour;15.2;1;1;128;new york sour
+900083;Pisco Sour;16.02;1;1;110;pisco sour
+900084;Gin Fizz;10.6;1;1;85;gin fizz
+900085;John Collins;8.75;1;1;150;john collins|tom collins|collins
+900086;Ramos Fizz;14.35;1;1;195;ramos fizz|ramos gin fizz
+900087;Dry Martini;1.61;1;1;70;dry martini|martini dry|martini gin
+900088;Gibson;1.61;1;1;70;gibson
+900089;Vesper;1;1;1;68;vesper|vesper martini
+900090;Martinez;7.62;1;1;95;martinez
+900091;Hanky Panky;5.38;1;1;98;hanky panky
+900092;Bronx;6.09;1;1;70;bronx
+900093;Tuxedo;7.14;1;1;63;tuxedo
+900094;Casino;7.59;1;1;60;
+900095;Aviation;10.1;1;1;80;aviation
+900096;Clover Club;17.52;1;1;75;clover club
+900097;White Lady;7.96;1;1;90;white lady|delilah
+900098;Last Word;17.17;1;1;90;last word
+900099;Angel Face;8.33;1;1;90;angel face
+900100;Paradise;9.91;1;1;65;
+900101;Monkey Gland;13.72;1;1;120;monkey gland
+900102;Bramble;17.41;1;1;103;bramble
+900103;Bee's Knees;10.1;1;1;108;bee s knees|bees knees
+900104;Gin Basil Smash;18.22;1;1;105;gin basil smash|basil smash
+900105;South Side;12.51;1;1;105;south side|southside
+900106;Corpse Reviver #2;8.51;1;1;120;corpse reviver 2|corpse reviver
+900107;Singapore Sling;15.75;1;1;205;singapore sling
+900108;Suffering Bastard;6.42;1;1;193;suffering bastard
+900109;Greyhound;7.11;1;1;250;greyhound|vodka pamplemousse
+900110;Salty Dog;5.93;1;1;180;salty dog
+900111;Sea Breeze;9.05;1;1;190;sea breeze
+900112;Harvey Wallbanger;6.39;1;1;150;harvey wallbanger
+900113;Black Russian;11.47;1;1;70;black russian|russe noir
+900114;White Russian;10.02;1;1;150;white russian|russe blanc
+900115;Espresso Martini;22.55;1;1;90;espresso martini
+900116;French Martini;8.02;1;1;75;french martini
+900117;Lemon Drop;7.41;1;1;65;lemon drop|lemon drop martini
+900118;Appletini;4.5;1;1;75;appletini|apple martini
+900119;Kamikaze;7.96;1;1;90;kamikaze
+900120;Pornstar Martini;10.94;1;1;170;pornstar martini|pornstar|porn star martini|passion star martini
+900121;Spicy Fifty;21.77;1;1;90;spicy fifty
+900122;Russian Spring Punch;14.53;1;1;119;russian spring punch
+900123;Godfather;15.05;1;1;70;godfather
+900124;Godmother;15;1;1;70;godmother
+900125;French Connection;15.38;1;1;70;french connection
+900126;Rusty Nail;11.49;1;1;70;rusty nail
+900127;Stinger;12.43;1;1;70;stinger
+900128;Alexander;15.58;1;1;90;alexander|brandy alexander
+900129;Grasshopper;25.19;1;1;60;grasshopper
+900130;Sidecar;5.92;1;1;90;sidecar
+900131;Between the Sheets;6.72;1;1;110;between the sheets
+900132;Brandy Crusta;10.74;1;1;85;brandy crusta
+900133;Sazerac;10.52;1;1;60;sazerac
+900134;Vieux Carré;5.58;1;1;95;vieux carre
+900135;Horse's Neck;4.47;1;1;160;horse s neck|horses neck
+900136;Porto Flip;6.72;1;1;70;porto flip
+900137;Remember the Maine;7.48;1;1;105;remember the maine
+900138;Mint Julep;6.08;1;1;70;mint julep|julep
+900139;Tipperary;7.19;1;1;90;tipperary
+900140;Paper Plane;14.85;1;1;120;paper plane
+900141;Penicillin;16.82;1;1;113;penicillin
+900142;Trinidad Sour;21.97;1;1;113;trinidad sour
+900143;Irish Coffee;3.57;1;1;220;irish coffee
+900144;Mai Tai;16.2;1;1;128;mai tai|maitai
+900145;Zombie;6.18;1;1;175;zombie
+900146;Mary Pickford;12.41;1;1;103;mary pickford
+900147;Planter's Punch;5.28;1;1;90;planter s punch|planters punch
+900148;Hemingway Special;7.89;1;1;130;hemingway special|hemingway|papa doble
+900149;Don's Special Daiquiri;27.7;1;1;90;don s special daiquiri|dons special daiquiri
+900150;Old Cuban;16.49;1;1;158;old cuban
+900151;Jungle Bird;16.63;1;1;143;jungle bird
+900152;Missionary's Downfall;32.23;1;1;90;missionary s downfall|missionarys downfall
+900153;Three Dots and a Dash;12.84;1;1;120;three dots and a dash
+900154;IBA Tiki;9.13;1;1;230;iba tiki
+900155;Canchanchara;8.98;1;1;140;canchanchara
+900156;Chartreuse Swizzle;14.52;1;1;113;chartreuse swizzle
+900157;Rabo de Galo;6.89;1;1;95;rabo de galo
+900158;Pisco Punch;10.98;1;1;143;pisco punch
+900159;Illegal;16.03;1;1;103;
+900160;Naked and Famous;15.42;1;1;90;naked and famous
+900161;Fernandito;8.44;1;1;250;fernandito|fernet coca|fernet con coca
+900162;Sherry Cobbler;4.97;1;1;90;sherry cobbler
+900163;Ve.n.to;25.97;1;1;98;ve n to
+900164;El Presidente;5.65;1;1;90;el presidente
+900165;Batida;3.8;1;1;90;batida
+900166;Swimming Pool;6.14;1;1;140;swimming pool
+900167;Blue Lagoon;7.79;1;1;170;blue lagoon
+900168;B-52;28.38;1;1;60;b 52|b52
+900169;Baby Guinness;36.35;1;1;40;baby guinness
+900170;Sake Bomb;2.86;1;1;545;sake bomb
+900171;Irish Car Bomb;5.27;1;1;290;irish car bomb|irish bomb
+900172;Orgasme;16.4;1;1;50;orgasme|orgasm shot|orgasme baileys
+900173;Lemon shot;16.13;1;1;30;lemon shot|shot citron
+900174;Shot vodka;0;1;1;40;shot vodka|vodka pure
+900175;Shot rhum;0;1;1;40;shot rhum
+900176;Shot tequila;0;1;1;40;shot tequila|tequila|tequila sel citron
+900177;Jäger;14.2;1;1;60;jager|du jager|jagermeister|jaeger|jagger|jager pur|shot jager|jager glace|jager frappe
+900178;Sambuca;35;1;1;30;sambuca|sambuca shot
+900179;Get 27;32;1;1;60;get 27|get27|get 31|peppermint get
+900180;Baileys;25;1;1;60;baileys|bailey s
+900181;Limoncello;24;1;1;30;limoncello
+900182;Amaretto;30;1;1;60;amaretto|disaronno
+900183;Cognac;0.76;1;1;60;cognac
+900184;Armagnac;0.76;1;1;60;armagnac
+900185;Calvados;0;1;1;60;calvados|calva
+900186;Poire Williams;0.63;1;0;30;poire williams
+900187;Mirabelle;0.63;1;0;30;mirabelle
+900188;Chartreuse;24;1;1;30;chartreuse|chartreuse verte|chartreuse jaune
+900189;Grand Marnier;20;1;1;30;grand marnier
+900190;Cointreau;22.5;1;1;30;cointreau
+900191;Malibu;18.1;1;1;60;malibu|malibu coco
+900192;Rhum arrangé;0.7;1;1;50;rhum arrange|ti rhum
+900193;Whisky;0.1;1;1;40;whisky|whiskey|sky|un sky|scotch|bourbon|un whisky|whisky sec|jack daniel s|j b|jameson
+900194;Vodka;0;1;1;40;vodka
+900195;Gin;0;1;1;40;gin
+900196;Rhum;0;1;1;40;rhum|rum|rhum blanc|rhum ambre|rhum vieux
+900197;Tequila pure;0;1;1;40;tequila pure|mezcal
+900198;Absinthe;0;1;1;150;absinthe
+900199;Martini blanc;11.3;1;1;40;martini blanc|martini bianco
+900200;Martini rouge;11.3;1;1;40;martini rouge|martini rosso|martini
+900201;Martini Tonic;9.79;1;1;100;martini tonic|martini schweppes
+900202;Campari;25;1;1;40;campari
+900203;Suze;14;1;1;40;suze
+900204;Suze Tonic;10.17;1;1;133;suze tonic
+900205;Lillet;9;1;1;70;lillet|lillet blanc
+900206;Porto;9.96;1;1;40;porto|porto rouge|porto blanc
+900207;Muscat;9.96;1;1;70;muscat
+900208;Pineau;9.96;1;1;70;pineau|pineau des charentes
+900209;Cidre;3.67;1;1;250;cidre|bolee
+900210;Bière;3.12;1;1;250;biere|binouze|biere blonde|pression
+900211;Pinte;3.12;1;1;500;pinte
+900212;Bière aromatisée;6.3;1;1;330;biere aromatisee|desperados|despe|biere tequila
+900213;Vin rouge;0;1;1;100;vin rouge|pinard|ballon de rouge
+900214;Vin blanc;0.17;1;1;100;vin blanc
+900215;Vin rosé;1.4;1;1;100;vin rose
+900216;Champagne;1.4;1;1;100;champagne|cremant|prosecco|mousseux
+900217;Sangria;5.49;1;1;150;sangria
+900218;Vin chaud;9.97;1;1;150;vin chaud|gluhwein|vin brule
+900219;Hot Toddy;12.7;1;1;165;hot toddy|grog|hot whiskey
+900220;Shirley Temple;14.67;1;0;245;shirley temple
+900221;Dirty Shirley;12.44;1;1;289;dirty shirley
+900222;Diabolo;15.11;1;0;237;diabolo|diabolo menthe|diabolo grenadine|diabolo fraise
+900223;Sirop à l'eau;7.7;1;0;250;sirop a l eau|menthe a l eau|grenadine a l eau
+900224;Virgin Mojito;24.8;1;0;70;virgin mojito|mojito sans alcool
+900225;Virgin Colada;8.66;1;0;120;virgin colada|pina colada sans alcool
+900226;Virgin Mary;3.62;1;0;163;virgin mary|bloody sans alcool
+900227;Red Bull;11;1;0;250;red bull|redbull
+900228;Monster;9.4;1;0;500;monster|monster energy
+900229;20th Century;6.8;1;1;100;20th century|twentieth century
+900230;Bacardi Cocktail;11.25;1;1;75;bacardi cocktail|bacardi
+900231;Cuban Sunset;13.31;1;1;235;cuban sunset
+900232;Mr. Bali Hai;14.75;1;1;185;mr bali hai|bali hai
+900233;Yellow Bird;6.06;1;1;75;yellow bird
+900234;Spaghett;5.99;1;1;341;spaghett
+900235;Buck's Fizz;4.13;1;1;150;buck s fizz|bucks fizz
+900236;Adonis;5.8;1;1;90;adonis
+900237;Brooklyn;7.79;1;1;104;brooklyn
+900238;Cynar Spritz;9.62;1;1;180;cynar spritz|spritz cynar
+900239;Matador;7.16;1;1;105;matador
+900240;1001;15.83;1;1;110;1001
+900241;11club11;10.36;1;1;60;11club11
+900242;1789;14.86;1;1;65;1789
+900243;206;9.87;1;1;60;206
+900244;42nd Street;8.01;1;1;70;42nd street
+900245;À la Russe;5.75;1;1;250;a la russe
+900246;A Tout Coeur;15.63;1;1;70;a tout coeur
+900247;Abakila;12.47;1;1;65;abakila
+900248;Abricot Frappé;15.7;1;0;180;abricot frappe
+900249;Abricotier;15.7;1;1;90;abricotier
+900250;Absinthe Suisse;21.43;1;1;130;absinthe suisse
+900251;Acapulco gold;8.53;1;1;60;acapulco gold
+900252;Adam y Eva;8.3;1;1;70;adam y eva
+900253;Adios MotherFucker;8.14;1;1;180;adios motherfucker
+900254;Afterglow;18.64;1;0;180;afterglow
+900255;Agua de Valencia;9.05;1;1;140;agua de valencia
+900256;Air France 2;17.68;1;1;70;air france 2
+900257;Air gunner;10.53;1;1;95;air gunner
+900258;Alamo;7.82;1;1;60;alamo
+900259;Alaska Ice Tea;9.44;1;1;100;alaska ice tea
+900260;Alaska;8;1;1;60;alaska
+900261;Alesia;26.08;1;1;115;alesia
+900262;Alexander baby;12.43;1;1;160;alexander baby
+900263;Algonquin;5.54;1;1;75;algonquin
+900264;Alibi;13.46;1;1;65;
+900265;Alice;16.33;1;0;80;
+900266;Alizé bleu;6.12;1;1;90;alize bleu
+900267;Aloha;6.52;1;1;150;aloha
+900268;Amaretto Coffee;7.8;1;1;190;amaretto coffee
+900269;Amaretto Mist;30;1;1;60;amaretto mist
+900270;Amaretto Sour;30.12;1;1;65;amaretto sour
+900271;Amaretto Strong;10.82;1;1;100;amaretto strong
+900272;Amazone;24.65;1;1;90;amazone
+900273;Amazonia;11.11;1;1;240;amazonia
+900274;Ambassador;9.47;1;1;165;ambassador
+900275;Amer Picon Cocktail;23.15;1;1;70;amer picon cocktail
+900276;American Beauty;6.09;1;1;90;american beauty
+900277;Angostura Fizz;10.91;1;0;180;angostura fizz
+900278;Antharium;10.2;1;1;60;antharium
+900279;Apple Cobbler;19.61;1;0;80;apple cobbler
+900280;Apple Fizz;18.18;1;0;100;apple fizz
+900281;Apple shot;9.4;1;1;130;apple shot
+900282;Appletini (Abricotini);4.28;1;1;80;appletini abricotini
+900283;Apricot Beach;14.99;1;0;158;apricot beach
+900284;Apricot Chill;8.14;1;0;130;apricot chill
+900285;Apricot Sparkler;16.53;1;0;90;apricot sparkler
+900286;Aquarium;23.76;1;1;100;aquarium
+900287;Arc en Ciel;42.2;1;1;80;arc en ciel
+900288;Arcata Sunset;9.5;1;0;80;arcata sunset
+900289;Assommoir;14.13;1;1;60;assommoir
+900290;Atlantis;9.37;1;1;75;atlantis
+900291;Atomic Hawaii;18.79;1;0;70;atomic hawaii
+900292;Au Soleil Levant;13.06;1;1;65;au soleil levant
+900293;August Moon;13.15;1;1;260;august moon
+900294;Aurore des îles;8.9;1;1;60;aurore des iles
+900295;B-51;21.71;1;1;60;b 51
+900296;B-55;22.67;1;1;90;b 55
+900297;Baby Blues;19.83;1;0;120;baby blues
+900298;Baiser de feu;16.89;1;1;60;baiser de feu
+900299;Baiser Tropical;12.71;1;1;70;baiser tropical
+900300;Baja Tomato;6.85;1;0;220;baja tomato
+900301;Balalaïka;7.06;1;1;70;balalaika
+900302;Bamboo;5.8;1;1;90;bamboo
+900303;Banana Cow;12.23;1;1;110;banana cow
+900304;Banana Frog;15.91;1;1;75;banana frog
+900305;Barbarella;62.5;1;0;10;barbarella
+900306;Barbarie;3.84;1;1;80;
+900307;Barbe bleue;21.47;1;1;85;barbe bleue
+900308;Basic martini;3.23;1;1;70;basic martini
+900309;Baticho;7.62;1;1;70;baticho
+900310;Batida de coco;11.45;1;1;120;batida de coco
+900311;Batida de goiaba;16.23;1;1;160;batida de goiaba
+900312;Batida de limão;13.58;1;1;100;batida de limao
+900313;Batida de Maracuja;15;1;1;90;batida de maracuja
+900314;Batida de pêssego;13.17;1;1;150;batida de pessego
+900315;Batida Tropicale;12.64;1;1;110;batida tropicale
+900316;Batida de café;19.15;1;1;200;batida de cafe
+900317;Bazooka;16.67;1;1;60;bazooka
+900318;Beachcomber Sa;17.1;1;0;180;beachcomber sa
+900319;Beergarita;3.71;1;1;225;beergarita
+900320;Bella Luna;9.55;1;0;180;bella luna
+900321;Belle Lune Chantravimonh;9.55;1;0;180;belle lune chantravimonh
+900322;Berry Bear;6.94;1;1;160;berry bear
+900323;BeTon;13.98;1;1;150;beton
+900324;Bijou;11.77;1;1;90;bijou
+900325;Birdie nam nam;8.47;1;1;45;birdie nam nam
+900326;Black Ice;0;1;1;40;black ice
+900327;Black Jack;0.96;1;1;170;black jack
+900328;Black Lime;9.17;1;1;45;black lime
+900329;Blanc Bec Menthe;46.15;1;0;80;blanc bec menthe
+900330;Bleu Ciel;7.93;1;1;60;bleu ciel
+900331;Blood and Sand;14;1;1;100;blood and sand
+900332;Bloody Tonic;6.9;1;1;130;bloody tonic
+900333;Blue Hawaii;9.56;1;1;179;blue hawaii
+900334;Blue Lady;6.88;1;1;80;blue lady
+900335;Blue Margarita;5.45;1;1;80;blue margarita
+900336;Blue Shark;0;1;1;80;blue shark
+900337;BMW;17.05;1;1;80;
+900338;Bobby Burns;5.65;1;1;80;bobby burns
+900339;Bobby;25.77;1;0;110;bobby
+900340;Boilermaker;2.7;1;1;290;boilermaker
+900341;Bon Foie Bon Oeil;12.67;1;0;118;bon foie bon oeil
+900342;Bora Bora;16.5;1;0;170;bora bora
+900343;Bougainville Fa;10.35;1;0;200;bougainville fa
+900344;Brass Monkey;0;1;1;40;brass monkey
+900345;Brise du soir;11.19;1;1;150;brise du soir
+900346;Buttery Nipple;25.24;1;1;50;buttery nipple
+900347;C and T;3.73;1;0;150;c and t
+900348;Caipirao;28.41;1;1;70;caipirao
+900349;California Dream;4.84;1;1;70;california dream
+900350;Calva Tonic;6.2;1;1;160;calva tonic
+900351;Calvados Collins;6.84;1;1;190;calvados collins
+900352;Calvados Old Fashioned;5.68;1;1;55;calvados old fashioned
+900353;Calvados Sour;14.72;1;1;90;calvados sour
+900354;Camparis;14.29;1;1;70;camparis
+900355;Canaria;15.62;1;1;75;canaria
+900356;Carambar;28.39;1;1;35;carambar
+900357;Caribou;0.03;1;1;130;caribou
+900358;Cendrillon;8.76;1;0;160;cendrillon
+900359;Cerveau (bloody brain);28.08;1;1;40;cerveau bloody brain
+900360;Cervelle de Singe;21.2;1;1;50;cervelle de singe
+900361;Cervoise;5.6;1;1;480;cervoise
+900362;Champagne aux fruits;5.18;1;1;125;champagne aux fruits
+900363;Chantaco;20.88;1;0;160;chantaco
+900364;Charlie Chaplin;17.36;1;1;120;charlie chaplin
+900365;Chemical;5.66;1;1;1350;
+900366;Chimayó Cocktail;4.86;1;1;100;chimayo cocktail
+900367;Christmas Mule;7.79;1;1;195;christmas mule
+900368;Coccinelle;81;1;0;20;
+900369;Cocktail Carotte;7.39;1;0;170;cocktail carotte
+900370;Cocktail Cyril Lignac;18.64;1;0;180;cocktail cyril lignac
+900371;Cocktail Soleil;11.56;1;1;85;cocktail soleil
+900372;Coco Choco;8.8;1;1;160;coco choco
+900373;Coconuts kiss;16.71;1;1;120;coconuts kiss
+900374;Coconuts lips;18.22;1;0;120;coconuts lips
+900375;Cointreau Revolution;13.76;1;1;70;cointreau revolution
+900376;Corpse Reviver n°1;3.21;1;1;60;corpse reviver n 1
+900377;Coupe aux fruits;30.34;1;0;180;coupe aux fruits
+900378;Cucaracha;13.38;1;1;60;cucaracha
+900379;Daiquiri isula;13.06;1;1;150;daiquiri isula
+900380;Dame blanche;33.75;1;0;100;dame blanche
+900381;Dame du Lac;2.9;1;1;270;dame du lac
+900382;Danseuse Divine;14.81;1;0;190;danseuse divine
+900383;Deauville;6.37;1;1;80;deauville
+900384;Délice des îles;6.36;1;1;60;delice des iles
+900385;El Diablo;9.58;1;1;180;el diablo
+900386;Fantasia;16.01;1;1;100;
+900387;Fête des mères;13.03;1;0;125;fete des meres
+900388;Florida 2;18.53;1;0;138;florida 2
+900389;Fruit Punch;11.69;1;0;210;fruit punch
+900390;Fruits Cup;8.45;1;0;240;fruits cup
+900391;Gimlet;15.46;1;1;110;gimlet
+900392;Gin Sour;18.29;1;1;95;gin sour
+900393;Glamour Gloss;9.63;1;1;80;glamour gloss
+900394;Gnondpom;12.32;1;1;75;gnondpom
+900395;Gold Rush;16.82;1;1;100;gold rush
+900396;Grenada;18.9;1;0;230;grenada
+900397;Halloween;6.35;1;1;65;
+900398;Harley Wallblanger;6.18;1;1;150;harley wallblanger
+900399;Hasta Siempre;11.45;1;1;150;hasta siempre
+900400;Hemingway Daiquiri;7.6;1;1;120;hemingway daiquiri
+900401;Honeymoon;23.2;1;0;110;honeymoon
+900402;Hurricane;2.09;1;1;85;hurricane
+900403;Incorruptible;8.57;1;0;160;incorruptible
+900404;Irish Flag;29.6;1;1;45;irish flag
+900405;Jack Rose;7.01;1;1;65;jack rose
+900406;Jacqueline Rose;11.76;1;1;90;jacqueline rose
+900407;Juicy Pussy;20.25;1;1;110;juicy pussy
+900408;Jungle Juice;6.98;1;1;150;jungle juice
+900409;Kir breton;12.46;1;1;110;kir breton
+900410;Kiss Cool Menthol;17.43;1;1;40;kiss cool menthol
+900411;Kyoto Sour;2.06;1;1;127;kyoto sour
+900412;La bête verte;12.44;1;1;210;la bete verte
+900413;Lagon Bleu;24.65;1;1;100;lagon bleu
+900414;Lait de poule à l’ancienne;23.51;1;1;128;lait de poule a l ancienne
+900415;Lillet Tonic;8.51;1;1;150;lillet tonic
+900416;Limoncello Spritz;4.13;1;1;150;limoncello spritz
+900417;Lisa Simpson;15.86;1;0;140;lisa simpson
+900418;Los Angeles;15.52;1;1;220;los angeles
+900419;Love;21.65;1;1;55;
+900420;Lychee Martini;21.82;1;1;110;lychee martini
+900421;Manzana Bubble;16.5;1;1;40;manzana bubble
+900422;Margarita Frozen;9.74;1;1;90;margarita frozen
+900423;Martini All Stars;0.87;1;1;65;martini all stars
+900424;Metropolitan;6.69;1;1;75;metropolitan
+900425;Mexican Flag;40.87;1;1;45;mexican flag
+900426;Midori Sour;19.76;1;1;140;midori sour
+900427;Milk-punch au rhum;11.82;1;1;190;milk punch au rhum
+900428;Milk Punch;13.52;1;1;150;milk punch
+900429;Mille et Un;12.47;1;1;80;mille et un
+900430;Mojito au saké;7.88;1;1;120;mojito au sake
+900431;Mojito BACARDI The Original;29.25;1;1;60;mojito bacardi the original
+900432;Mojito Basilic;13.5;1;1;70;mojito basilic
+900433;Mojito Créole;7.96;1;1;65;mojito creole
+900434;Mojito Picon;13.51;1;1;60;mojito picon
+900435;Mojito Piment;13.5;1;1;70;mojito piment
+900436;Molotov;5.34;1;1;210;molotov
+900437;Mudslide;18.49;1;1;110;mudslide
+900438;Navy Grog;13.95;1;1;190;navy grog
+900439;Negroni normand;12.1;1;1;90;negroni normand
+900440;Negroni Sbagliato;9.78;1;1;120;negroni sbagliato
+900441;Normandie Mule;6.83;1;1;180;normandie mule
+900442;Oaxaca Old Fashioned;1.28;1;1;80;oaxaca old fashioned
+900443;Painkiller;13.34;1;1;240;painkiller
+900444;Panthère rose;16.38;1;1;70;panthere rose
+900445;Papa Hemingway;0;1;1;60;papa hemingway
+900446;Parfum de Femme;15.1;1;0;195;parfum de femme
+900447;Pegu Club;4.5;1;1;95;pegu club
+900448;Pina Colata;45.63;1;0;160;pina colata
+900449;Pink Elephant;13.1;1;1;90;pink elephant
+900450;Ponche Caribenu;6.24;1;1;125;ponche caribenu
+900451;Poudreuse;16.77;1;1;100;
+900452;Pousse-café;37.87;1;1;50;pousse cafe
+900453;Printemps bleu;14.44;1;1;50;printemps bleu
+900454;Punch au muscadet;47.32;1;1;280;punch au muscadet
+900455;Punch Lorrain;28.7;1;1;180;punch lorrain
+900456;Pussy Cat;15.94;1;0;130;pussy cat
+900457;Pussyfoot Johnson;9.52;1;0;123;pussyfoot johnson
+900458;Red Eye (bière tomate);3.42;1;1;300;red eye biere tomate
+900459;Red Light;8.6;1;0;160;red light
+900460;Red Sombrero;26.3;1;0;160;red sombrero
+900461;Revanche de la pipe;19.38;1;1;80;revanche de la pipe
+900462;Revolver;10.11;1;1;80;
+900463;Rhum Gingembre;2.1;1;1;1000;rhum gingembre
+900464;Roy Rogers;16.45;1;0;220;roy rogers
+900465;Rum Runner;16.25;1;1;210;rum runner
+900466;Saint Valentin;12.29;1;1;70;saint valentin
+900467;Saké Gimlet;13.38;1;1;95;sake gimlet
+900468;Saké Highball;0;1;1;180;sake highball
+900469;Saké Mule;6.35;1;1;195;sake mule
+900470;Saké pamplemousse;4.18;1;1;170;sake pamplemousse
+900471;Saké pêche;7.14;1;1;130;sake peche
+900472;Saké Spritz;2.25;1;1;150;sake spritz
+900473;Saké Tonic;5.17;1;1;160;sake tonic
+900474;Saketini;0.75;1;1;75;saketini
+900475;Sakura-Chan;4.8;1;1;83;sakura chan
+900476;San Francisco;9.52;1;1;205;san francisco
+900477;Saudade;10.19;1;1;230;saudade
+900478;Scandinave;12.09;1;1;60;
+900479;Screaming orgasm;23.79;1;1;120;screaming orgasm
+900480;Shiba Dog (Salty Shiba);4.45;1;1;120;shiba dog salty shiba
+900481;Singapour Sling;13.04;1;1;210;singapour sling
+900482;Slippery Nipple;31.67;1;1;30;slippery nipple
+900483;Snowball;13.19;1;1;160;snowball
+900484;Sombrero;24.64;1;1;70;
+900485;Spicy Margarita;12.06;1;1;105;spicy margarita
+900486;Spritz normand;4.16;1;1;150;spritz normand
+900487;Spritz sans alcool;62.5;1;0;20;spritz sans alcool
+900488;Star Cocktail;5.65;1;1;60;star cocktail
+900489;Summit;5.25;1;1;100;
+900490;Sweet Dream;9.65;1;1;120;sweet dream
+900491;Tequila dry cocktail;7.18;1;1;70;tequila dry cocktail
+900492;Tequila Rose;11.77;1;1;140;tequila rose
+900493;TGV;0;1;1;60;
+900494;Tip N Top;4.8;1;1;50;tip n top
+900495;Toddy au calvados;0.15;1;1;170;toddy au calvados
+900496;Tokyo Tea;8.04;1;1;180;tokyo tea
+900497;Tropic Menthe;16.77;1;0;100;tropic menthe
+900498;Tropical Spritzer;10.2;1;0;180;tropical spritzer
+900499;Tue la mort;4.14;1;1;120;tue la mort
+900500;Tutti Frutti;17.29;1;1;55;tutti frutti
+900501;Viagra;4.57;1;0;1250;
+900502;Virgin Pina Colada;10.36;1;0;90;virgin pina colada
+900503;Virgin Porn Star Martini;23.42;1;0;120;virgin porn star martini
+900504;Vodka citron;0.34;1;1;50;vodka citron
+900505;Vodka collins;6.51;1;1;75;vodka collins
+900506;Vodka Gimlet;16.84;1;1;100;vodka gimlet
+900507;Vodka martini;1.61;1;1;70;vodka martini
+900508;Vodka salty dog;6.84;1;1;195;vodka salty dog
+900509;Vodka Zoulou;7.93;1;1;155;vodka zoulou
+900510;Vodkapple;9.42;1;1;180;vodkapple
+900511;Volupté 2;15.28;1;1;75;volupte 2
+900512;Volupté Aphrodisiak;6.33;1;1;1015;volupte aphrodisiak
+900513;Whiskey Smash;20.7;1;1;80;whiskey smash
+900514;Whisky Cocktail;5.55;1;1;80;whisky cocktail
+900515;White Cosmopolitan;8.15;1;1;90;white cosmopolitan
+900516;White Negroni;6.27;1;1;110;white negroni
+900517;Widow’s Kiss;11.4;1;1;75;widow s kiss
+900518;Winter Warmer;10.97;1;1;368;winter warmer
+900519;Woo Woo;10.64;1;1;170;woo woo
+900520;World Champion;34.64;1;1;80;world champion
+900521;Zizi coin coin amélioré;12.7;1;1;125;zizi coin coin ameliore
+900522;Zone;4.34;1;1;210;
+900523;Bananarama;15.99;1;0;160;bananarama
+900524;Batida de banana;29.1;1;1;130;batida de banana
+900525;Batida de kiwi;45.69;1;1;70;batida de kiwi
+900526;Daiquiri Floridita;5.55;1;1;89;daiquiri floridita
+900527;Jack's Spécial;13.08;1;0;210;jack s special
+900528;Kiwi Caipisake;24.09;1;1;100;kiwi caipisake
+900529;Smoothie orange carotte gingembre;16.49;1;0;350;smoothie orange carotte gingembre
+900530;Sunrise Blend;25.3;1;0;170;sunrise blend
+900531;Tagada Orange;12.57;1;1;170;tagada orange
+900532;Vendetta;25.72;1;0;190;vendetta
+900533;White Mountain (Montagne Blanche);6.98;1;1;94;white mountain montagne blanche|white mountain|montagne blanche
+900534;Bière blanche;7.55;1;1;250;biere blanche
+900535;Bière brune;4.1;1;1;250;biere brune
+900536;Bière d'abbaye;3.2;1;1;250;biere d abbaye|biere abbaye|abbaye|biere belge
+900537;Bière forte;4.6;1;1;250;biere forte|biere triple
+900538;Bière spéciale;4.55;1;1;250;biere speciale
+900539;Bière sans alcool;6.08;1;0;250;biere sans alcool|sans alcool|0 0
+900540;Bière sans alcool aromatisée;7.36;1;0;250;biere sans alcool aromatisee|biere sans alcool fruitee
+900541;Heineken;3.2;1;1;250;heineken|une heineken|heine
+900542;1664;3;1;1;250;1664|seize soixante quatre|une 1664
+900543;1664 Blanc;3.3;1;1;250;1664 blanc|1664 blanche
+900544;1664 Fruits Rouges;5.5;1;1;250;1664 fruits rouges|1664 rouge
+900545;Kronenbourg;2;1;1;250;kronenbourg|kro|une kro
+900546;Leffe Blonde;5.4;1;1;250;leffe blonde|leffe|une leffe
+900547;Leffe Ruby;6.7;1;1;250;leffe ruby
+900548;Leffe Royale;4.8;1;1;250;leffe royale
+900549;Leffe 9;6.8;1;1;250;leffe 9|leffe neuf
+900550;Desperados;6.3;1;1;250;desperados|une despe
+900551;Desperados Red;7.5;1;1;250;desperados red|despe red
+900552;Desperados Lime;5.7;1;1;250;desperados lime
+900553;Desperados Mojito;7;1;1;250;desperados mojito
+900554;Desperados Tropical;8;1;1;250;desperados tropical
+900555;Grimbergen Blonde;3.7;1;1;250;grimbergen blonde|grimbergen
+900556;Grimbergen Blanche;2.9;1;1;250;grimbergen blanche
+900557;Grimbergen Double Ambrée;4.4;1;1;250;grimbergen double ambree|grimbergen ambree
+900558;Pelforth Blonde;3.7;1;1;250;pelforth blonde|pelforth
+900559;Pelforth Brune;5.8;1;1;250;pelforth brune
+900560;Hoegaarden;3.7;1;1;250;hoegaarden|hoegaarden blanche
+900561;Guinness;2.7;1;1;250;guinness|une guinness|stout
+900562;Corona;3.9;1;1;250;corona|corona extra|une corona
+900563;Budweiser;2.5;1;1;250;budweiser|bud|une bud
+900564;Beck's;2.2;1;1;250;beck s|becks
+900565;Stella Artois;3.4;1;1;250;stella artois|stella
+900566;Jupiler;3.2;1;1;250;jupiler
+900567;Tripel Karmeliet;6.8;1;1;250;tripel karmeliet|karmeliet|triple karmeliet
+900568;La Chouffe;4.55;1;1;250;la chouffe|chouffe
+900569;Mort Subite Kriek;5.29;1;1;250;mort subite kriek|kriek|mort subite
+900570;Paulaner Weissbier;3.2;1;1;250;paulaner weissbier|paulaner
+900571;Gallia;4.9;1;1;250;gallia|gallia blonde
+900572;Fischer Tradition;4.4;1;1;250;fischer tradition|fischer
+900573;San Miguel;4;1;1;250;san miguel
+900574;Tsingtao;2.2;1;1;250;tsingtao
+900575;Birra Moretti;2.8;1;1;250;birra moretti|moretti
+900576;Brewdog Hazy Jane;2.6;1;1;250;brewdog hazy jane|hazy jane|brewdog
+900577;Amstel Radler;5.9;1;1;250;amstel radler
+900578;Lagunitas IPA;4;1;1;250;lagunitas ipa|lagunitas
+900579;Heineken 0.0;4.8;1;0;250;heineken 0 0|heineken 0|heineken zero|heineken sans alcool
+900580;1664 0.0;3.4;1;0;250;1664 0 0|1664 0|1664 sans alcool|1664 zero
+900581;Leffe 0.0;7.48;1;0;250;leffe 0 0|leffe 0|leffe sans alcool
+900582;Affligem 0.0;6.1;1;0;250;affligem 0 0|affligem 0|affligem sans alcool
+900583;Corona Cero;4;1;0;250;corona cero|corona 0|corona sans alcool
+900584;Grimbergen 0.0;5.9;1;0;250;grimbergen 0 0|grimbergen 0|grimbergen sans alcool
+900585;Chouffe sans alcool;5.4;1;0;250;chouffe sans alcool|chouffe 0
+900586;Erdinger sans alcool;5.3;1;0;250;erdinger sans alcool|erdinger|erdinger alkoholfrei
+900587;Tourtel Twist;6.4;1;0;250;tourtel twist|tourtel
+900588;Tourtel Twist sans sucres;1.8;1;0;250;tourtel twist sans sucres|tourtel sans sucre|tourtel twist zero
+900589;Vin mousseux;1.78;1;1;100;vin mousseux|cremant|vin petillant|cava
+900590;Vin doux;9.96;1;1;100;vin doux|vin doux naturel|banyuls|maury|rivesaltes
+900591;Coca-Cola;10.6;1;0;330;coca cola|coca|un coca|coke|cola
+900592;Coca-Cola Cherry;10.7;1;0;330;coca cola cherry|coca cherry|coca cerise
+900593;Orangina;9.7;1;0;250;orangina
+900594;Fanta Orange;6.5;1;0;330;fanta orange|fanta
+900595;7UP;4.6;1;0;330;7up|seven up|7 up
+900596;Schweppes Tonic;8.9;1;0;330;schweppes tonic|schweppes|indian tonic
+900597;Schweppes Agrumes;5.73;1;0;330;schweppes agrumes|schweppes agrum
+900598;Canada Dry;4.9;1;0;330;canada dry
+900599;Oasis Pomme Cassis;7.5;1;0;330;oasis pomme cassis|oasis
+900600;Aquarius;4.4;1;0;330;aquarius
+900601;Jus d'orange;9.19;1;0;200;jus d orange|jus orange|orange pressee|un jus d orange
+900602;Jus de pomme;11.3;1;0;200;jus de pomme|jus pomme|un jus de pomme
+900603;Jus d'ananas;11.9;1;0;200;jus d ananas|jus ananas
+900604;Jus de raisin;16.3;1;0;200;jus de raisin|jus raisin
+900605;Jus de pamplemousse;8.89;1;0;200;jus de pamplemousse|jus pamplemousse|jus de pomelo
+900606;Jus de tomate;3.32;1;0;200;jus de tomate|jus tomate
+900607;Jus multifruits;10.2;1;0;200;jus multifruits|jus multifruit|multifruits|jus de fruits
+900608;Jus de mangue;9.5;1;0;200;jus de mangue|jus mangue
+900609;Jus de clémentine;10.4;1;0;200;jus de clementine|jus de mandarine
+900610;Jus de grenade;12.7;1;0;200;jus de grenade|jus grenade
+900611;Nectar d'abricot;13.7;1;0;200;nectar d abricot|nectar abricot|jus d abricot
+900612;Pommeau;10;1;1;70;pommeau|pommeau de normandie|pommeau de bretagne
+900613;White Claw;0.6;1;1;330;white claw|hard seltzer|seltzer
+900614;Shandy;5.17;1;1;300;shandy|biere limonade|panache maison
+900615;Cidre brut;2.62;1;1;250;cidre brut
+900616;Cidre doux;6.4;1;1;250;cidre doux
+900617;Cidre aromatisé;7.07;1;1;250;cidre aromatise|cidre fruite|cidre aux fruits
+900618;Chouchen;5;1;1;70;chouchen|chouchenn|hydromel breton

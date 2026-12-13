@@ -6,8 +6,18 @@ import java.text.Normalizer
 /**
  * Aliment de la table Ciqual 2025 (ANSES, Licence Ouverte Etalab 2.0), ou produit de marque Open Food Facts
  * (ODbL, code ≥ [BaseAliments.DEBUT_MARQUES]). [boisson] : renseigné pour les produits de marque.
+ * Liste des boissons ([BaseAliments.FICHIER_BOISSONS]) : [alcool], [portionMl] (dose de la recette) et
+ * [variantes] (façons de la dire, normalisées).
  */
-data class Aliment(val code: Int, val nom: String, val glucidesPour100g: Double, val boisson: Boolean = false) {
+data class Aliment(
+    val code: Int,
+    val nom: String,
+    val glucidesPour100g: Double,
+    val boisson: Boolean = false,
+    val alcool: Boolean? = null,
+    val portionMl: Double? = null,
+    val variantes: List<String> = emptyList(),
+) {
     fun glucides(grammes: Double): Double = grammes * glucidesPour100g / 100.0
     val deMarque: Boolean get() = code >= BaseAliments.DEBUT_MARQUES
 }
@@ -18,6 +28,9 @@ class BaseAliments(aliments: List<Aliment>) {
 
     private val parCode = aliments.associateBy { it.code }
 
+    /** Variantes des boissons, les plus longues d'abord : « vodka red bull » passe avant « vodka ». */
+    private val variantes = aliments.flatMap { a -> a.variantes.map { it to a } }.sortedByDescending { it.first.length }
+
     val taille: Int get() = index.size
 
     fun trouver(code: Int): Aliment? = parCode[code]
@@ -25,6 +38,7 @@ class BaseAliments(aliments: List<Aliment>) {
     /** Meilleures correspondances d'abord ; vide si aucun mot ne correspond. */
     fun rechercher(texte: String, max: Int = 3): List<Aliment> {
         val dit = " ${Texte.normaliser(texte)} "
+        variantes.firstOrNull { (v, _) -> " $v " in dit || " ${v}s " in dit }?.let { return listOf(it.second) }
         Boissons.ALIAS.firstOrNull { (expr, _) -> " $expr " in dit || " ${expr}s " in dit }
             ?.let { (_, code) -> trouver(code)?.let { return listOf(it) } }
         val mots = Texte.motsUtiles(texte)
@@ -51,6 +65,9 @@ class BaseAliments(aliments: List<Aliment>) {
         /** Produits vendus en France, extrait d'Open Food Facts (ODbL), « code;nom;glucides_100g;boisson ». */
         const val FICHIER_MARQUES = "off_glucides.csv"
 
+        /** Boissons, cocktails et mélanges sourcés, « code;nom;glucides_100g;boisson;alcool;portion_ml;variantes ». */
+        const val FICHIER_BOISSONS = "boissons_glucides.csv"
+
         /** Codes des produits de marque : au-delà des codes Ciqual. */
         const val DEBUT_MARQUES = 100_000
 
@@ -60,13 +77,18 @@ class BaseAliments(aliments: List<Aliment>) {
          */
         private val PREFERES = setOf(4004, 18018, 7001)
 
-        /** CSV « code;nom;glucides_100g[;boisson] » avec une ligne d'en-tête. */
+        /** CSV « code;nom;glucides_100g[;boisson[;alcool;portion_ml;variantes]] » avec une ligne d'en-tête. */
         fun depuisCsv(reader: Reader): BaseAliments = BaseAliments(lireCsv(reader))
 
         fun lireCsv(reader: Reader): List<Aliment> =
             reader.readLines().drop(1).filter { it.isNotBlank() }.map { ligne ->
                 val champs = ligne.split(";")
-                Aliment(champs[0].toInt(), champs[1], champs[2].toDouble(), champs.getOrNull(3) == "1")
+                Aliment(
+                    champs[0].toInt(), champs[1], champs[2].toDouble(), champs.getOrNull(3) == "1",
+                    alcool = champs.getOrNull(4)?.let { it == "1" },
+                    portionMl = champs.getOrNull(5)?.toDoubleOrNull(),
+                    variantes = champs.getOrNull(6)?.split("|")?.filter { it.isNotBlank() }.orEmpty(),
+                )
             }
     }
 }

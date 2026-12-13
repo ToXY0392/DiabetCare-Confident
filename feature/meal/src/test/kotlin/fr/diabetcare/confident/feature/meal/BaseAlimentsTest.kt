@@ -118,4 +118,42 @@ class BaseAlimentsTest {
         assertEquals(200.0, Portions.suggerer(premier("mojito"), "un mojito")!!.grammes, 0.0)
         assertEquals(40.0, Portions.suggerer(premier("vodka"), "une vodka")!!.grammes, 0.0)
     }
+
+    /** Tables de l'APK avec la liste des boissons sourcées. */
+    private val avecBoissons = BaseAliments(
+        listOf(BaseAliments.FICHIER, BaseAliments.FICHIER_MARQUES, BaseAliments.FICHIER_BOISSONS)
+            .flatMap { File("src/main/assets/$it").reader().use(BaseAliments::lireCsv) },
+    )
+
+    private fun boisson(texte: String) = avecBoissons.rechercher(texte).first()
+
+    @Test
+    fun boissons_variantes() {
+        assertEquals("Vodka Red Bull", boisson("j'ai bu un vodka redbull").nom)
+        assertEquals("Whisky Coca", boisson("un sky coca").nom)
+        assertEquals("Jägerbomb", boisson("deux jagerbombs").nom)
+        assertEquals("la plus longue d'abord", "Vodka Red Bull", boisson("une vodka red bull").nom)
+    }
+
+    @Test
+    fun boissons_motsCourantsPasPrisPourUneBoisson() {
+        assertTrue(!Boissons.estBoisson(boisson("un blanc de poulet")))
+        assertTrue(!Boissons.estBoisson(boisson("une mousse au chocolat")))
+    }
+
+    @Test
+    fun boissons_alcoolDapresLesIngredients() {
+        assertTrue(Boissons.estAlcool(boisson("un mojito")))
+        assertTrue("virgin mojito sans alcool", !Boissons.estAlcool(boisson("un virgin mojito")))
+        assertTrue(!Boissons.estAlcool(boisson("un diabolo")))
+    }
+
+    @Test
+    fun boissons_portionDeLaRecette() {
+        val jb = boisson("un jagerbomb")
+        assertEquals(240.0, Portions.suggerer(jb, "un jagerbomb")!!.grammes, 0.0)
+        assertEquals(500.0, Portions.suggerer(boisson("heineken"), "une pinte de heineken")!!.grammes, 0.0)
+        // Jägermeister 4 cl (14,2 g/100) + Red Bull 20 cl (11 g/100) = 27,7 g
+        assertEquals(27.7, jb.glucides(240.0), 0.1)
+    }
 }

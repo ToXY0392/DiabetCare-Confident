@@ -55,11 +55,11 @@ object DataModule {
     @Singleton
     fun reformulateur(@ApplicationContext context: Context): Reformulateur = GemmaReformulateur(context)
 
-    /** Ciqual (~190 Ko) + produits de marque Open Food Facts (~3,8 Mo), embarqués, chargés une fois. */
+    /** Ciqual (~190 Ko) + produits de marque Open Food Facts (~3,8 Mo) + boissons sourcées, embarqués, chargés une fois. */
     @Provides
     @Singleton
     fun baseAliments(@ApplicationContext context: Context): BaseAliments = BaseAliments(
-        listOf(BaseAliments.FICHIER, BaseAliments.FICHIER_MARQUES).flatMap { fichier ->
+        listOf(BaseAliments.FICHIER, BaseAliments.FICHIER_MARQUES, BaseAliments.FICHIER_BOISSONS).flatMap { fichier ->
             context.assets.open(fichier).reader().use(BaseAliments::lireCsv)
         },
     )

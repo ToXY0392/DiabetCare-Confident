@@ -29,7 +29,7 @@
 - Corrigés le 13/12 (branche fix/quantites-reglages, tests unitaires, PAS vus sur appareil) : féculents cuits par
   défaut, nombre rappelé sans portion type, « 11O » lu 110 sur la photo Bolus, bolus max prérempli à 20.
 - Photo Bolus, durée d action : lue sur la capture du 12/12 (test OCR émulateur) ; à revérifier avec l appareil.
-- Non géré : « Correction inverse » et « Glucose minimum pour les calculs » de l écran Bolus (à vérifier).
+- « Correction inverse » (dose réduite sous la cible) et « Glucose minimum » (70) : gérés, tests unitaires seuls ; à comparer une fois au PDM.
 - Textes légaux ne citent que Ciqual (changer = nouvelle version à accepter).
 - Stashes locaux abandonnés : suppression à confirmer.
 - Rien testé sur Pixel 8a depuis le 12/12 ; alertes G7 à valider en réel.

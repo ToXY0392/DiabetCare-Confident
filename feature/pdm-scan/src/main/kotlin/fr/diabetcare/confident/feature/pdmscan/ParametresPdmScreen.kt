@@ -1,5 +1,6 @@
 package fr.diabetcare.confident.feature.pdmscan
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -42,6 +43,15 @@ fun ParametresPdmScreen(
     var scan by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var erreurs by remember { mutableStateOf(emptyList<String>()) }
+    val enregistrer = {
+        when (val r = formulaire.versParametres(System.currentTimeMillis())) {
+            is FormulairePdm.Result.Ok -> onValider(r.parametres)
+            is FormulairePdm.Result.Erreurs -> erreurs = r.messages
+        }
+    }
+
+    // Retour : quitte le scan s'il est ouvert, sinon enregistre la saisie au lieu de la perdre.
+    BackHandler { if (scan) scan = false else enregistrer() }
 
     if (scan) {
         return ScanOcrScreen(
@@ -101,12 +111,7 @@ fun ParametresPdmScreen(
 
         Button(
             modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                when (val r = formulaire.versParametres(System.currentTimeMillis())) {
-                    is FormulairePdm.Result.Ok -> onValider(r.parametres)
-                    is FormulairePdm.Result.Erreurs -> erreurs = r.messages
-                }
-            },
+            onClick = { enregistrer() },
         ) { Text("Enregistrer") }
         OutlinedButton(onClick = onAnnuler, modifier = Modifier.fillMaxWidth()) { Text("Annuler") }
     }

@@ -84,7 +84,7 @@
   langage de soirée tolérant (« du jager » = Jägerbomb), prévention alcool seulement en fin.
 - Tiroir : capteur G7, Réglages PDM (calculateur complet + programme basal en escalier), rappels, apparence Clair/Sombre.
 - Premier lancement : consentement (médical, données, CGU brouillon) → prénom → capteur (Dexcom G7 seul) → PDM (Plus tard) → « Bonsoir, prénom ».
-- Vraies valeurs PDM de l'utilisateur : design/donnees-perso.json, IGNORÉ par git, jamais dans le dépôt.
+- Vraies valeurs PDM de l'utilisateur : data/perso/donnees-perso.json, IGNORÉ par git, jamais dans le dépôt.
 - Plan : 3b basal, 6b bibliothèque cocktails, 8b mode vocal avec coupure de parole, 9b « Mes données » (plus tard).
 - Règles : un seul onglet Chrome pour la maquette ; rester sur la maquette tant que l'utilisateur ne demande pas le portage.
 - Suite : poursuivre le design (premier lancement à affiner), puis portage dans l'app quand l'utilisateur le décide.

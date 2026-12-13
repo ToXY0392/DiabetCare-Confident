@@ -9,4 +9,4 @@ local.properties
 bin/
 
 # Vraies données de santé de l'utilisateur pour la maquette : jamais dans le dépôt public.
-design/donnees-perso.json
+data/perso/

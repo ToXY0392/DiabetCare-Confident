@@ -123,7 +123,7 @@ private fun Intro(vm: OnboardingViewModel, onTerminer: (Boolean) -> Unit, home: 
 /** Attend la lecture des derniers paramètres avant d'afficher le formulaire, pour le pré-remplir. */
 @Composable
 private fun EcranParametresPdm(onFermer: () -> Unit, vm: ParametresPdmViewModel = hiltViewModel()) {
-    BackHandler(onBack = onFermer)
+    BackHandler(onBack = onFermer) // pendant le chargement ; ensuite l'écran gère le retour
     val charges by vm.charges.collectAsState(initial = null)
     val initial = charges ?: return
     ParametresPdmScreen(

@@ -98,6 +98,23 @@ class BancComprehensionTest {
         }
         File(context.filesDir, "banc_comprehension.tsv")
             .writeText("phrase\tsortie\tjuste\tms\n" + lignes.joinToString("\n") + "\n# justes : $justes / ${cas.size}\n")
+        mesurerNouvelles(gemma)
+    }
+
+    /**
+     * Phrases de data/ia/test_nouvelles.tsv, si le fichier a été copié dans files/. Seules les sorties sont
+     * écrites : tools/ia/noter.js les note avec le même critère que pour les modèles réentraînés.
+     */
+    private suspend fun mesurerNouvelles(gemma: MoteurGemma) {
+        val fichier = File(context.filesDir, "test_nouvelles.tsv")
+        if (!fichier.isFile) return
+        val lignes = fichier.readLines().drop(1).filter { it.isNotBlank() }.map { ligne ->
+            val phrase = ligne.substringBefore('\t')
+            val debut = System.currentTimeMillis()
+            val sortie = gemma.generer(CONSIGNE_EXTRACTION, phrase).orEmpty()
+            listOf(phrase, sortie.replace('\n', '|'), (System.currentTimeMillis() - debut).toString()).joinToString("\t")
+        }
+        File(context.filesDir, "banc_nouvelles.tsv").writeText(lignes.joinToString("\n") + "\n")
     }
 
     private fun juste(sortie: String, attendus: List<A>): Boolean {

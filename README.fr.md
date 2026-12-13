@@ -48,8 +48,12 @@ DiabetCare Confident est un compagnon Android qui **se parle comme un ami** : vo
 | Réglages PDM (saisie ou photo) | ✅ |
 | Calcul de dose déterministe | ✅ |
 | Assistant texte (repas, boissons, sport, rappels) | ✅ |
-| Nouvelle interface conversationnelle | 🎨 maquette en cours |
-| IA locale pour le ton, puis voix | ⏳ |
+| Interface conversationnelle, mode vocal, « Tout effacer » | ✅ |
+| Bibliothèque des boissons et cocktails (620 boissons sourcées) | ✅ |
+| IA locale (Gemma 4 E2B) pour comprendre les phrases libres | ✅ 57/60 sur émulateur |
+| Plusieurs aliments dans une phrase | ✅ |
+| IA spécialisée pour l'app (sur le téléphone) | 📝 [plan 1](docs/plan-gemma-specialisee.md), [plan 2](docs/plan-petite-ia.md) |
+| Essai sur un vrai téléphone | ⏳ |
 
 Détail : [PLAN.md](PLAN.md) et le tableau GitHub Projects.
 

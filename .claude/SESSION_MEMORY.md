@@ -134,3 +134,39 @@
 - Textes légaux citent encore seulement Ciqual (changer = nouvelle version à ré-accepter).
 - Vraies photos PDM de l'utilisateur (écran Bolus, basal, programmes basaux) : dans le dossier images de la session
   497eaad5 (Temp\claude\…\images\4-6.jpg), jamais dans le dépôt.
+
+## 2026-12-13 — boissons, retour PDM, Gemma
+- Fusionnées : #66 (marques OFF, photo Bolus, bouton retour PDM), #68 (boissons sourcées ; #67 fermée seule à la
+  suppression de sa branche de base → recréée en #68 : NE PAS supprimer la base d'une PR empilée avant de la recibler).
+- Boissons : data/boissons/cocktails.csv (620, 0 « déduite »), générateur tools/boissons/generer.js →
+  assets/boissons_glucides.csv (619, codes 900000+). Boisson de la liste = dose de la recette, JAMAIS de question
+  de quantité ; affichée « un verre » (volume inconnu si « compléter »). Surnom = nom exact d'une boisson → cette boisson.
+  Soju, Smirnoff Ice non ajoutés (sources contradictoires).
+- Retour sur Réglages PDM : quitte le scan, sinon enregistre si valide, sinon affiche les erreurs (vu sur émulateur).
+- Réglages perso : data/perso/donnees-perso.json (ignoré). bolusMax = 20. Maquette servie depuis la RACINE du dépôt :
+  http://127.0.0.1:8766/design/planche.html.
+- Travail Gemma sur `develop/integration` (mise à jour avec main le 13/12 ; branche protégée, push admin contourne).
+  Consigne avec 6 exemples (EXEMPLES, testés contre le GardeFou), température 0,2. Banc : app/src/androidTest
+  BancGemmaTest (lancer par `am instrument`, PAS connectedAndroidTest qui désinstalle l'app et le modèle) →
+  files/banc_gemma.tsv. Modèle local : C:\Users\Utilisateur\Models\gemma4 ; copie dans l'app par
+  `adb exec-in run-as fr.diabetcare.confident sh -c 'cat > files/…' < fichier` (pas de place pour /data/local/tmp + copie).
+  Résultat banc émulateur (123 phrases, consigne + exemples, temp 0,2) : 122 gardées (chiffres intacts), 1 refusée
+  (1re phrase : 13,6 s, chargement du modèle > délai 12 s), ~3,1 s/phrase, 21 inchangées. Défaut vu : « ça compte
+  autour de » (grammaire) ; apport de Gemma faible.
+- KSP : builds avec "-Pksp.incremental=false" (cache cassé).
+
+## 2026-12-13 soir — Gemma comprend, plans d'IA spécialisée
+- Fusionnées dans develop/integration : #69 (bancs Gemma), #73 (roadmap), #74 (Gemma comprend, plusieurs aliments),
+  #75 (doc sans clé d'API). Puis develop/integration → main (gros push demandé par l'utilisateur).
+- Gemma ne REFORMULE plus (code supprimé). Elle découpe la phrase en « nom ; nombre » (feature/llm Comprehension.kt,
+  MoteurGemma.kt, préchargé à l'ouverture de la conversation, délai 8 s). L'assistant vérifie chaque élément dans la
+  base, recolle les cocktails (whisky + coca), demande les quantités manquantes une à une, un seul bilan.
+  Banc compréhension (BancComprehensionTest, 60 phrases) : 57/60, ~1,2 s/phrase sur émulateur.
+- Défauts connus : « deux parts de pizza » → le nombre est perdu si l'aliment n'a pas de portion type (pizza,
+  croissant : poids demandé) ; « pâtes » seul → pâtes SÈCHES (glucides très surestimés), à corriger.
+- DÉCIDÉ : aucune IA en ligne, aucune option clé d'API / OpenRouter, même cachée (#72 fermé). IA sur le téléphone seulement.
+- Plans écrits : docs/plan-gemma-specialisee.md (LoRA sur Gemma 4 E2B, entraînement Colab lancé par l'utilisateur) et
+  docs/plan-petite-ia.md (Gemma 3 270M/1B entraînée pour comprendre ET parler, après le plan 1).
+- Prochaine étape : plan 1 sur la branche dédiée feat/gemma-specialisee (vers develop/integration).
+- Rien testé sur le Pixel 8a dans cette session.
+- Stashes abandonnés en local (maquette écran IA, canal notif, suppression PDM) : suppression à confirmer par l'utilisateur.

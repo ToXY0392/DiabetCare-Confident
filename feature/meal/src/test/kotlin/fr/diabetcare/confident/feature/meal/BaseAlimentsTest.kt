@@ -133,6 +133,8 @@ class BaseAlimentsTest {
         assertEquals("Whisky Coca", boisson("un sky coca").nom)
         assertEquals("Jägerbomb", boisson("deux jagerbombs").nom)
         assertEquals("la plus longue d'abord", "Vodka Red Bull", boisson("une vodka red bull").nom)
+        assertEquals("nom exact d'une boisson", "Desperados", boisson("je bois une desperados").nom)
+        assertEquals("nom exact d'une boisson", "Shandy", boisson("un shandy").nom)
     }
 
     @Test

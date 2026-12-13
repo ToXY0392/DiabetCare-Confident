@@ -96,7 +96,21 @@ class AssistantTest {
         val reponse = Assistant(avecBoissons, Redaction(Random(1))).repondre("je bois un vodka redbull", soiree)
         // Vodka 4 cl + Red Bull 25 cl (11 g/100) = 27,5 g, arrondi à 27 : bilan direct, sans demander de quantité.
         assertTrue(reponse, "27 g de glucides" in reponse)
+        assertTrue(reponse, "pour ce verre" in reponse)
+        assertTrue(reponse, reponse.startsWith("Un verre de vodka red bull"))
         verifierTon(reponse)
+    }
+
+    @Test
+    fun cocktailACompleter_pasDeVolumeInvente() {
+        val avecBoissons = BaseAliments(
+            listOf(BaseAliments.FICHIER, BaseAliments.FICHIER_BOISSONS)
+                .flatMap { File("../meal/src/main/assets/$it").reader().use(BaseAliments::lireCsv) },
+        )
+        // Mojito IBA : eau gazeuse « compléter », sans dose : on dit « un verre », jamais « 6,5 cl ».
+        val reponse = Assistant(avecBoissons, Redaction(Random(1))).repondre("je bois un mojito", soiree)
+        assertTrue(reponse, reponse.startsWith("Un verre de mojito"))
+        assertTrue(reponse, " cl" !in reponse)
     }
 
     @Test
@@ -261,5 +275,64 @@ class AssistantTest {
     @Test
     fun bouteilleDeCoca_portion500() {
         assertTrue("50 cl" in assistant().repondre("une bouteille de coca", soiree))
+    }
+
+    // Phrase découpée par le modèle local (simulé ici par les sorties réelles du banc de compréhension).
+
+    private val avecBoissons by lazy {
+        BaseAliments(
+            listOf(BaseAliments.FICHIER, BaseAliments.FICHIER_BOISSONS)
+                .flatMap { File("../meal/src/main/assets/$it").reader().use(BaseAliments::lireCsv) },
+        )
+    }
+
+    @Test
+    fun plusieursAliments_unSeulBilan() {
+        val a = Assistant(avecBoissons, Redaction(Random(1)))
+        val r = a.repondre("50 g de pâtes et une canette de coca", soiree, listOf("pâtes" to 50.0, "coca" to 1.0))
+        assertTrue(r, r.startsWith("50 g de pâtes"))
+        assertTrue(r, " et " in r && "coca" in r && "g de glucides" in r)
+        assertTrue(r, "pour ce repas" in r)
+        assertFalse(r, a.attendUneQuantite)
+        verifierTon(r)
+    }
+
+    @Test
+    fun cocktailDecoupe_estRecolle() {
+        val a = Assistant(avecBoissons, Redaction(Random(1)))
+        // Pizza sans portion connue : son poids est demandé, puis bilan des deux.
+        val question = a.repondre("un whisky coca et une pizza", soiree, listOf("whisky" to 1.0, "coca" to 1.0, "pizza" to 1.0))
+        assertTrue(question, "pizza" in question && question.contains("?"))
+        val r = a.repondre("100", soiree)
+        assertTrue(r, r.lowercase().startsWith("un verre de whisky coca et 100 g de pizza"))
+    }
+
+    @Test
+    fun elementInconnu_analyseurHabituel() {
+        val r = Assistant(avecBoissons, Redaction(Random(1)))
+            .repondre("des chips", soiree, listOf("zxqw" to null, "chips" to null))
+        // Comme sans modèle : une question sur les chips.
+        assertTrue(r, "chips" in r.lowercase() && r.contains("?"))
+    }
+
+    @Test
+    fun quantiteManquante_demandeeAvantLeBilan() {
+        val a = Assistant(avecBoissons, Redaction(Random(1)))
+        val premiere = a.repondre("des lentilles et 200 g de pâtes", soiree, listOf("lentilles" to null, "pâtes" to 200.0))
+        if (a.attendUneQuantite) {
+            assertTrue(premiere, premiere.contains("?"))
+            val bilan = a.repondre("150", soiree)
+            assertTrue(bilan, "150 g de lentille" in bilan && "200 g de pâtes" in bilan)
+        } else {
+            assertTrue(premiere, "lentille" in premiere && "200 g de pâtes" in premiere)
+        }
+    }
+
+    @Test
+    fun cinquanteCl_enMl() {
+        val a = Assistant(avecBoissons, Redaction(Random(1)))
+        a.repondre("50 cl de coca et un croissant", soiree, listOf("coca" to 50.0, "croissant" to 1.0))
+        val r = a.repondre("60", soiree)
+        assertTrue(r, r.startsWith("50 cl de"))
     }
 }

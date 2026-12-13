@@ -74,8 +74,9 @@ class BaseAliments(aliments: List<Aliment>) {
         /**
          * Codes Ciqual retenus d'office quand la demande est vague : ce que l'on entend d'habitude.
          * 4004 chips de pommes de terre nature, 18018 cola sucré, 7001 pain blanc.
+         * Féculents : cuits, comme on les mange (9811 pâtes, 9104 riz blanc, 9683 semoule, 20360 lentilles).
          */
-        private val PREFERES = setOf(4004, 18018, 7001)
+        private val PREFERES = setOf(4004, 18018, 7001, 9811, 9104, 9683, 20360)
 
         /** CSV « code;nom;glucides_100g[;boisson[;alcool;portion_ml;variantes]] » avec une ligne d'en-tête. */
         fun depuisCsv(reader: Reader): BaseAliments = BaseAliments(lireCsv(reader))

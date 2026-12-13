@@ -41,6 +41,15 @@ class AnalyseurTextePdmTest {
     }
 
     @Test
+    fun lettreO_luePourZero() {
+        val texte = "Glucose Cible 12O mg/dL\nCorriger si Supérieur à 1OO mg/dL"
+        assertEquals(
+            mapOf(Champ.GLYCEMIE_CIBLE to 120.0, Champ.CORRIGER_AU_DESSUS_DE to 100.0),
+            AnalyseurTextePdm.ecranBolus(texte),
+        )
+    }
+
+    @Test
     fun segmentsSurUneLigne() {
         val texte = """
             Ratio I/G

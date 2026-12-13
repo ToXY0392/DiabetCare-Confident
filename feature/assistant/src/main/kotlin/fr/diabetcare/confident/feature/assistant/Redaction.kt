@@ -33,8 +33,13 @@ class Redaction(private val hasard: Random = Random.Default) {
         "Hmm, celui-là je ne le connais pas. Essaie avec un autre mot, genre « croissant » ou « bière » ?",
     )
 
-    fun demanderPoids(aliment: Aliment, portion: Portion?): String {
+    fun demanderPoids(aliment: Aliment, portion: Portion?, nombre: Int? = null): String {
         val quoi = court(aliment)
+        // Sans portion connue, la quantité dite est rappelée : on demande le poids de l'ensemble.
+        if (portion == null && nombre != null && !Boissons.estBoisson(aliment)) return choisir(
+            "Ok, $quoi ! Tes $nombre, ça fait combien de grammes en tout ?",
+            "Ça marche, $nombre ! Ça pèse combien en tout, en grammes ?",
+        )
         if (Boissons.estBoisson(aliment)) {
             return if (portion != null) choisir(
                 "Ok, $quoi ! Tu en as bu combien ? ${majuscule(portion.libelle)}, c'est souvent ${q(aliment, portion.grammes)}.",

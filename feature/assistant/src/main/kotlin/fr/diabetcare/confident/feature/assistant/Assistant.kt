@@ -52,7 +52,7 @@ class Assistant(
     data class Bilan(val glucidesG: Int, val insulineU: Double?)
 
     /** Un aliment de la phrase, avec sa quantité (null : à demander). */
-    private data class Item(val aliment: Aliment, val grammes: Double?)
+    private data class Item(val aliment: Aliment, val grammes: Double?, val nombre: Int? = null)
 
     /** Question en cours sur [aliment] ; [items] : toute la phrase, dans l'ordre (plusieurs aliments). */
     private data class EnAttente(val aliment: Aliment, val portion: Portion?, val items: List<Item> = emptyList())
@@ -91,7 +91,7 @@ class Assistant(
         }
         val portion = Portions.suggerer(aliment, message)
         enAttente = EnAttente(aliment, portion)
-        return redaction.demanderPoids(aliment, portion)
+        return redaction.demanderPoids(aliment, portion, compte(elements?.singleOrNull()?.second))
     }
 
     private fun commeDHab(contexte: Contexte): String {
@@ -117,7 +117,7 @@ class Assistant(
             ?: return bilan(items.map { it.aliment to it.grammes!! }, contexte)
         val portion = Portions.suggerer(manque.aliment, manque.aliment.nom)
         enAttente = EnAttente(manque.aliment, portion, items)
-        return redaction.demanderPoids(manque.aliment, portion)
+        return redaction.demanderPoids(manque.aliment, portion, manque.nombre)
     }
 
     /**
@@ -142,9 +142,13 @@ class Assistant(
         if (recolles.size < 2) return null
         return recolles.map { (nom, nombre) ->
             val aliment = boissonExacte(nom) ?: aliments.rechercher(nom, max = 1).firstOrNull() ?: return null
-            Item(aliment, quantite(aliment, nombre, message))
+            Item(aliment, quantite(aliment, nombre, message), compte(nombre))
         }
     }
+
+    /** Nombre dit qui compte des choses (2 parts), et non un poids ; null sinon. */
+    private fun compte(nombre: Double?): Int? =
+        nombre?.takeIf { it >= 2 && it < UNITES_MAX && it % 1.0 == 0.0 }?.toInt()
 
     /** Boisson de la liste dont le nom ou un surnom est exactement [nom]. */
     private fun boissonExacte(nom: String): Aliment? {

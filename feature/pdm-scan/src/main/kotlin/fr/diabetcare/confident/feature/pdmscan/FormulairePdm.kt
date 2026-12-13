@@ -43,7 +43,7 @@ class FormulairePdm(initial: ParametresPdm?) {
         }
     }
     var dureeAction by mutableStateOf(initial?.dureeActionInsulineHeures?.let(::formater).orEmpty())
-    var bolusMax by mutableStateOf(initial?.bolusMaxU?.let(::formater).orEmpty())
+    var bolusMax by mutableStateOf(initial?.bolusMaxU?.let(::formater) ?: BOLUS_MAX_HABITUEL)
 
     /** Change l'unité d'affichage en convertissant les glycémies déjà saisies. */
     fun changerUnite(nouvelle: UniteGlycemie) {
@@ -129,6 +129,9 @@ class FormulairePdm(initial: ParametresPdm?) {
         if (champ.glycemie) afficherEn(unite, valeur.roundToInt()) else formater(valeur)
 
     private companion object {
+        /** Réglé ainsi par la plupart des soignants ; prérempli, modifiable. */
+        const val BOLUS_MAX_HABITUEL = "20"
+
         fun segmentsDe(p: ParametresPdm, champ: Champ) = when (champ) {
             Champ.RATIO_IG -> p.ratioIG
             Champ.FACTEUR_CORRECTION -> p.facteurCorrection

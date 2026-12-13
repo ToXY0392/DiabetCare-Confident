@@ -30,7 +30,8 @@ object Boissons {
         "get 27" to 1003, "biere" to 5001, "pinte" to 5001, "un demi" to 5001, "vin" to 5210,
     )
 
-    fun estAlcool(a: Aliment) = a.code in ALCOOLS
+    /** Liste des boissons : d'après ses ingrédients ; sinon, codes Ciqual. */
+    fun estAlcool(a: Aliment) = a.alcool ?: (a.code in ALCOOLS)
 
     private val DEBUTS_BOISSON = listOf(
         "boisson", "cola", "limonade", "jus ", "nectar", "soda", "sirop", "eau ", "cocktail", "panache",
@@ -42,8 +43,13 @@ object Boissons {
 
     fun estSucree(a: Aliment) = estAlcool(a) && a.glucidesPour100g >= SUCRE_G_100G
 
-    /** Dose habituelle de bar (ordre de grandeur), à confirmer par l'utilisateur. */
-    fun portion(a: Aliment, dit: String): Portion? = when (a.code) {
+    /**
+     * Liste des boissons : dose de la recette sourcée (une pinte reste 50 cl).
+     * Sinon, dose habituelle de bar (ordre de grandeur). Toujours à confirmer par l'utilisateur.
+     */
+    fun portion(a: Aliment, dit: String): Portion? = a.portionMl?.let {
+        if ("pinte" in dit) Portion("une pinte", 500.0) else Portion("un verre", it)
+    } ?: when (a.code) {
         in BIERES_CIDRES -> when {
             "pinte" in dit -> Portion("une pinte", 500.0)
             "canette" in dit || "bouteille" in dit -> Portion("une canette ou une bouteille", 330.0)

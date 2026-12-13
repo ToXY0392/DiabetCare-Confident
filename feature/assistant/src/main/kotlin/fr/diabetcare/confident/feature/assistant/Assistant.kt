@@ -69,6 +69,8 @@ class Assistant(
         val aliment = trouve ?: return redaction.inconnu()
         val grammes = Quantites.grammes(message)
         if (grammes != null) return bilan(aliment, grammes, contexte)
+        // Boisson de la liste : personne ne connaît les quantités, on prend la dose de la recette sans demander.
+        if (aliment.portionMl != null) return bilan(aliment, Portions.suggerer(aliment, message)!!.grammes, contexte)
 
         val dernier = contexte.habitudes.derniersPoids[aliment.code]
         if (dernier != null) {

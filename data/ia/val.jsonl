@@ -1,0 +1,300 @@
+{"phrase":"ce soir un burger","reponse":"burger ; 1"}
+{"phrase":"j'ai commandé du smoothie fraise banane, un cappuccino puis deux julep et puis quatre blanches tout à l'heure","reponse":"smoothie fraise banane ;\ncappuccino ; 1\njulep ; 2\nblanche ; 4"}
+{"phrase":"2 café et aussi quatre whisky ginger stp","reponse":"café ; 2\nwhisky ginger ; 4"}
+{"phrase":"ajoute des raisins secs à midi","reponse":"raisins secs ;"}
+{"phrase":"une canette de lait chocolaté et 75cl de pepsi s'il te plait","reponse":"lait chocolaté ; 1\npepsi ; 75"}
+{"phrase":"j'me suis fait une part de quiche lorraine","reponse":"quiche lorraine ; 1"}
+{"phrase":"j'ai mangé cinq donuts à midi","reponse":"donut ; 5"}
+{"phrase":"alors un bol de marsala aux oeufs ce soir","reponse":"marsala aux oeufs ; 1"}
+{"phrase":"ajoute un beignet ce soir","reponse":"beignet ; 1"}
+{"phrase":"J'ai mangé des gaufres au chocolat, une douzaine","reponse":"gaufre au chocolat ; 12"}
+{"phrase":"j'ai englouti sauce américaine puis une gaufre au chocolat et une poignée de dragibus s'il te plait","reponse":"sauce américaine ;\ngaufre au chocolat ; 1\ndragibus ; 1"}
+{"phrase":"un verre de pornstar martini, une 1664, trois red bull et aussi une brune ce soir","reponse":"pornstar martini ; 1\n1664 ; 1\nred bull ; 3\nbrune ; 1"}
+{"phrase":"j'ai englouti des fraises là","reponse":"fraises ;"}
+{"phrase":"une omelette au fromage et un sandwich thon mayonnaise tout à l'heure","reponse":"omelette au fromage ; 1\nsandwich thon mayonnaise ; 1"}
+{"phrase":"au petit déj 50 grammes de riz + 2 angel face","reponse":"riz ; 50\nangel face ; 2"}
+{"phrase":"alors des dattes, une dizaine tout à l'heure","reponse":"datte ; 10"}
+{"phrase":"au petit déj deux bounty, un bol de jambon et aussi un verre de baileys","reponse":"bounty ; 2\njambon ; 1\nbaileys ; 1"}
+{"phrase":"un blini","reponse":"blini ; 1"}
+{"phrase":"alors un sachet de noix de cajou puis fromage de tête et des prunes + une tranche de fraisier","reponse":"noix de cajou ; 1\nfromage de tête ;\nprune ;\nfraisier ; 1"}
+{"phrase":"Ajoute un peu de cresson de fontaine + un pisco punch","reponse":"cresson de fontaine ;\npisco punch ; 1"}
+{"phrase":"c'était un bol d'avoine tout à l'heure","reponse":"avoine ; 1"}
+{"phrase":"au goûter un peu de chou à la crème voilà","reponse":"chou à la crème ;"}
+{"phrase":"une assiette de pizza quatre fromages + une dizaine de bresaolas là","reponse":"pizza quatre fromages ; 1\nbresaola ; 10"}
+{"phrase":"J'ai mangé une part de pizza reine et aussi 2 pains au chocolat","reponse":"pizza reine ; 1\npain au chocolat ; 2"}
+{"phrase":"une heineken + un shot de salty dog stp","reponse":"heineken ; 1\nsalty dog ; 1"}
+{"phrase":"50 grammes de graisse d'oie puis un peu de corégone lavaret ou lavaret + une part de far breton","reponse":"graisse d'oie ; 50\ncorégone lavaret ou lavaret ;\nfar breton ; 1"}
+{"phrase":"Ce midi des tortillas, quatre parts de clafoutis, des pistaches et un chocolat chaud","reponse":"tortillas ;\nclafoutis ; 4\npistaches ;\nchocolat chaud ; 1"}
+{"phrase":"Un hot dog, deux pornstar martini + quatre donuts tout à l'heure","reponse":"hot dog ; 1\npornstar martini ; 2\ndonut ; 4"}
+{"phrase":"alors deux chou-raves, 100 grammes de spaghettis et aussi un oasis voilà","reponse":"chou-rave ; 2\nspaghettis ; 100\noasis ; 1"}
+{"phrase":"j'ai englouti 400g de boulgour et une choucroute","reponse":"boulgour ; 400\nchoucroute ; 1"}
+{"phrase":"là je sirote trois slippery nipple","reponse":"slippery nipple ; 3"}
+{"phrase":"j'me suis fait trois parts de fraisier stp","reponse":"fraisier ; 3"}
+{"phrase":"euh 2 parts de tiramisu et un vodka coca et 50 g de boulettes au boeuf stp","reponse":"tiramisu ; 2\nvodka coca ; 1\nboulettes au boeuf ; 50"}
+{"phrase":"j'me suis fait deux parts de tarte au citron et 33cl de jus multivitaminé","reponse":"tarte au citron ; 2\njus multivitaminé ; 33"}
+{"phrase":"une portion de cerf","reponse":"cerf ; 1"}
+{"phrase":"un schweppes","reponse":"schweppes ; 1"}
+{"phrase":"quatre parts de tarte aux pommes voilà","reponse":"tarte aux pommes ; 4"}
+{"phrase":"trois café au lait et un shot de naked and famous et aussi trois 1664","reponse":"café au lait ; 3\nnaked and famous ; 1\n1664 ; 3"}
+{"phrase":"une poire belle hélène à midi","reponse":"poire belle hélène ; 1"}
+{"phrase":"euh une crêpe à la confiture et un chocolat chaud","reponse":"crêpe à la confiture ; 1\nchocolat chaud ; 1"}
+{"phrase":"un peu de rillettes d'oie, 120g d'épinards et quatre planters punch","reponse":"rillettes d'oie ;\népinards ; 120\nplanters punch ; 4"}
+{"phrase":"je vais manger 150 grammes de sorbet et une part de tarte aux pommes","reponse":"sorbet ; 150\ntarte aux pommes ; 1"}
+{"phrase":"100 g de kéfir de lait, un campari spritz et aussi un demi fondant au chocolat là","reponse":"kéfir de lait ; 100\ncampari spritz ; 1\nfondant au chocolat ; 0.5"}
+{"phrase":"euh un peu de saumon sauce à l'oseille et aussi une blanquette de veau","reponse":"saumon sauce à l'oseille ;\nblanquette de veau ; 1"}
+{"phrase":"un verre d'amer biere puis un café au lait et aussi un jungle bird","reponse":"amer biere ; 1\ncafé au lait ; 1\njungle bird ; 1"}
+{"phrase":"J'ai commandé trois brunes et puis trois heinekens s'il te plait","reponse":"brune ; 3\nheineken ; 3"}
+{"phrase":"ce soir une assiette de glace et un lagon bleu là","reponse":"glace ; 1\nlagon bleu ; 1"}
+{"phrase":"ce soir 50 g de salade de carottes râpées et quatre sandwichs jambon beurre","reponse":"salade de carottes râpées ; 50\nsandwich jambon beurre ; 4"}
+{"phrase":"Une tartine au miel puis une heineken puis 2 bières et un zombie stp","reponse":"tartine au miel ; 1\nheineken ; 1\nbière ; 2\nzombie ; 1"}
+{"phrase":"j'me suis fait 300g de sorbet, un steak frites puis une assiette d'emmental et un demi fraisier","reponse":"sorbet ; 300\nsteak frites ; 1\nemmental ; 1\nfraisier ; 0.5"}
+{"phrase":"des olives et une assiette d'andouille de vire ce soir","reponse":"olives ;\nandouille de vire ; 1"}
+{"phrase":"au petit déj cinq biscottes, 3 blondes et 150g de céréales là","reponse":"biscotte ; 5\nblonde ; 3\ncéréales ; 150"}
+{"phrase":"j'ai commandé 75 cl d'eau pétillante + un shot de garibaldi ce soir","reponse":"eau pétillante ; 75\ngaribaldi ; 1"}
+{"phrase":"je vais manger une portion de poisson pané et des croissants","reponse":"poisson pané ; 1\ncroissant ;"}
+{"phrase":"une orange, raisin blanc avec un capri sun ce soir","reponse":"orange ; 1\nraisin blanc ;\ncapri sun ; 1"}
+{"phrase":"je vais manger une demi pizza au chorizo","reponse":"pizza au chorizo ; 0.5"}
+{"phrase":"j'ai pris 300g de nèfle du japon, un demi de brune et 400 g de ketchup à midi","reponse":"nèfle du japon ; 300\nbrune ; 1\nketchup ; 400"}
+{"phrase":"Je bois un coca et deux piña colada et un chocolat chaud et 4 south side voilà","reponse":"coca ; 1\npiña colada ; 2\nchocolat chaud ; 1\nsouth side ; 4"}
+{"phrase":"du coup une gaufre là","reponse":"gaufre ; 1"}
+{"phrase":"une part de tarte aux pommes + deux parts de tiramisu stp","reponse":"tarte aux pommes ; 1\ntiramisu ; 2"}
+{"phrase":"euh un sprite et un gainsbourg ce soir","reponse":"sprite ; 1\ngainsbourg ; 1"}
+{"phrase":"alors une tranche de pizza au chorizo stp","reponse":"pizza au chorizo ; 1"}
+{"phrase":"je vais manger un wrap au poulet","reponse":"wrap au poulet ; 1"}
+{"phrase":"un tiramisu entier","reponse":"tiramisu ; 1"}
+{"phrase":"c'était un cookie et une assiette de cardamome","reponse":"cookie ; 1\ncardamome ; 1"}
+{"phrase":"j'me suis fait un peu de crêpe fourrée fraise avec un coca zéro tout à l'heure","reponse":"crêpe fourrée fraise ;\ncoca zéro ; 1"}
+{"phrase":"huit sésames et aussi une poire belle hélène s'il te plait","reponse":"sésame ; 8\npoire belle hélène ; 1"}
+{"phrase":"un café + une canette de capri sun","reponse":"café ; 1\ncapri sun ; 1"}
+{"phrase":"euh une portion de banana split + une tisane stp","reponse":"banana split ; 1\ntisane ; 1"}
+{"phrase":"je viens de manger une portion de salade nicoise","reponse":"salade niçoise ; 1"}
+{"phrase":"c'était une dizaine de volailles, un demi brownie et 150 g de boudin","reponse":"volaille ; 10\nbrownie ; 0.5\nboudin ; 150"}
+{"phrase":"du coup un peu de sirop d'agave","reponse":"sirop d'agave ;"}
+{"phrase":"une part de fraisier puis des pistaches + 4 old fashioned là","reponse":"fraisier ; 1\npistaches ;\nold fashioned ; 4"}
+{"phrase":"J'ai englouti un peu de céréales instantanées et aussi une moussaka","reponse":"céréales instantanées ;\nmoussaka ; 1"}
+{"phrase":"au goûter deux paprikas et trois yaourts aux fruits","reponse":"paprika ; 2\nyaourt aux fruits ; 3"}
+{"phrase":"euh deux parts de cake aux olives avec une corona tout à l'heure","reponse":"cake aux olives ; 2\ncorona ; 1"}
+{"phrase":"jai mangé six merguez","reponse":"merguez ; 6"}
+{"phrase":"ce midi un demi tiramisu et une poignée d'amandes tout à l'heure","reponse":"tiramisu ; 0.5\namandes ; 1"}
+{"phrase":"j'ai mangé une portion de choucroute et une tisane et une demi quiche lorraine","reponse":"choucroute ; 1\ntisane ; 1\nquiche lorraine ; 0.5"}
+{"phrase":"jme suis fait des croûtons là","reponse":"croûtons ;"}
+{"phrase":"trois coca zéro là","reponse":"coca zéro ; 3"}
+{"phrase":"ajoute un pépito et une portion de ramen","reponse":"pépito ; 1\nramen ; 1"}
+{"phrase":"j'ai englouti trois kit kat","reponse":"kit kat ; 3"}
+{"phrase":"je viens de manger un peu de creme brulee","reponse":"crème brûlée ;"}
+{"phrase":"Je viens de manger une orange et 2 pêches","reponse":"orange ; 1\npêche ; 2"}
+{"phrase":"J'me suis fait 125 g de pâtes sèches puis un coca, un nugget et une bouteille de monster","reponse":"pâtes sèches ; 125\ncoca ; 1\nnugget ; 1\nmonster ; 1"}
+{"phrase":"j'me suis fait deux gaufres stp","reponse":"gaufre ; 2"}
+{"phrase":"au petit déj une portion de burrito et du clafoutis","reponse":"burrito ; 1\nclafoutis ;"}
+{"phrase":"j'ai englouti une dizaine de croque monsieur, trois snickers + deux parts de tourte à la viande","reponse":"croque monsieur ; 10\nsnickers ; 3\ntourte à la viande ; 2"}
+{"phrase":"je vais manger un peu de salade de cervelas s'il te plait","reponse":"salade de cervelas ;"}
+{"phrase":"Deux café au lait et aussi deux aperol","reponse":"café au lait ; 2\naperol ; 2"}
+{"phrase":"là je sirote du schweppes et aussi un sirop de menthe","reponse":"schweppes ;\nsirop de menthe ; 1"}
+{"phrase":"un croque monsieur et une portion de vin rouge à midi","reponse":"croque monsieur ; 1\nvin rouge ; 1"}
+{"phrase":"là je sirote un thé à la menthe","reponse":"thé à la menthe ; 1"}
+{"phrase":"ajoute un miel pops et un peu dhuile darachide là","reponse":"miel pops ; 1\nhuile d'arachide ;"}
+{"phrase":"de la polenta puis un donut et un peu de capelan stp","reponse":"polenta ;\ndonut ; 1\ncapelan ;"}
+{"phrase":"un peu de crottin de chèvre","reponse":"crottin de chèvre ;"}
+{"phrase":"au goûter 300 g de riz au lait","reponse":"riz au lait ; 300"}
+{"phrase":"je viens de manger 100 g d'asiago puis une portion de tajine de poulet et 250g de laitue iceberg et un demi fraisier","reponse":"asiago ; 100\ntajine de poulet ; 1\nlaitue iceberg ; 250\nfraisier ; 0.5"}
+{"phrase":"ce midi un peu d'eglefin stp","reponse":"églefin ;"}
+{"phrase":"bon bah un bol de biscuits apéritifs et puis une orange ce soir","reponse":"biscuits apéritifs ; 1\norange ; 1"}
+{"phrase":"bon bah des framboises et un bol de saucisson puis 150g de poulet et six sorbets stp","reponse":"framboises ;\nsaucisson ; 1\npoulet ; 150\nsorbet ; 6"}
+{"phrase":"euh un verre de jus de raisin et 75 cl de jus multivitaminé, un verre de pisco punch et aussi quatre negroni stp","reponse":"jus de raisin ; 1\njus multivitaminé ; 75\npisco punch ; 1\nnegroni ; 4"}
+{"phrase":"c'était une portion de lentilles, une portion de poire belle hélène et puis du boeuf s'il te plait","reponse":"lentilles ; 1\npoire belle hélène ; 1\nboeuf ;"}
+{"phrase":"ce midi des haribo et aussi un old fashioned voilà","reponse":"haribo ;\nold fashioned ; 1"}
+{"phrase":"au petit déj 180 grammes de pâtes et deux oasis","reponse":"pâtes ; 180\noasis ; 2"}
+{"phrase":"je viens de manger un macaron s'il te plait","reponse":"macaron ; 1"}
+{"phrase":"Une assiette de tofu et un cookie","reponse":"tofu ; 1\ncookie ; 1"}
+{"phrase":"au goûter loup tacheté là","reponse":"loup tacheté ;"}
+{"phrase":"euh une bouteille de red bull, un planter s punch et une tisane s'il te plait","reponse":"red bull ; 1\nplanter s punch ; 1\ntisane ; 1"}
+{"phrase":"une leffe, un coca et trois paper plane stp","reponse":"leffe ; 1\ncoca ; 1\npaper plane ; 3"}
+{"phrase":"deux lait puis quatre vesper et un perroquet","reponse":"lait ; 2\nvesper ; 4\nperroquet ; 1"}
+{"phrase":"alors du fromage blanc stp","reponse":"fromage blanc ;"}
+{"phrase":"ce soir des curly ce soir","reponse":"curly ;"}
+{"phrase":"je prends quatre planteur","reponse":"planteur ; 4"}
+{"phrase":"bon bah un demi cake aux olives et du tofu, de la brioche et aussi 250 grammes de jambon ce soir","reponse":"cake aux olives ; 0.5\ntofu ;\nbrioche ;\njambon ; 250"}
+{"phrase":"là je mange 2 parts de cake aux olives stp","reponse":"cake aux olives ; 2"}
+{"phrase":"là je mange six crèmes dessert à midi","reponse":"crème dessert ; 6"}
+{"phrase":"une blanquette de veau, des coquillettes + un jus d'ananas","reponse":"blanquette de veau ; 1\ncoquillettes ;\njus d'ananas ; 1"}
+{"phrase":"alors deux parts de fondant au chocolat","reponse":"fondant au chocolat ; 2"}
+{"phrase":"boeuf braisé, un cosmo et un bronx + 250g de mulet stp","reponse":"boeuf braisé ;\ncosmo ; 1\nbronx ; 1\nmulet ; 250"}
+{"phrase":"au petit déj croque-monsieur et un prince, un oeuf dur et puis un peu de graisse de dinde","reponse":"croque-monsieur ;\nprince ; 1\noeuf dur ; 1\ngraisse de dinde ;"}
+{"phrase":"je vais manger un peu de chou frisé","reponse":"chou frisé ;"}
+{"phrase":"ajoute six crêpes au nutella et un shot de remember the maine là","reponse":"crêpe au nutella ; 6\nremember the maine ; 1"}
+{"phrase":"2 orangina puis une bouteille de jus de raisin et aussi un sherry cobbler","reponse":"orangina ; 2\njus de raisin ; 1\nsherry cobbler ; 1"}
+{"phrase":"euh 100 g de confiture là","reponse":"confiture ; 100"}
+{"phrase":"au petit déj deux kiwis tout à l'heure","reponse":"kiwi ; 2"}
+{"phrase":"J'ai mangé trois sandwichs thon mayonnaise et trois poires tout à l'heure","reponse":"sandwich thon mayonnaise ; 3\npoire ; 3"}
+{"phrase":"du coup du pain, un coca et aussi une desperados à midi","reponse":"pain ;\ncoca ; 1\ndesperados ; 1"}
+{"phrase":"une part de tarte aux fraises et un biscuit","reponse":"tarte aux fraises ; 1\nbiscuit ; 1"}
+{"phrase":"je viens de manger une part de brownie","reponse":"brownie ; 1"}
+{"phrase":"C'était 300 g de brioche puis un peu de pain panini et aussi un negroni","reponse":"brioche ; 300\npain panini ;\nnegroni ; 1"}
+{"phrase":"j'ai mangé du cheesecake","reponse":"cheesecake ;"}
+{"phrase":"trois brochettes et une part de pizza au chorizo","reponse":"brochette ; 3\npizza au chorizo ; 1"}
+{"phrase":"là je sirote une bouteille de jus de pomme, 3 blondes et un ramos fizz tout à l'heure","reponse":"jus de pomme ; 1\nblonde ; 3\nramos fizz ; 1"}
+{"phrase":"j'me suis fait une prune et un nem","reponse":"prune ; 1\nnem ; 1"}
+{"phrase":"un kiri et des cerises à midi","reponse":"kiri ; 1\ncerises ;"}
+{"phrase":"bon bah 50g de kombucha voilà","reponse":"kombucha ; 50"}
+{"phrase":"du coup huit muffins et aussi du pepsi","reponse":"muffin ; 8\npepsi ;"}
+{"phrase":"bon bah 150 grammes de pomme de terre","reponse":"pomme de terre ; 150"}
+{"phrase":"ce midi cinq compotes et un tinto de verano","reponse":"compote ; 5\ntinto de verano ; 1"}
+{"phrase":"ce midi quatre sandwichs thon mayonnaise et puis un peu de soupe au pistou","reponse":"sandwich thon mayonnaise ; 4\nsoupe au pistou ;"}
+{"phrase":"là je mange un peu de quiche lorraine, biscuit sec nature et puis quatre heinekens","reponse":"quiche lorraine ;\nbiscuit sec nature ;\nheineken ; 4"}
+{"phrase":"ce soir 2 tacos, kefir de lait + une part de gateau au yaourt a midi","reponse":"tacos ; 2\nkéfir de lait ;\ngâteau au yaourt ; 1"}
+{"phrase":"33 cl de coca et un saké pamplemousse tout à l'heure","reponse":"coca ; 33\nsaké pamplemousse ; 1"}
+{"phrase":"une figue stp","reponse":"figue ; 1"}
+{"phrase":"je viens de manger une creme brulee ce soir","reponse":"crème brûlée ; 1"}
+{"phrase":"là je mange hareng maigre et aussi une portion de boeuf bourguignon","reponse":"hareng maigre ;\nboeuf bourguignon ; 1"}
+{"phrase":"ajoute de la chantilly","reponse":"chantilly ;"}
+{"phrase":"au petit déj des kebabs + une blanche","reponse":"kebab ;\nblanche ; 1"}
+{"phrase":"je vais manger du boeuf et un hachis parmentier","reponse":"boeuf ;\nhachis parmentier ; 1"}
+{"phrase":"riz thaï","reponse":"riz thaï ;"}
+{"phrase":"j'ai englouti quatre kit kat puis un beignet et quatre citrouilles s'il te plait","reponse":"kit kat ; 4\nbeignet ; 1\ncitrouille ; 4"}
+{"phrase":"là je sirote un verre de lait chocolaté + un kamikaze","reponse":"lait chocolaté ; 1\nkamikaze ; 1"}
+{"phrase":"j'ai pris un croissant puis deux kir pêche et un shot de guinness","reponse":"croissant ; 1\nkir pêche ; 2\nguinness ; 1"}
+{"phrase":"je viens de manger un yop et un peu de mango bassignac, un peu de liégeois aux fruits et une portion dépinards à midi","reponse":"yop ; 1\nmango bassignac ;\nliégeois aux fruits ;\népinards ; 1"}
+{"phrase":"150g d'amande","reponse":"amande ; 150"}
+{"phrase":"c'était trois boulettes tout à l'heure","reponse":"boulette ; 3"}
+{"phrase":"J'ai mangé deux parts de charlotte aux fraises ce soir","reponse":"charlotte aux fraises ; 2"}
+{"phrase":"au gouter un peu dhuile de colza voila","reponse":"huile de colza ;"}
+{"phrase":"Bon bah trois compotes là","reponse":"compote ; 3"}
+{"phrase":"au petit déj une portion de reblochon ce soir","reponse":"reblochon ; 1"}
+{"phrase":"au petit déj une portion de salade césar à midi","reponse":"salade césar ; 1"}
+{"phrase":"au petit déj un miel pops, un peu de cidre doux et un casino","reponse":"miel pops ; 1\ncidre doux ;\ncasino ; 1"}
+{"phrase":"euh une part de flan et aussi un peu d'hareng maigre là","reponse":"flan ; 1\nhareng maigre ;"}
+{"phrase":"deux compotes et de la chantilly","reponse":"compote ; 2\nchantilly ;"}
+{"phrase":"c'était du pain s'il te plait","reponse":"pain ;"}
+{"phrase":"Un budweiser et un mojito","reponse":"budweiser ; 1\nmojito ; 1"}
+{"phrase":"trois kinder bueno stp","reponse":"kinder bueno ; 3"}
+{"phrase":"au petit déj des pommes dauphines et puis un peu de farine de soja complète","reponse":"pommes dauphines ;\nfarine de soja complète ;"}
+{"phrase":"Une danette puis des popcorn avec un verre d'ice tea stp","reponse":"danette ; 1\npopcorn ;\nice tea ; 1"}
+{"phrase":"ajoute 200 g de gélatine, une part de galette des rois et des framboises stp","reponse":"gélatine ; 200\ngalette des rois ; 1\nframboises ;"}
+{"phrase":"je prends 3 tomate et un lemon drop martini","reponse":"tomate ; 3\nlemon drop martini ; 1"}
+{"phrase":"je vais manger un granola, 2 desperados et un peu d'autruche","reponse":"granola ; 1\ndesperados ; 2\nautruche ;"}
+{"phrase":"alors un babybel là","reponse":"babybel ; 1"}
+{"phrase":"bon bah des pommes dauphines, une tisane et 100 g de curly voilà","reponse":"pommes dauphines ;\ntisane ; 1\ncurly ; 100"}
+{"phrase":"sauce caesar, deux tartines de beurre et 50g de cacahuètes ce soir","reponse":"sauce caesar ;\ntartine de beurre ; 2\ncacahuètes ; 50"}
+{"phrase":"j'ai commandé un verre de grimbergen blonde et aussi un verre de fernandito ce soir","reponse":"grimbergen blonde ; 1\nfernandito ; 1"}
+{"phrase":"j'ai bu un get tonic et 20 cl de jus de pomme + une heineken stp","reponse":"get tonic ; 1\njus de pomme ; 20\nheineken ; 1"}
+{"phrase":"bon bah 80 grammes de pringles et trois blondes s'il te plait","reponse":"pringles ; 80\nblonde ; 3"}
+{"phrase":"j'ai mangé du riz au lait et un bol de polenta voilà","reponse":"riz au lait ;\npolenta ; 1"}
+{"phrase":"Une danette et une paella et un gratin de pâtes et puis des lentilles stp","reponse":"danette ; 1\npaella ; 1\ngratin de pâtes ; 1\nlentilles ;"}
+{"phrase":"euh 400 grammes de sorbet et un cuba libre et une portion de spéculoos et aussi un big mac stp","reponse":"sorbet ; 400\ncuba libre ; 1\nspéculoos ; 1\nbig mac ; 1"}
+{"phrase":"euh une assiette de café expresso + un peu de viande des grisons stp","reponse":"café expresso ; 1\nviande des grisons ;"}
+{"phrase":"c'était 80g de chorizo supérieur et panais ce soir","reponse":"chorizo supérieur ; 80\npanais ;"}
+{"phrase":"euh un bol de riz souffle chocolate et puis une assiette de clam","reponse":"riz soufflé chocolaté ; 1\nclam ; 1"}
+{"phrase":"euh une raclette + un bol d'houmous s'il te plait","reponse":"raclette ; 1\nhoumous ; 1"}
+{"phrase":"alors un petit suisse puis deux sirop de menthe et puis un demi de brune stp","reponse":"petit suisse ; 1\nsirop de menthe ; 2\nbrune ; 1"}
+{"phrase":"c'était une assiette de riz complet puis un peu de protéine de soja texturée et un bol de ketchup","reponse":"riz complet ; 1\nprotéine de soja texturée ;\nketchup ; 1"}
+{"phrase":"là je mange vin blanc mousseux aromatisé et un verre de casino voilà","reponse":"vin blanc mousseux aromatisé ;\ncasino ; 1"}
+{"phrase":"c'était un peu de pomme gala s'il te plait","reponse":"pomme gala ;"}
+{"phrase":"Je viens de manger de la chantilly et un ti punch ce soir","reponse":"chantilly ;\nti punch ; 1"}
+{"phrase":"un bol de fromage pané au jambon voilà","reponse":"fromage pané au jambon ; 1"}
+{"phrase":"c'était cinq croque monsieur et puis un suffering bastard","reponse":"croque monsieur ; 5\nsuffering bastard ; 1"}
+{"phrase":"c'était un cassoulet et puis une part de brioche","reponse":"cassoulet ; 1\nbrioche ; 1"}
+{"phrase":"une portion de jus de légumes, une portion de miel + une douzaine de nems tout à l'heure","reponse":"jus de légumes ; 1\nmiel ; 1\nnem ; 12"}
+{"phrase":"un sazerac","reponse":"sazerac ; 1"}
+{"phrase":"30g de lentilles et une assiette de glace s'il te plait","reponse":"lentilles ; 30\nglace ; 1"}
+{"phrase":"j'me suis fait des dragibus","reponse":"dragibus ;"}
+{"phrase":"je viens de boire un vodka rb et aussi une canette de jus de raisin a midi","reponse":"vodka rb ; 1\njus de raisin ; 1"}
+{"phrase":"c'était pied de porc demi-sel","reponse":"pied de porc demi-sel ;"}
+{"phrase":"là je sirote une bouteille de fanta à midi","reponse":"fanta ; 1"}
+{"phrase":"je vais manger 100 grammes de goyave, un canchanchara, 250 g de gnocchis et aussi un curry de poulet","reponse":"goyave ; 100\ncanchanchara ; 1\ngnocchis ; 250\ncurry de poulet ; 1"}
+{"phrase":"là je mange riz soufflé nature et un monster stp","reponse":"riz soufflé nature ;\nmonster ; 1"}
+{"phrase":"j'ai mangé un bn s'il te plait","reponse":"bn ; 1"}
+{"phrase":"des courgettes et un nugget et aussi 300g d'haricots verts","reponse":"courgettes ;\nnugget ; 1\nharicots verts ; 300"}
+{"phrase":"je vais manger 4 pains aux raisins à midi","reponse":"pain aux raisins ; 4"}
+{"phrase":"ajoute un peu de rillettes de poulet tout à l'heure","reponse":"rillettes de poulet ;"}
+{"phrase":"alors un petit suisse, un bol de coquillettes et 50 grammes de clafoutis aux fruits","reponse":"petit suisse ; 1\ncoquillettes ; 1\nclafoutis aux fruits ; 50"}
+{"phrase":"j'ai commandé un sake peche avec une bouteille de brune","reponse":"sake peche ; 1\nbrune ; 1"}
+{"phrase":"200g de bière brune et un nem","reponse":"bière brune ; 200\nnem ; 1"}
+{"phrase":"j'ai englouti une choucroute et un peu de boisson au riz voila","reponse":"choucroute ; 1\nboisson au riz ;"}
+{"phrase":"je viens de manger un bol d'oeufs de truite ce soir","reponse":"oeufs de truite ; 1"}
+{"phrase":"deux chocapic, deux vinaigres et 4 monaco","reponse":"chocapic ; 2\nvinaigre ; 2\nmonaco ; 4"}
+{"phrase":"Jai pris une banane, un vodka cranberry, un campari et un pépito à midi","reponse":"banane ; 1\nvodka cranberry ; 1\ncampari ; 1\npépito ; 1"}
+{"phrase":"j'ai englouti une part de gateau au yaourt et aussi du houmous","reponse":"gâteau au yaourt ; 1\nhoumous ;"}
+{"phrase":"une crème brûlée et cinq nems et aussi une portion de mayonnaise stp","reponse":"crème brûlée ; 1\nnem ; 5\nmayonnaise ; 1"}
+{"phrase":"j'me suis fait une petite portion de biscuits apéritifs et aussi un peu de fromage de chèvre sec tout à l'heure","reponse":"biscuits apéritifs ; 1\nfromage de chèvre sec ;"}
+{"phrase":"j'me suis fait des croûtons et un brownie entier","reponse":"croûtons ;\nbrownie ; 1"}
+{"phrase":"je vais manger une petite portion de m&m's, un boeuf bourguignon et 3 clémentines","reponse":"m&m's ; 1\nboeuf bourguignon ; 1\nclémentine ; 3"}
+{"phrase":"bon bah une danette, un peu de son davoine et un singapore sling","reponse":"danette ; 1\nson d'avoine ;\nsingapore sling ; 1"}
+{"phrase":"jme suis fait 50g de miel","reponse":"miel ; 50"}
+{"phrase":"je vais manger une portion de kéfir de lait, un bol de pain de campagne et aussi une part de tourte à la viande","reponse":"kéfir de lait ; 1\npain de campagne ; 1\ntourte à la viande ; 1"}
+{"phrase":"bon bah un bol de sureau","reponse":"sureau ; 1"}
+{"phrase":"alors quatre ciboulettes, 80g de glace et puis un appletini à midi","reponse":"ciboulette ; 4\nglace ; 80\nappletini ; 1"}
+{"phrase":"Un granola","reponse":"granola ; 1"}
+{"phrase":"un lait chocolaté et puis une blanche là","reponse":"lait chocolaté ; 1\nblanche ; 1"}
+{"phrase":"trois kebabs et aussi un ramos fizz stp","reponse":"kebab ; 3\nramos fizz ; 1"}
+{"phrase":"c'était une portion de dinde, un cheesecake entier + une portion d'endive au jambon s'il te plait","reponse":"dinde ; 1\ncheesecake ; 1\nendive au jambon ; 1"}
+{"phrase":"j'ai pris 300 g de beurre","reponse":"beurre ; 300"}
+{"phrase":"ce soir une madeleine et puis une salade césar là","reponse":"madeleine ; 1\nsalade césar ; 1"}
+{"phrase":"un peu de truite arc en ciel, un peu de fromage pané au jambon et un oeuf et puis une tranche de cake aux olives ce soir","reponse":"truite arc en ciel ;\nfromage pané au jambon ;\noeuf ; 1\ncake aux olives ; 1"}
+{"phrase":"ajoute un snickers et une canette de jus dananas","reponse":"snickers ; 1\njus d'ananas ; 1"}
+{"phrase":"du coup une tartine de beurre puis une portion d'epinard et deux sake bomb + une danette s'il te plait","reponse":"tartine de beurre ; 1\nepinard ; 1\nsake bomb ; 2\ndanette ; 1"}
+{"phrase":"ce midi une pizza margherita + trois twix","reponse":"pizza margherita ; 1\ntwix ; 3"}
+{"phrase":"je bois 2 1664 à midi","reponse":"1664 ; 2"}
+{"phrase":"ce midi des céréales et une blanche","reponse":"céréales ;\nblanche ; 1"}
+{"phrase":"un bol de fromage blanc + une assiette de couscous","reponse":"fromage blanc ; 1\ncouscous ; 1"}
+{"phrase":"au petit déj un chili con carne et des tartines de beurre puis blé dur précuit et deux boulettes","reponse":"chili con carne ; 1\ntartine de beurre ;\nblé dur précuit ;\nboulette ; 2"}
+{"phrase":"j'ai englouti une poignée d'haribo et une poignée de noix de cajou et aussi trois zone","reponse":"haribo ; 1\nnoix de cajou ; 1\nzone ; 3"}
+{"phrase":"J'ai bu un alexander avec 33cl de capri sun","reponse":"alexander ; 1\ncapri sun ; 33"}
+{"phrase":"100g de riz au lait à midi","reponse":"riz au lait ; 100"}
+{"phrase":"c'était un macaron + un hot dog ce soir","reponse":"macaron ; 1\nhot dog ; 1"}
+{"phrase":"des chips","reponse":"chips ;"}
+{"phrase":"pain de mie complet et une saucisse voilà","reponse":"pain de mie complet ;\nsaucisse ; 1"}
+{"phrase":"Je viens de manger une part de cake aux olives, trois parts de fraisier et aussi 25cl d'eau petillante","reponse":"cake aux olives ; 1\nfraisier ; 3\neau pétillante ; 25"}
+{"phrase":"je viens de boire un jus de pomme, un verre de lait + un whisky coca","reponse":"jus de pomme ; 1\nlait ; 1\nwhisky coca ; 1"}
+{"phrase":"c'était quatre parts de tiramisu puis un curry de poulet avec 33cl de sprite","reponse":"tiramisu ; 4\ncurry de poulet ; 1\nsprite ; 33"}
+{"phrase":"au goûter 3 merguez et un couscous","reponse":"merguez ; 3\ncouscous ; 1"}
+{"phrase":"une île flottante, du saumon et puis 100g de galette des rois feuilletée","reponse":"île flottante ; 1\nsaumon ;\ngalette des rois feuilletée ; 100"}
+{"phrase":"là je sirote deux café au lait avec 3 pepsi stp","reponse":"café au lait ; 2\npepsi ; 3"}
+{"phrase":"je prends deux café avec du orangina ce soir","reponse":"café ; 2\norangina ;"}
+{"phrase":"je viens de manger 250g de blé, 2 kinder bueno et deux rusty nail et un sachet de pringles","reponse":"blé ; 250\nkinder bueno ; 2\nrusty nail ; 2\npringles ; 1"}
+{"phrase":"j'me suis fait un sushi à midi","reponse":"sushi ; 1"}
+{"phrase":"je vais manger une part de clafoutis et deux 1664 stp","reponse":"clafoutis ; 1\n1664 ; 2"}
+{"phrase":"un paquet de noisettes et farine d'orge","reponse":"noisettes ; 1\nfarine d'orge ;"}
+{"phrase":"j'ai mangé une tranche de fraisier + un snickers voilà","reponse":"fraisier ; 1\nsnickers ; 1"}
+{"phrase":"un peu de biscuit sec sans chocolat","reponse":"biscuit sec sans chocolat ;"}
+{"phrase":"ce soir 250 g de fromage et puis trois yaourts à midi","reponse":"fromage ; 250\nyaourt ; 3"}
+{"phrase":"un bol de pommes dauphines à midi","reponse":"pommes dauphines ; 1"}
+{"phrase":"c'etait 100 g de glace et une blanche a midi","reponse":"glace ; 100\nblanche ; 1"}
+{"phrase":"un verre de rusty nail et une canette de lait à midi","reponse":"rusty nail ; 1\nlait ; 1"}
+{"phrase":"alors du tofu et aussi un hachis parmentier","reponse":"tofu ;\nhachis parmentier ; 1"}
+{"phrase":"Je bois trois sherry cobbler et du diabolo fraise","reponse":"sherry cobbler ; 3\ndiabolo fraise ;"}
+{"phrase":"je viens de manger une poignée de pistaches puis un peu de moules et un bol de céleri rave","reponse":"pistaches ; 1\nmoules ;\ncéleri rave ; 1"}
+{"phrase":"alors 2 poires et aussi une petite portion de potatoes","reponse":"poire ; 2\npotatoes ; 1"}
+{"phrase":"au goûter une assiette de poire au sirop léger stp","reponse":"poire au sirop léger ; 1"}
+{"phrase":"je viens de manger un prince","reponse":"prince ; 1"}
+{"phrase":"Un bol de raisins secs et puis 100g de biscuits apéritifs ce soir","reponse":"raisins secs ; 1\nbiscuits apéritifs ; 100"}
+{"phrase":"ajoute une crêpe tout à l'heure","reponse":"crêpe ; 1"}
+{"phrase":"alors un peu de sable patissier puis un sex on beach et un bol de graisse de dinde ce soir","reponse":"sablé pâtissier ;\nsex on beach ; 1\ngraisse de dinde ; 1"}
+{"phrase":"au goûter 40 grammes de crackers, une assiette de poitrine de porc demi-sel et puis un verre de limonade","reponse":"crackers ; 40\npoitrine de porc demi-sel ; 1\nlimonade ; 1"}
+{"phrase":"quatre saucisses + un verre de pisco sour","reponse":"saucisse ; 4\npisco sour ; 1"}
+{"phrase":"alors trois pêches s'il te plait","reponse":"pêche ; 3"}
+{"phrase":"du coup un bol de camembert et un vesper","reponse":"camembert ; 1\nvesper ; 1"}
+{"phrase":"j'me suis fait un peu de brioche fourrée aux fruits et une canette d'ice tea s'il te plait","reponse":"brioche fourrée aux fruits ;\nice tea ; 1"}
+{"phrase":"je vais manger des croûtons, un sirop de menthe, une poignée de framboises et deux gaufres au chocolat à midi","reponse":"croûtons ;\nsirop de menthe ; 1\nframboises ; 1\ngaufre au chocolat ; 2"}
+{"phrase":"je viens de manger de la confiture","reponse":"confiture ;"}
+{"phrase":"je viens de manger de la dinde voilà","reponse":"dinde ;"}
+{"phrase":"un peu de coeur de palmier et puis du sprite voilà","reponse":"coeur de palmier ;\nsprite ;"}
+{"phrase":"là je mange huit crêpes au nutella puis 4 london mule, 180g de polenta et un biere blonde","reponse":"crêpe au nutella ; 8\nlondon mule ; 4\npolenta ; 180\nbiere blonde ; 1"}
+{"phrase":"un sherry cobbler","reponse":"sherry cobbler ; 1"}
+{"phrase":"je vais manger un nem et un irish car bomb à midi","reponse":"nem ; 1\nirish car bomb ; 1"}
+{"phrase":"euh une tartiflette puis de la tarte aux fraises et puis une petite portion de curly à midi","reponse":"tartiflette ; 1\ntarte aux fraises ;\ncurly ; 1"}
+{"phrase":"ce midi des potatoes puis un verre de porto flip, un tinto de verano et un peu de biscotte au blé complet tout à l'heure","reponse":"potatoes ;\nporto flip ; 1\ntinto de verano ; 1\nbiscotte au blé complet ;"}
+{"phrase":"une assiette de purée de fruits et aussi un negroni là","reponse":"purée de fruits ; 1\nnegroni ; 1"}
+{"phrase":"je bois un new york sour voilà","reponse":"new york sour ; 1"}
+{"phrase":"euh un kinder bueno, 75 cl de jus d'orange, quatre galettes + 100 g de chinchard gras tout à l'heure","reponse":"kinder bueno ; 1\njus d'orange ; 75\ngalette ; 4\nchinchard gras ; 100"}
+{"phrase":"du sorbet et puis une crêpe","reponse":"sorbet ;\ncrêpe ; 1"}
+{"phrase":"un french 75 et aussi une bouteille de jus d'ananas stp","reponse":"french 75 ; 1\njus d'ananas ; 1"}
+{"phrase":"ce soir un peu de farine de millet et aussi une galette complète","reponse":"farine de millet ;\ngalette complète ; 1"}
+{"phrase":"j'ai englouti du beurre, un expresso et un blini et aussi une part de gâteau au chocolat à midi","reponse":"beurre ;\nexpresso ; 1\nblini ; 1\ngâteau au chocolat ; 1"}
+{"phrase":"un chocapic et un pad thaï ce soir","reponse":"chocapic ; 1\npad thaï ; 1"}
+{"phrase":"un thé et un margarita","reponse":"thé ; 1\nmargarita ; 1"}
+{"phrase":"ajoute quatre beignets puis du jambon et un peu de creme patissiere instantanee s'il te plait","reponse":"beignet ; 4\njambon ;\ncrème pâtissière instantanée ;"}
+{"phrase":"ce soir des sandwichs au poulet et un bol de jus de citron","reponse":"sandwich au poulet ;\njus de citron ; 1"}
+{"phrase":"un thé à la menthe et un greyhound, un eau pétillante et aussi un paloma","reponse":"thé à la menthe ; 1\ngreyhound ; 1\neau pétillante ; 1\npaloma ; 1"}
+{"phrase":"cétait une pizza reine entière, 250 g de spaghettis et un shot de caipirinha stp","reponse":"pizza reine ; 1\nspaghettis ; 250\ncaipirinha ; 1"}
+{"phrase":"au goûter des épinards","reponse":"épinards ;"}
+{"phrase":"alors une assiette de flocons d'avoine et du quinoa","reponse":"flocons d'avoine ; 1\nquinoa ;"}

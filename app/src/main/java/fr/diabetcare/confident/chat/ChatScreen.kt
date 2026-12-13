@@ -71,7 +71,8 @@ import fr.diabetcare.confident.core.data.ParametresPdmRepository
 import fr.diabetcare.confident.core.data.RepasRepository
 import fr.diabetcare.confident.feature.assistant.Assistant
 import fr.diabetcare.confident.feature.assistant.Contexte
-import fr.diabetcare.confident.feature.llm.Reformulateur
+import fr.diabetcare.confident.feature.llm.Comprehension
+import fr.diabetcare.confident.feature.llm.MoteurGemma
 import fr.diabetcare.confident.feature.meal.BaseAliments
 import fr.diabetcare.confident.ui.Bille
 import fr.diabetcare.confident.veille.RappelRepas
@@ -106,10 +107,16 @@ class ChatViewModel @Inject constructor(
     private val parametres: ParametresPdmRepository,
     private val lectures: LectureRepository,
     private val repas: RepasRepository,
-    private val reformulateur: Reformulateur,
+    private val comprehension: Comprehension,
+    moteur: MoteurGemma,
     @ApplicationContext private val contexteApp: Context,
 ) : ViewModel() {
     private var assistant = nouvelAssistant()
+
+    init {
+        // Le modèle met plusieurs secondes à charger : on le fait tout de suite, pas à la première phrase.
+        viewModelScope.launch { moteur.prechauffer() }
+    }
     private var prochainId = 0L
 
     /** Conversation du moment seulement : rien n'est affiché d'une ouverture à l'autre (pas de journal). */
@@ -152,9 +159,11 @@ class ChatViewModel @Inject constructor(
                 minuteDuJour = maintenant.hour * 60 + maintenant.minute,
                 habitudes = repas.habitudes(),
             )
-            // Chiffres et contenu : assistant déterministe. Gemma ne fait que la mise en mots (garde-fou sur les chiffres).
-            val brute = assistant.repondre(texte, contexte)
-            val reponse = reformulateur.reformuler(brute) ?: brute
+            // Gemma découpe la phrase en aliments (sauf réponse à une question de quantité) ;
+            // chiffres et texte viennent de l'assistant déterministe.
+            val elements = if (assistant.attendUneQuantite) null
+            else comprehension.decouper(texte)?.map { it.nom to it.nombre }
+            val reponse = assistant.repondre(texte, contexte, elements)
             delay(PAUSE_REFLEXION_MS)
             bulles += Bulle(
                 prochainId++,

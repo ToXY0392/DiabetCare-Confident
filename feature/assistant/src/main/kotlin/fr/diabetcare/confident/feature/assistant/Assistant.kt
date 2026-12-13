@@ -51,15 +51,27 @@ class Assistant(
 
     data class Bilan(val glucidesG: Int, val insulineU: Double?)
 
-    private data class EnAttente(val aliment: Aliment, val portion: Portion?)
+    /** Un aliment de la phrase, avec sa quantité (null : à demander). */
+    private data class Item(val aliment: Aliment, val grammes: Double?)
 
-    fun repondre(message: String, contexte: Contexte): String {
+    /** Question en cours sur [aliment] ; [items] : toute la phrase, dans l'ordre (plusieurs aliments). */
+    private data class EnAttente(val aliment: Aliment, val portion: Portion?, val items: List<Item> = emptyList())
+
+    /** Une question de quantité est en cours : la réponse ne doit pas être découpée en aliments. */
+    val attendUneQuantite: Boolean get() = enAttente != null
+
+    /**
+     * [elements] : la phrase découpée par le modèle local en (aliment, nombre dit), ou null. Utilisés seulement
+     * s'ils sont plusieurs et tous trouvés dans la base ; sinon l'analyseur habituel répond.
+     */
+    fun repondre(message: String, contexte: Contexte, elements: List<Pair<String, Double?>>? = null): String {
         dernierBilan = null
         enAttente?.let { attente -> return poidsRecu(attente, message, contexte) }
 
         if (GRIGNOTAGE.matches(message.trim())) return redaction.grignotage()
         if (REPAS.matches(message.trim())) return redaction.repas()
         if (COMME_D_HAB.containsMatchIn(message)) return commeDHab(contexte)
+        resoudre(elements, message)?.let { items -> return suite(items, contexte) }
 
         val trouve = aliments.rechercher(message, max = 1).firstOrNull()
         val evenements = DetecteurContexte.detecter(message)
@@ -94,15 +106,74 @@ class Assistant(
             ?: attente.portion?.takeIf { accepte(message) }?.grammes
             ?: return redaction.poidsIncompris(attente.aliment, attente.portion)
         enAttente = null
-        return bilan(attente.aliment, grammes, contexte)
+        if (attente.items.isEmpty()) return bilan(attente.aliment, grammes, contexte)
+        val i = attente.items.indexOfFirst { it.grammes == null }
+        return suite(attente.items.toMutableList().also { it[i] = it[i].copy(grammes = grammes) }, contexte)
     }
 
-    private fun bilan(aliment: Aliment, grammes: Double, contexte: Contexte): String {
-        val glucides = aliment.glucides(grammes).roundToInt()
-        noterRepas(aliment, grammes, glucides)
-        val notes = if (Boissons.estAlcool(aliment)) " " + redaction.alcool(Boissons.estSucree(aliment)) else ""
+    /** Plusieurs aliments : demande la quantité du premier qui n'en a pas, sinon bilan de l'ensemble. */
+    private fun suite(items: List<Item>, contexte: Contexte): String {
+        val manque = items.firstOrNull { it.grammes == null }
+            ?: return bilan(items.map { it.aliment to it.grammes!! }, contexte)
+        val portion = Portions.suggerer(manque.aliment, manque.aliment.nom)
+        enAttente = EnAttente(manque.aliment, portion, items)
+        return redaction.demanderPoids(manque.aliment, portion)
+    }
+
+    /**
+     * Éléments découpés par le modèle → aliments de la base, ou null (l'analyseur habituel prend le relais).
+     * Deux éléments qui forment une boisson connue sont recollés : « whisky » + « coca » → Whisky Coca.
+     */
+    private fun resoudre(elements: List<Pair<String, Double?>>?, message: String): List<Item>? {
+        if (elements == null || elements.size < 2) return null
+        val recolles = mutableListOf<Pair<String, Double?>>()
+        var i = 0
+        while (i < elements.size) {
+            val suivant = elements.getOrNull(i + 1)
+            val ensemble = suivant?.let { "${elements[i].first} ${it.first}" }
+            if (ensemble != null && boissonExacte(ensemble) != null) {
+                recolles += ensemble to (elements[i].second ?: suivant.second)
+                i += 2
+            } else {
+                recolles += elements[i]
+                i++
+            }
+        }
+        if (recolles.size < 2) return null
+        return recolles.map { (nom, nombre) ->
+            val aliment = boissonExacte(nom) ?: aliments.rechercher(nom, max = 1).firstOrNull() ?: return null
+            Item(aliment, quantite(aliment, nombre, message))
+        }
+    }
+
+    /** Boisson de la liste dont le nom ou un surnom est exactement [nom]. */
+    private fun boissonExacte(nom: String): Aliment? {
+        val n = normaliser(nom)
+        return aliments.rechercher(nom, max = 1).firstOrNull()
+            ?.takeIf { a -> a.portionMl != null && (normaliser(a.nom) == n || a.variantes.any { normaliser(it) == n }) }
+    }
+
+    /**
+     * Nombre dit → grammes (ml pour une boisson). Petit nombre : des unités (2 parts, 3 bières) ; grand nombre :
+     * un poids ou un volume (200 g, 50 cl), « cl » relu dans la phrase. Sans nombre : la portion habituelle.
+     */
+    private fun quantite(aliment: Aliment, nombre: Double?, message: String): Double? {
+        val unite = aliment.portionMl ?: Portions.suggerer(aliment, aliment.nom)?.grammes
+        if (nombre == null) return unite
+        if (nombre < UNITES_MAX) return unite?.let { it * nombre }
+        val n = if (nombre % 1.0 == 0.0) nombre.toInt().toString() else nombre.toString()
+        return if (Regex("""\b${Regex.escape(n)}\s*cl\b""", RegexOption.IGNORE_CASE).containsMatchIn(message)) nombre * 10 else nombre
+    }
+
+    private fun bilan(aliment: Aliment, grammes: Double, contexte: Contexte): String = bilan(listOf(aliment to grammes), contexte)
+
+    private fun bilan(items: List<Pair<Aliment, Double>>, contexte: Contexte): String {
+        val glucides = items.sumOf { (a, g) -> a.glucides(g) }.roundToInt()
+        items.forEach { (a, g) -> noterRepas(a, g, a.glucides(g).roundToInt()) }
+        val alcools = items.map { it.first }.filter(Boissons::estAlcool)
+        val notes = if (alcools.isNotEmpty()) " " + redaction.alcool(alcools.any(Boissons::estSucree)) else ""
         dernierBilan = Bilan(glucides, null)
-        val p = contexte.parametres ?: return redaction.glucidesSeuls(aliment, grammes, glucides) + notes
+        val p = contexte.parametres ?: return redaction.glucidesSeuls(items, glucides) + notes
         // Insuline active inconnue : seule la part repas est proposée, le PDM gère la correction.
         val r = CalculateurDose.estimer(
             p,
@@ -113,7 +184,7 @@ class Assistant(
             is ResultatDose.Estimation -> {
                 // Sous le seuil « peu de glucides », le texte n'avance pas de dose : la carte non plus.
                 if (glucides >= Redaction.PEU_DE_GLUCIDES) dernierBilan = Bilan(glucides, r.totalU)
-                redaction.repas(aliment, grammes, glucides, r, p.bolusMaxU) + notes
+                redaction.repas(items, glucides, r, p.bolusMaxU) + notes
             }
         }
     }
@@ -127,5 +198,11 @@ class Assistant(
         val GRIGNOTAGE = Regex("""grignotage|je grignote""", RegexOption.IGNORE_CASE)
         val REPAS = Regex("""repas|je passe à table""", RegexOption.IGNORE_CASE)
         val COMME_D_HAB = Regex("""comme d.hab|comme d.habitude|l.habituel""", RegexOption.IGNORE_CASE)
+
+        /** En dessous, un nombre dit compte des unités (parts, verres) ; au-dessus, des grammes ou des ml. */
+        const val UNITES_MAX = 20.0
+
+        fun normaliser(s: String): String = java.text.Normalizer.normalize(s.lowercase(), java.text.Normalizer.Form.NFD)
+            .replace(Regex("\\p{M}+"), "").replace(Regex("[^a-z0-9]+"), " ").trim()
     }
 }

@@ -58,6 +58,7 @@ Details: [PLAN.md](PLAN.md) (in French) and the GitHub Projects board.
 ## 📚 Data
 
 Food carbohydrates: **Ciqual 2025** food composition table, ANSES (doi:10.57745/RDMHWY), Etalab Open Licence 2.0. Embedded extract: `feature/meal/src/main/assets/ciqual_glucides.csv`.
+Branded products: extract of **Open Food Facts** (products sold in France with carbohydrates, scanned at least 5 times), © Open Food Facts contributors, Open Database License (ODbL). Embedded extract: `feature/meal/src/main/assets/off_glucides.csv`.
 
 ## ⚖️ License
 

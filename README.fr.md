@@ -56,6 +56,7 @@ Détail : [PLAN.md](PLAN.md) et le tableau GitHub Projects.
 ## 📚 Données
 
 Glucides des aliments : Table de composition nutritionnelle **Ciqual 2025**, ANSES (doi:10.57745/RDMHWY), Licence Ouverte Etalab 2.0. Extrait embarqué : `feature/meal/src/main/assets/ciqual_glucides.csv`.
+Produits de marque : extrait d'**Open Food Facts** (produits vendus en France avec glucides, scannés au moins 5 fois), © contributeurs Open Food Facts, licence Open Database License (ODbL). Extrait embarqué : `feature/meal/src/main/assets/off_glucides.csv`.
 
 ## ⚖️ Licence
 

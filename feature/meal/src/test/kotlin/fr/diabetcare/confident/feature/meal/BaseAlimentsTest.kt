@@ -8,13 +8,32 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class BaseAlimentsTest {
-    /** La vraie table embarquée dans l'APK. */
-    private val base = File("src/main/assets/${BaseAliments.FICHIER}").reader().use(BaseAliments::depuisCsv)
+    /** Les vraies tables embarquées dans l'APK : Ciqual + marques. */
+    private val base = BaseAliments(
+        listOf(BaseAliments.FICHIER, BaseAliments.FICHIER_MARQUES).flatMap { File("src/main/assets/$it").reader().use(BaseAliments::lireCsv) },
+    )
 
     private fun premier(texte: String) = base.rechercher(texte).first()
 
     @Test
-    fun tableComplete() = assertTrue("${base.taille} aliments", base.taille > 3000)
+    fun tableComplete() = assertTrue("${base.taille} aliments", base.taille > 70_000)
+
+    @Test
+    fun kinderBueno_marque() {
+        val a = premier("j'ai mangé un kinder bueno")
+        assertTrue(a.nom, a.nom.startsWith("Kinder Bueno"))
+        assertTrue(a.deMarque)
+    }
+
+    @Test
+    fun redbull_boissonDeMarque() {
+        val a = premier("un redbull")
+        assertTrue(a.nom, "Red Bull" in a.nom)
+        assertTrue(Boissons.estBoisson(a))
+    }
+
+    @Test
+    fun pomme_resteGeneriqueCiqual() = assertTrue(!premier("une pomme").deMarque)
 
     @Test
     fun paquetDeChips_chipsNature() {

@@ -8,6 +8,38 @@ import org.junit.Test
 /** Textes OCR fictifs : la mise en page réelle de l'Omnipod 5 reste à confirmer sur photo. */
 class AnalyseurTextePdmTest {
 
+    /** Mise en page de l'écran « Bolus » de l'Omnipod 5 (valeurs fictives). */
+    @Test
+    fun ecranBolusEnUnePhoto() {
+        val texte = """
+            Bolus
+            Calculateur de bolus
+            Glucose Cible et Corriger si Supérieur à
+            Glucose Cible 120 mg/dL
+            Corriger si Supérieur à 140 mg/dL
+            Glucose minimum pour les calculs
+            70 mg/dL
+            Rapport Insuline/Glucides
+            9 g de glucides
+            Facteur de Correction
+            40 mg/dL
+            Correction Inverse
+            Activé
+            Durée d'action de l'insuline
+            3 h
+        """.trimIndent()
+        assertEquals(
+            mapOf(
+                Champ.GLYCEMIE_CIBLE to 120.0,
+                Champ.CORRIGER_AU_DESSUS_DE to 140.0,
+                Champ.RATIO_IG to 9.0,
+                Champ.FACTEUR_CORRECTION to 40.0,
+                Champ.DUREE_ACTION to 3.0,
+            ),
+            AnalyseurTextePdm.ecranBolus(texte),
+        )
+    }
+
     @Test
     fun segmentsSurUneLigne() {
         val texte = """

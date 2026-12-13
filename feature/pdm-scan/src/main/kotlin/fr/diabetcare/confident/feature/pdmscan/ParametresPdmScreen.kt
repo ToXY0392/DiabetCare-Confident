@@ -1,5 +1,6 @@
 package fr.diabetcare.confident.feature.pdmscan
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -39,22 +40,32 @@ fun ParametresPdmScreen(
     onAnnuler: () -> Unit,
 ) {
     val formulaire = remember(initial) { FormulairePdm(initial) }
-    var champEnScan by remember { mutableStateOf<Champ?>(null) }
+    var scan by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var erreurs by remember { mutableStateOf(emptyList<String>()) }
+    val enregistrer = {
+        when (val r = formulaire.versParametres(System.currentTimeMillis())) {
+            is FormulairePdm.Result.Ok -> onValider(r.parametres)
+            is FormulairePdm.Result.Erreurs -> erreurs = r.messages
+        }
+    }
 
-    champEnScan?.let { champ ->
+    // Retour : quitte le scan s'il est ouvert, sinon enregistre la saisie au lieu de la perdre.
+    BackHandler { if (scan) scan = false else enregistrer() }
+
+    if (scan) {
         return ScanOcrScreen(
-            consigne = champ.consigneScan,
+            consigne = "Sur le PDM : Réglages > Bolus. Toutes les valeurs doivent être visibles.",
             onTexte = { texte ->
-                message = if (formulaire.appliquerScan(champ, texte)) {
-                    "${champ.titre} : valeurs lues."
+                val lus = formulaire.appliquerEcranBolus(texte)
+                message = if (lus.isEmpty()) {
+                    "Rien de reconnu. Réessayez ou saisissez à la main."
                 } else {
-                    "${champ.titre} : rien de reconnu. Réessayez ou saisissez à la main."
+                    "Lu : ${lus.joinToString { it.titre }}. Vérifiez avant d'enregistrer."
                 }
-                champEnScan = null
+                scan = false
             },
-            onAnnuler = { champEnScan = null },
+            onAnnuler = { scan = false },
         )
     }
 
@@ -76,14 +87,13 @@ fun ParametresPdmScreen(
             }
         }
 
+        Button(onClick = { scan = true }, modifier = Modifier.fillMaxWidth()) { Text("Photographier l'écran Bolus du PDM") }
+
         message?.let { Text(it, color = MaterialTheme.colorScheme.primary) }
 
         Champ.entries.forEach { champ ->
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(titre(champ, formulaire.unite), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
-                    TextButton(onClick = { champEnScan = champ }) { Text("Scanner") }
-                }
+                Text(titre(champ, formulaire.unite), style = MaterialTheme.typography.titleMedium)
                 if (champ.parSegment) {
                     Segments(formulaire, champ) {}
                 } else {
@@ -101,12 +111,7 @@ fun ParametresPdmScreen(
 
         Button(
             modifier = Modifier.fillMaxWidth(),
-            onClick = {
-                when (val r = formulaire.versParametres(System.currentTimeMillis())) {
-                    is FormulairePdm.Result.Ok -> onValider(r.parametres)
-                    is FormulairePdm.Result.Erreurs -> erreurs = r.messages
-                }
-            },
+            onClick = { enregistrer() },
         ) { Text("Enregistrer") }
         OutlinedButton(onClick = onAnnuler, modifier = Modifier.fillMaxWidth()) { Text("Annuler") }
     }

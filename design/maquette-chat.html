@@ -513,7 +513,7 @@ const IDEES = [
 ];
 const qte = (a, g) => a.cl ? `${String(Math.round(g / 5) / 2).replace('.', ',')} cl` : `${Math.round(g)} g`;
 let attente = null, occupe = false;
-// Valeurs fictives (dépôt public). Les vraies, si présentes, viennent de design/donnees-perso.json (ignoré par git).
+// Valeurs fictives (dépôt public). Les vraies, si présentes, viennent de data/perso/donnees-perso.json (ignoré par git).
 const PDM = { ratio: 12, isf: 40, cible: 110, seuilCorrection: 140, glucoseMin: 70, correctionInverse: false, duree: 3, bolusMax: 10,
   basalMax: 2, basal: [{ debut: '00:00', debit: 0.8 }, { debut: '06:00', debit: 1.0 }, { debut: '22:00', debit: 0.9 }] };
 const LIGNES = [
@@ -544,7 +544,7 @@ function afficherPdm(edition = false) {
   $('basalTotal').textContent = `${num(Math.round(seg.reduce((t, s) => t + (s.fin - s.d) * s.debit, 0) * 10) / 10)} U/jour`;
   $('valeursBasal').innerHTML = `<div><dt>Débit basal max</dt><dd>${num(PDM.basalMax)} U/h</dd></div>`;
 }
-fetch('donnees-perso.json').then(r => r.ok ? r.json() : null).then(d => { if (d) Object.assign(PDM, d); afficherPdm(); }).catch(() => afficherPdm());
+fetch('../data/perso/donnees-perso.json').then(r => r.ok ? r.json() : null).then(d => { if (d) Object.assign(PDM, d); afficherPdm(); }).catch(() => afficherPdm());
 
 function accueil() {
   tel.classList.remove('enconv');

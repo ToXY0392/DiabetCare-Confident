@@ -17,7 +17,7 @@ object AnalyseurTextePdm {
      * Dernier nombre de la ligne : « 1 U pour 12 g » donne 12.
      */
     fun segments(texte: String): List<Segment> {
-        val lignes = texte.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val lignes = corrigerZeros(texte).lines().map { it.trim() }.filter { it.isNotEmpty() }
         val trouves = mutableListOf<Segment>()
         for ((i, ligne) in lignes.withIndex()) {
             val plage = PLAGE.find(ligne) ?: continue
@@ -44,7 +44,7 @@ object AnalyseurTextePdm {
      * (« Glucose Cible 110 mg/dL ») ou sur la suivante (« Rapport Insuline/Glucides » puis « 11 g de glucides »).
      */
     fun ecranBolus(texte: String): Map<Champ, Double> {
-        val lignes = texte.lines().map { it.trim() }.filter { it.isNotEmpty() }
+        val lignes = corrigerZeros(texte).lines().map { it.trim() }.filter { it.isNotEmpty() }
         val normalisees = lignes.map(::normaliser)
         val trouves = mutableMapOf<Champ, Double>()
         for ((i, ligne) in normalisees.withIndex()) {
@@ -61,12 +61,15 @@ object AnalyseurTextePdm {
         return trouves
     }
 
+    /** La reconnaissance confond le zéro et la lettre O : « 11O » vaut 110. */
+    private fun corrigerZeros(texte: String) = texte.replace(Regex("""(?<=\d)[Oo]+(?![\p{L}])""")) { "0".repeat(it.value.length) }
+
     private fun normaliser(texte: String) = java.text.Normalizer.normalize(texte.lowercase(), java.text.Normalizer.Form.NFD)
         .replace(Regex("""\p{M}"""), "").replace('’', '\'')
 
     /** Valeur unique (durée d'action, bolus maximum) : premier nombre hors heures. */
     fun valeurUnique(texte: String): Double? =
-        texte.lines().firstNotNullOfOrNull { ligne ->
+        corrigerZeros(texte).lines().firstNotNullOfOrNull { ligne ->
             premierNombre(PLAGE.replace(ligne, " ").replace(Regex("""\d{1,2}:\d{2}"""), " "))
         }
 

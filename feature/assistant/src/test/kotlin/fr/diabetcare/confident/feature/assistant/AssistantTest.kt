@@ -298,6 +298,13 @@ class AssistantTest {
     }
 
     @Test
+    fun nombreDit_rappeleDansLaQuestion() {
+        val a = Assistant(avecBoissons, Redaction(Random(1)))
+        val question = a.repondre("deux parts de pizza", soiree, listOf("pizza" to 2.0))
+        assertTrue(question, "2" in question && "en tout" in question)
+    }
+
+    @Test
     fun cocktailDecoupe_estRecolle() {
         val a = Assistant(avecBoissons, Redaction(Random(1)))
         // Pizza sans portion connue : son poids est demandé, puis bilan des deux.

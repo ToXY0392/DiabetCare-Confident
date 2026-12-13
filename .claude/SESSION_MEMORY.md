@@ -154,3 +154,19 @@
   (1re phrase : 13,6 s, chargement du modèle > délai 12 s), ~3,1 s/phrase, 21 inchangées. Défaut vu : « ça compte
   autour de » (grammaire) ; apport de Gemma faible.
 - KSP : builds avec "-Pksp.incremental=false" (cache cassé).
+
+## 2026-12-13 soir — Gemma comprend, plans d'IA spécialisée
+- Fusionnées dans develop/integration : #69 (bancs Gemma), #73 (roadmap), #74 (Gemma comprend, plusieurs aliments),
+  #75 (doc sans clé d'API). Puis develop/integration → main (gros push demandé par l'utilisateur).
+- Gemma ne REFORMULE plus (code supprimé). Elle découpe la phrase en « nom ; nombre » (feature/llm Comprehension.kt,
+  MoteurGemma.kt, préchargé à l'ouverture de la conversation, délai 8 s). L'assistant vérifie chaque élément dans la
+  base, recolle les cocktails (whisky + coca), demande les quantités manquantes une à une, un seul bilan.
+  Banc compréhension (BancComprehensionTest, 60 phrases) : 57/60, ~1,2 s/phrase sur émulateur.
+- Défauts connus : « deux parts de pizza » → le nombre est perdu si l'aliment n'a pas de portion type (pizza,
+  croissant : poids demandé) ; « pâtes » seul → pâtes SÈCHES (glucides très surestimés), à corriger.
+- DÉCIDÉ : aucune IA en ligne, aucune option clé d'API / OpenRouter, même cachée (#72 fermé). IA sur le téléphone seulement.
+- Plans écrits : docs/plan-gemma-specialisee.md (LoRA sur Gemma 4 E2B, entraînement Colab lancé par l'utilisateur) et
+  docs/plan-petite-ia.md (Gemma 3 270M/1B entraînée pour comprendre ET parler, après le plan 1).
+- Prochaine étape : plan 1 sur la branche dédiée feat/gemma-specialisee (vers develop/integration).
+- Rien testé sur le Pixel 8a dans cette session.
+- Stashes abandonnés en local (maquette écran IA, canal notif, suppression PDM) : suppression à confirmer par l'utilisateur.

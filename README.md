@@ -52,8 +52,9 @@ The app itself speaks French.
 | Text assistant (meals, drinks, sport, reminders) | ✅ |
 | Conversational interface, voice mode, "erase everything" | ✅ |
 | Drinks and cocktails library (620 sourced drinks) | ✅ |
-| Local AI (Gemma 4 E2B) to understand free sentences | 🧪 measured: 57/60 on the emulator |
-| Several foods in one sentence | ⏳ |
+| Local AI (Gemma 4 E2B) to understand free sentences | ✅ 57/60 on the emulator |
+| Several foods in one sentence | ✅ |
+| AI specialised for the app (on the phone) | 📝 [plan 1](docs/plan-gemma-specialisee.md), [plan 2](docs/plan-petite-ia.md) |
 | Test on a real phone | ⏳ |
 
 Details: [PLAN.md](PLAN.md) (in French) and the GitHub Projects board.

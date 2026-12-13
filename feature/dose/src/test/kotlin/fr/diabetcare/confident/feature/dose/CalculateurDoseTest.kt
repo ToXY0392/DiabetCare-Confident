@@ -35,6 +35,7 @@ class CalculateurDoseTest {
     @Test
     fun repasSeul_sousLeSeuil() {
         val r = estimation(60.0, 130)
+        // Entre la cible et le seuil : ni correction ni réduction.
         assertEquals(7.5, r.doseRepasU, 1e-9)
         assertEquals(0.0, r.correctionU, 1e-9)
         assertEquals(7.5, r.totalU, 1e-9)
@@ -63,6 +64,27 @@ class CalculateurDoseTest {
         assertEquals(5.0, estimation(60.0, null, minute = 359).doseRepasU, 1e-9)
         assertEquals(7.5, estimation(60.0, null, minute = 360).doseRepasU, 1e-9)
         assertEquals(2.5, estimation(0.0, 220, minute = 720).correctionU, 1e-9)
+    }
+
+    @Test
+    fun sousLaCible_correctionInverse() {
+        // 40 g / 8 = 5 U ; (95 − 120) / 50 = −0,5 U.
+        val r = estimation(40.0, 95)
+        assertEquals(5.0, r.doseRepasU, 1e-9)
+        assertEquals(-0.5, r.correctionU, 1e-9)
+        assertEquals(4.5, r.totalU, 1e-9)
+        assertNull(r.sansCorrection)
+    }
+
+    @Test
+    fun correctionInverse_memeApresUnBolusRecent() {
+        assertEquals(4.5, estimation(40.0, 95, bolusRecent = true).totalU, 1e-9)
+    }
+
+    @Test
+    fun correctionInverse_jamaisSousZero() {
+        // 2 g / 8 = 0,25 U ; (70 − 120) / 50 = −1 U.
+        assertEquals(0.0, estimation(2.0, 70).totalU, 1e-9)
     }
 
     @Test
@@ -111,7 +133,7 @@ class CalculateurDoseTest {
 
     @Test
     fun zeroGlucides_zeroDose() {
-        assertEquals(0.0, estimation(0.0, 100).totalU, 1e-9)
+        assertEquals(0.0, estimation(0.0, 120).totalU, 1e-9)
     }
 
     @Test

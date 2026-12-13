@@ -1,7 +1,8 @@
 package fr.diabetcare.confident
 
 import androidx.test.platform.app.InstrumentationRegistry
-import fr.diabetcare.confident.feature.llm.GemmaReformulateur
+import fr.diabetcare.confident.feature.llm.CONSIGNE_EXTRACTION
+import fr.diabetcare.confident.feature.llm.MoteurGemma
 import java.io.File
 import java.text.Normalizer
 import kotlinx.coroutines.runBlocking
@@ -84,12 +85,12 @@ class BancComprehensionTest {
 
     @Test
     fun mesurer() = runBlocking {
-        assumeTrue(File(context.filesDir, GemmaReformulateur.FICHIER_MODELE).isFile)
-        val gemma = GemmaReformulateur(context, CONSIGNE_EXTRACTION)
+        assumeTrue(File(context.filesDir, MoteurGemma.FICHIER_MODELE).isFile)
+        val gemma = MoteurGemma(context)
         var justes = 0
         val lignes = cas.map { (phrase, attendus) ->
             val debut = System.currentTimeMillis()
-            val sortie = gemma.brut(phrase).orEmpty()
+            val sortie = gemma.generer(CONSIGNE_EXTRACTION, phrase).orEmpty()
             val ms = System.currentTimeMillis() - debut
             val ok = juste(sortie, attendus)
             if (ok) justes++
@@ -111,35 +112,4 @@ class BancComprehensionTest {
     private fun norm(s: String) = Normalizer.normalize(s.lowercase(), Normalizer.Form.NFD)
         .replace(Regex("\\p{M}"), "").replace(Regex("s\\b"), "").trim()
 
-    private companion object {
-        const val CONSIGNE_EXTRACTION = """Tu extrais ce qu'une personne a mangé ou bu, à partir de sa phrase.
-Réponds uniquement par une ligne par aliment ou boisson, au format : nom ; nombre
-- nom : l'aliment ou la boisson, en français, sans la quantité.
-- nombre : la quantité dite (un = 1, deux = 2, 200 g = 200, 50 cl = 50). Rien après le point-virgule si aucune quantité n'est dite.
-- « des », « du », « de la » ne sont pas une quantité : rien après le point-virgule.
-- Une poignée, un bol, une assiette, une part comptent pour 1.
-- Un plat compte pour une seule ligne, avec son nom entier : un cocktail (vodka red bull), un sandwich avec sa garniture,
-  un dessert ou une tartine avec ce qu'il y a dessus. Ne le découpe jamais en ingrédients.
-- Une quantité ne vaut que pour l'aliment qui la suit.
-Aucun autre texte.
-
-Exemples :
-Phrase : deux crêpes et un coca
-crêpe ; 2
-coca ; 1
-
-Phrase : un croque monsieur et des chips
-croque monsieur ; 1
-chips ;
-
-Phrase : 100 g de semoule et des merguez
-semoule ; 100
-merguez ;
-
-Phrase : une tarte aux pommes
-tarte aux pommes ; 1
-
-Phrase : une poignée d'amandes
-amandes ; 1"""
-    }
 }

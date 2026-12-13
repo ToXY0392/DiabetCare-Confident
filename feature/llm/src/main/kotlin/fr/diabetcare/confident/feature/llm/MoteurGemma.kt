@@ -14,34 +14,30 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 
 /**
- * Gemma 4 E2B en local (LiteRT-LM). Le modèle est un fichier dans le dossier privé de l'app
- * ([FICHIER_MODELE]) ; absent, trop lent ou en erreur : null, l'assistant garde sa réponse d'origine.
- * Chaque réponse passe par le [GardeFou] (mêmes chiffres, pas de mot alarmiste).
+ * Gemma 4 E2B en local (LiteRT-LM). Le modèle est un fichier dans le dossier privé de l'app ([FICHIER_MODELE]) ;
+ * absent ou en erreur : null, l'app fait sans. Rien n'est envoyé hors du téléphone.
  */
-class GemmaReformulateur(
-    private val context: Context,
-    /** Consigne système ; une autre que [CONSIGNE] seulement pour les bancs de mesure. */
-    private val consigne: String = CONSIGNE,
-) : Reformulateur {
+class MoteurGemma(private val context: Context) {
     private val verrou = Mutex()
     private var moteur: Engine? = null
     private var indisponible = false
 
-    override suspend fun reformuler(texte: String): String? =
-        withTimeoutOrNull(DELAI_MAX_MS) { brut(texte) }?.takeIf { GardeFou.accepte(texte, it) }
+    /** Charge le modèle à l'avance (plusieurs secondes), pour que la première phrase ne l'attende pas. */
+    suspend fun prechauffer() {
+        withContext(Dispatchers.Default) { verrou.withLock { moteur() } }
+    }
 
-    /** Sortie du modèle avant le [GardeFou] et sans délai max : pour le banc de mesure. */
-    suspend fun brut(texte: String): String? = withContext(Dispatchers.Default) {
+    /** Une réponse de Gemma à [texte] sous la consigne [consigne] ; null si le modèle manque ou échoue. */
+    suspend fun generer(consigne: String, texte: String): String? = withContext(Dispatchers.Default) {
         verrou.withLock {
             val engine = moteur() ?: return@withLock null
             runCatching {
                 engine.createConversation(
                     ConversationConfig(
                         systemInstruction = Contents.of(consigne),
-                        // Peu de hasard : mêmes tournures d'une réponse à l'autre.
+                        // Peu de hasard : mêmes réponses d'une fois à l'autre.
                         samplerConfig = SamplerConfig(20, 0.9, 0.2, 0),
                         maxOutputToken = 160,
                     ),
@@ -49,11 +45,11 @@ class GemmaReformulateur(
                     conversation.sendMessage(texte).contents.contents
                         .filterIsInstance<Content.Text>().joinToString("") { it.text }.trim()
                 }
-            }.onFailure { Log.w(TAG, "reformulation impossible", it) }.getOrNull()
+            }.onFailure { Log.w(TAG, "génération impossible", it) }.getOrNull()
         }
     }
 
-    /** Chargement unique (lent : plusieurs secondes), seulement si le fichier du modèle est présent. */
+    /** Chargement unique, seulement si le fichier du modèle est présent. */
     private fun moteur(): Engine? {
         moteur?.let { return it }
         if (indisponible) return null
@@ -70,7 +66,6 @@ class GemmaReformulateur(
     companion object {
         /** À copier dans le dossier privé de l'app (adb, pour l'instant). */
         const val FICHIER_MODELE = "gemma-4-E2B-it.litertlm"
-        const val DELAI_MAX_MS = 12_000L
-        private const val TAG = "GemmaReformulateur"
+        private const val TAG = "MoteurGemma"
     }
 }

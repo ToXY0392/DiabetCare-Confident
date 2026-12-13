@@ -15,40 +15,35 @@ Une seule tâche, la même qu'aujourd'hui : phrase → lignes `nom ; nombre`.
 Règles de l'app apprises par l'exemple : un plat ou un cocktail reste une ligne, « des / du » n'est pas une
 quantité, une part / un bol / une poignée = 1, la quantité ne vaut que pour l'aliment qui la suit.
 
-## Étapes
+## État au 13/12/2026 : essai fait, plan 1 en pause
 
-1. **Données (fait par Claude, dans le dépôt)**
-   - Générateur `tools/ia/generer_exemples.js` : phrases réalistes construites à partir des vraies bases
-     (Ciqual, marques Open Food Facts, 620 boissons et leurs surnoms), quantités, tournures parlées, fautes
-     courantes, phrases à 1–4 éléments. Réponse attendue calculée par le générateur, donc toujours juste.
-   - ~3 000 paires d'entraînement, 300 de validation, et un **jeu de test séparé** : les 60 phrases du banc
-     + 100 phrases nouvelles écrites à la main, jamais vues à l'entraînement.
-   - Aucune donnée personnelle : rien de l'utilisateur, aucune vraie valeur PDM.
-   - Échantillon de 50 paires relu par l'utilisateur avant l'entraînement.
-2. **Entraînement (lancé par l'utilisateur)**
-   - Notebook `tools/ia/entrainer_gemma.ipynb` pour Google Colab (GPU gratuit), d'après le tutoriel officiel
-     LiteRT-LM (exemple Népali : rang 16, alpha 32, 3 passes, ~470 paires).
-   - L'utilisateur ouvre le notebook et clique « Exécuter » ; durée et quota Colab à vérifier au premier essai.
-   - Raison : le PC (Radeon sous Windows, pas de Python) ne permet pas l'entraînement.
-3. **Conversion** en `.litertlm` dans le même notebook ; vérifier la taille du fichier obtenu
-   (modèle complet ~2,6 Go aujourd'hui) et si LiteRT-LM 0.20.1 charge un adaptateur à part ou un modèle fusionné.
-4. **Mesure** sur l'émulateur puis le Pixel 8a, même banc qu'aujourd'hui :
-   justesse sur les 160 phrases de test, durée par phrase, mémoire.
-   **Gardée seulement si elle bat la version actuelle** (57/60) sans être plus lente.
-5. **Intégration** : nouveau fichier modèle, consigne raccourcie (le comportement est appris), même
-   garde-fous côté app (chaque élément vérifié dans la base, analyseur en secours).
+- **Données faites** : `tools/ia/generer_exemples.js` → 6 000 exemples d'entraînement, 300 de validation ;
+  test tenu à l'écart : les 60 phrases du banc + 100 phrases nouvelles (`data/ia/`).
+  Échantillon (`data/ia/echantillon.md`) pas encore relu par l'utilisateur.
+- **Entraînement LoRA de Gemma 4 E2B** : passe sur un GPU T4 gratuit (essai court, 200 exemples).
+- **Conversion `.litertlm` : échec**, mémoire vive de Colab gratuit saturée après environ une heure.
+- **Correction** : la première version de ce plan citait un tutoriel officiel LoRA pour Gemma 4 E2B
+  (exemple népalais). Il n'a pas été trouvé. Les exemples officiels consultés sont : E2B en entraînement
+  complet sur TPU, LoRA sur Gemma 4 E4B (GPU A100 conseillé) et sur FunctionGemma 270M (T4).
+
+## Pour reprendre le plan 1
+
+Il faut une machine avec plus de mémoire vive pour la conversion (Colab payant, ou autre service à vérifier) :
+décision de l'utilisateur. Ensuite : entraînement complet, conversion, mesure sur l'émulateur puis le Pixel 8a.
+**Gardée seulement si elle bat la version actuelle** (57/60) sans être plus lente.
+En attendant, le plan 2 (petit modèle) a été essayé : voir [plan-petite-ia.md](plan-petite-ia.md).
 
 ## Fichiers
 
-- Nouveaux : `tools/ia/generer_exemples.js`, `tools/ia/entrainer_gemma.ipynb`, `data/ia/` (exemples générés,
+- Nouveaux : `tools/ia/generer_exemples.js`, `tools/ia/entrainer_gemma.{ipynb,py}`, `data/ia/` (exemples générés,
   jeu de test).
 - Modifiés : `feature/llm/Comprehension.kt` (consigne courte, nom du fichier modèle),
   `app/src/androidTest/.../BancComprehensionTest.kt` (160 phrases).
 
 ## Risques et inconnues
 
-- Quota du GPU gratuit de Colab : peut obliger à fractionner ou à payer quelques euros (décision utilisateur).
-- Format de sortie de la conversion compatible avec la version de LiteRT-LM de l'app : à vérifier à l'étape 3.
+- Quota du GPU gratuit de Colab : atteint le 13/12 après trois essais.
+- Format de la conversion compatible avec la version de LiteRT-LM de l'app : toujours à vérifier.
 - Un modèle trop « dressé » peut mal réagir aux phrases hors sujet : le jeu de test en contient.
 
 ## Branche

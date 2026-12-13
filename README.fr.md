@@ -38,7 +38,6 @@ DiabetCare Confident est un compagnon Android qui **se parle comme un ami** : vo
 - 📍 Tout reste sur le téléphone, dans une base **chiffrée**. L'appli n'a **pas accès à internet**.
 - 🚫 Aucun compte, aucun serveur, aucune publicité, aucune mesure d'audience.
 - 🗓️ Mémoire bornée : lectures du capteur 30 jours, repas 90 jours. Pas de journal à consulter.
-- 🔑 *Prévu, désactivé par défaut :* une IA en ligne avec **votre propre** clé d'API (Gemini, Claude, OpenAI). Seule la phrase tapée serait envoyée, après un consentement dédié ; jamais la glycémie ni les réglages.
 
 ## 🚧 Où en est le projet
 
@@ -53,7 +52,6 @@ DiabetCare Confident est un compagnon Android qui **se parle comme un ami** : vo
 | Bibliothèque des boissons et cocktails (620 boissons sourcées) | ✅ |
 | IA locale (Gemma 4 E2B) pour comprendre les phrases libres | 🧪 mesurée : 57/60 sur émulateur |
 | Plusieurs aliments dans une phrase | ⏳ |
-| Option clé d'API personnelle | ⏳ |
 | Essai sur un vrai téléphone | ⏳ |
 
 Détail : [PLAN.md](PLAN.md) et le tableau GitHub Projects.

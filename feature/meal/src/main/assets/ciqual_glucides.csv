@@ -1,0 +1,3407 @@
+code;nom;glucides_100g
+1000;Pastis;2.86
+1001;Eau de vie de fruits;0.63
+1002;Gin;0
+1003;Liqueur;25.4
+1004;Rhum;0
+1005;Whisky;0.096
+1006;Vin doux;9.96
+1007;Apéritif à base de vin ou vermouth;11.3
+1008;Vodka;0
+1010;Pastis, prêt à boire (1+ 5);0.5
+1011;Apéritif anisé sans alcool, à diluer;1
+1012;Cocktail à base de rhum;7.74
+1013;Cocktail à base de whisky;15.8
+1014;Alcool pur;0
+1015;Marsala;27.9
+1016;Marsala aux oeufs;12.4
+1017;Sangria, faite maison;11
+1018;Kir (vin blanc, crème de cassis);3.3
+1019;Kir royal (champagne, crème de cassis);5.66
+1021;Crème de cassis;41
+1022;Cocktail type punch, 16% alcool, préemballé;17.8
+1023;Eau de vie de vin type armagnac ou cognac;0.76
+1024;Eau de vie type calvados;0
+1026;Saké ou alcool de riz;0
+1027;Spécialité végétale type fromage à tartiner, au soja, préemballée;1.05
+1028;Spécialité végétale type fromage, à la noix de cajou, préemballée;15.2
+1029;Spécialité végétale type fromage en tranche ou râpé, sans soja, préemballée;21.2
+1030;Fines tranches végétales, préemballées;4.13
+1031;Spécialité végétale type pâté, préemballée;9.45
+1032;Haché à base de boeuf et soja, préemballé;2.48
+1033;Nuggets ou croquette panée de poulet (contenant du soja), préemballé;16.7
+1034;Saucisse de volaille type knack (contenant du soja), préemballée;2.72
+2000;Jus d'ananas, à base de concentré;11.9
+2002;Jus multifruit, pur jus, multivitaminé;11.3
+2004;Jus de fruits (aliment moyen);10.2
+2006;Jus de carotte, pur jus;6.55
+2007;Jus de citron, fait maison;2.52
+2008;Cocktail ou boisson apéritive sans alcool à base de jus de fruits et de sirop;10.9
+2009;Nectar multifruit, base pomme, standard;10
+2010;Nectar multifruit, base pomme, multivitaminé;9.1
+2011;Jus multifruit, base orange, multivitaminé;11.3
+2012;Jus d'orange, à base de concentré;9.59
+2013;Jus d'orange, frais;9.19
+2014;Jus de pomme, à base de concentré;11.3
+2015;Jus de pamplemousse (pomélo), à base de concentré;8.41
+2016;Jus de raisin, pur jus;16.3
+2017;Jus de grenade, pur jus;12.7
+2018;Jus de pruneau;18.7
+2019;Jus de raisin, à base de concentré;16
+2022;Nectar de fraise;11.3
+2023;Jus de mangue, frais;9.5
+2024;Jus de fruit de la passion ou maracudja, frais;14.3
+2025;Jus de pamplemousse (pomélo), frais;9.1
+2026;Jus de tomate, pur jus, salé à 3 g/L;4.13
+2027;Jus de pamplemousse (pomelo), pur jus;8.89
+2028;Jus de citron, pur jus;6.1
+2030;Jus de citron vert, frais;1.69
+2031;Jus de citron vert, pur jus;1.69
+2032;Jus de tomate, pur jus, salé à 6 g/L;3.32
+2033;Jus multifruit, à base de jus et purée de fruits;11.5
+2034;Jus de clémentine ou mandarine, pur jus;10.4
+2035;Jus multifruit, pur jus, standard;11.2
+2036;Jus multifruit, base raisin, standard;13
+2038;Jus multifruit, base orange, standard;10.4
+2039;Jus de grenade, frais;11.6
+2040;Jus de cerise des Antilles ou d'acérola, frais;4.5
+2043;Nectar d'abricot;13.7
+2045;Nectar de papaye;13.9
+2048;Jus multifruit, base pomme, standard;12.2
+2050;Jus multifruit, base pomme, multivitaminé;10.1
+2052;Jus de fruit(s) et de légume(s), pur jus;9.5
+2053;Jus de tomate, pur jus (aliment moyen);3.73
+2054;Nectar de poire;14.8
+2060;Nectar multifruit, multivitaminé;11.3
+2061;Nectar multifruit, standard;11.5
+2062;Nectar multifruit, base orange, multivitaminé;10.3
+2063;Nectar multifruit, base orange, standard;11.9
+2064;Nectar, avec édulcorants, allégé en sucres;5.49
+2069;Jus multifruit, à base de concentré, standard;11.2
+2070;Jus d'orange, pur jus;9.61
+2071;Jus multifruit, à base de concentré, multivitaminé;10.8
+2072;Jus de fruits, pur jus (aliment moyen);10.2
+2073;Jus d'ananas, pur jus;12.1
+2074;Jus de pomme, pur jus;11.4
+2075;Jus de légumes, pur jus (aliment moyen);4.69
+2076;Nectar de pomme;10.9
+2077;Jus de fruits, à base de concentré (aliment moyen);10.4
+2365;Nectar de fruit de la passion ou maracuja;15.2
+2366;Nectar de banane;12.8
+2367;Nectar de goyave;10.9
+2370;Nectar de mangue;11.3
+2371;Nectar de pêche;12.1
+2374;Nectar d'ananas;13
+2375;Nectar d'orange;9.19
+2377;Jus d'orange sanguine, pur jus;10.2
+2381;Jus de canneberge ou cranberry;12.1
+2500;Smoothie, sans précision sur la teneur en fruits et les ingrédients autres que fruits;12.9
+3000;Lait 1er âge, poudre soluble (préparation pour nourrissons);55
+3002;Lait 2e âge, poudre soluble (préparation de suite);56.3
+4000;Tapioca ou perles du Japon, cru;87.8
+4002;Pomme de terre, sans peau, rôtie/cuite au four;20.1
+4003;Pomme de terre, bouillie/cuite à l'eau;16.8
+4004;Chips de pommes de terre nature ou aromatisées;51
+4007;Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau;15
+4008;Pomme de terre, sans peau, crue;16.2
+4011;Pomme de terre, appertisée, égouttée;10.7
+4013;Pomme de terre noisette, surgelée, à cuire;25.3
+4014;Pomme de terre vapeur, sous vide;15.8
+4015;Pomme de terre poêlée, avec matière grasse;17.3
+4016;Flocons de pomme de terre, au lait ou à la crème, déshydratés;71
+4017;Purée de pomme de terre, à base de flocons, reconstituée avec lait entier et matière grasse;12.6
+4018;Purée de pomme de terre, avec lait et beurre, sans sel ajouté;15.7
+4019;Purée de pomme de terre, à base de flocons, reconstituée avec lait demi-écrémé et eau, non salée;12.4
+4020;Pomme de terre dauphine, surgelée, à cuire;19.7
+4021;Pomme de terre dauphine, surgelée, cuite;30.2
+4022;Flocons de pomme de terre, nature, déshydratés;73.5
+4023;Pomme de terre nouvelle ou primeur, crue;15.8
+4025;Potatoes ou wedges ou quartiers de pommes de terre épicés, surgelées, cuites;25.3
+4026;Pomme de terre, rôtie/cuite au four;19
+4027;Pomme de terre sautée/poêlée/rissolée, préfrite, surgelée, cuite;23
+4028;Pomme de terre de conservation, sans peau, bouillie/cuite à l'eau;15.4
+4029;Pomme de terre nouvelle ou primeur, bouillie/cuite à l'eau, sans peau;14.9
+4030;Frites de pommes de terre, surgelées, rôties/cuites au four;32.6
+4032;Frites de pommes de terre, surgelées, cuites en friteuse;32.7
+4034;Pomme de terre duchesse, surgelée, cuite;29.6
+4035;Pomme de terre noisette, surgelée, cuite;28.4
+4036;Pomme de terre sautée/poêlée/rissolée à la graisse de canard;20.8
+4037;Chips de pommes de terre nature ou aromatisées, à l'ancienne;46.7
+4038;Chips de pommes de terre nature ou aromatisées, allégées en matière grasse (et assimilés );61.4
+4039;Rostis ou galette de pomme de terre;22.5
+4040;Purée de pomme de terre, avec lait et beurre, salée;11.3
+4041;Aligot (purée de pomme de terre à la tomme fraîche), préemballé;9.5
+4042;Pomme de terre duchesse, surgelée, à cuire;21.4
+4043;Pomme de terre sautée/poêlée/rissolée, préfrite, surgelée, à cuire;20.4
+4044;Frites de pommes de terre, surgelées, préfrites, pour cuisson au four;21
+4045;Frites de pommes de terre, surgelées, préfrites, pour cuisson micro-onde;27.2
+4046;Frites de pommes de terre, surgelées, préfrites, pour cuisson en friteuse;29.1
+4047;Purée de pomme de terre (aliment moyen);13
+4048;Pomme de terre, cuite (aliment moyen);17.2
+4049;Croquette de pomme de terre, surgelée, à cuire;22.4
+4050;Chips de pommes de terre nature ou aromatisées, sans sel ajouté;47.6
+4051;Poêlée de pommes de terre à la sarladaise (graisse de canard, ail et persil), surgelée, à cuire;20.9
+4052;Potatoes ou wedges ou quartiers de pommes de terre épicés, surgelées, à cuire;20.3
+4053;Pomme de terre grenaille, préfrite, surgelée, à cuire;17.9
+4090;Fécule de pomme de terre;86.3
+4101;Patate douce, crue;17.1
+4102;Patate douce, cuite;16.3
+4103;Patate douce, purée, cuisinée à la crème;12.1
+5000;Bière brune;4.1
+5001;Bière "coeur de marché" (4-5° alcool);3.12
+5002;Bière forte (>8° alcool);4.6
+5003;Cidre (aliment moyen);3.67
+5004;Panaché (limonade et bière);6.33
+5005;Panaché préemballé (<1° alc.), aromatisé ou non;7.11
+5006;Cidre brut;2.62
+5007;Cidre doux;6.4
+5008;Bière faiblement alcoolisée (3° alcool);4.62
+5009;Bière blanche;7.55
+5010;Bière "spéciale" (5-6° alcool);4.55
+5011;Bière "de spécialités" ou d'abbaye, régionales ou d'une brasserie (degré d'alcool variable);3.2
+5020;Cidre traditionnel;1.87
+5021;Cidre bouché demi-sec;4.4
+5022;Cidre aromatisé aux fruits;7.07
+5029;Bière sans alcool, sucrée, aromatisée ou au jus de fruits;7.36
+5030;Bière sans alcool (<1,2° alcool) et sans sucres ajoutés, aromatisée ou non;6.08
+5100;Pétillant de fruits;6.95
+5201;Vin blanc mousseux;1.78
+5207;Champagne;1.4
+5209;Vin blanc mousseux aromatisé;5.1
+5210;Vin (aliment moyen);0.96
+5214;Vin rouge;0
+5215;Vin blanc sec;0.17
+5216;Vin rosé;1.4
+5217;Vin cuisiné (alcool évaporé);3.66
+5219;Alcool fort (type rhum), cuisiné (alcool évaporé);0.00049
+6001;Boeuf, côte crue;0
+6002;Boeuf, épaule crue;0
+6003;Boeuf, basse-côte crue;1.45
+6100;Boeuf, entrecôte, partie maigre grillée/poêlée;0
+6101;Boeuf braisé;0
+6102;Boeuf, gîte à la noix cru;0
+6103;Boeuf, entrecôte crue;0
+6104;Boeuf, gîte à la noix cuit;0.2
+6105;Boeuf, faux-filet rôti/cuit au four;0
+6106;Boeuf, rond de gîte cru;0.38
+6110;Boeuf, faux-filet grillé/poêlé;0
+6111;Boeuf, faux-filet cru;0.6
+6116;Boeuf, filet cru;0.22
+6122;Boeuf, plat de côtes cru;0
+6123;Boeuf, plat de côtes braisé ou bouilli/cuit à l'eau;0
+6130;Boeuf, hampe crue;0
+6131;Boeuf, hampe grillée/poêlée;0
+6140;Boeuf, joue crue;0.4
+6141;Boeuf, joue, braisée ou bouillie/cuite à l'eau;0
+6150;Boeuf, jarret cru;0
+6151;Boeuf, jarret bouilli/cuit à l'eau;0
+6160;Boeuf, tende de tranche crue;0.57
+6161;Boeuf, tende de tranche grillée/poêlée;0
+6162;Boeuf, tende de tranche rôtie/cuite au four;0
+6200;Boeuf, steak ou bifteck grillé/poêlé;0
+6201;Boeuf, steak ou bifteck cru;0.06
+6202;Boeuf, boule de macreuse crue;0
+6204;Boeuf, onglet cru;0.62
+6205;Boeuf, onglet grillé/poêlé;0
+6206;Boeuf, rumsteck cru;0.4
+6207;Boeuf, rumsteck grillé/poêlé;0
+6208;Boeuf, boule de macreuse grillée/poêlée;0
+6210;Boeuf, rosbif rôti/cuit au four;0.3
+6211;Boeuf, bavette d'aloyau grillée/poêlée;0
+6212;Boeuf, bavette d'aloyau crue;0
+6214;Boeuf, boule de macreuse rôtie/cuite au four;0
+6230;Boeuf, à bourguignon ou pot-au-feu, cuit;0
+6231;Boeuf, à bourguignon ou pot-au-feu, cru;0
+6240;Boeuf, collier cru;0.78
+6241;Boeuf, collier braisé;0
+6250;Boeuf, steak haché 5% MG cru;0.3
+6251;Boeuf, steak haché 5% MG cuit;0
+6252;Boeuf, steak haché 10% MG cru;0
+6253;Boeuf, steak haché 10% MG cuit;0
+6254;Boeuf, steak haché 15% MG cru;0.47
+6255;Boeuf, steak haché 15% MG cuit;0
+6256;Boeuf, steak haché 20% MG cru;0
+6257;Boeuf, steak haché 20% MG cuit;0
+6259;Boeuf, steak haché, cuit (aliment moyen);0
+6270;Boeuf, paleron cru;0
+6271;Boeuf, paleron, braisé ou bouilli/cuit à l'eau;0.2
+6310;Boeuf, queue bouillie/cuite à l'eau;0
+6311;Boeuf, queue crue;0.23
+6510;Veau, côte crue;0
+6511;Veau, côte grillée/poêlée;0
+6512;Veau, carré grillé/poêlé;0
+6513;Veau, carré cru;0.4
+6520;Veau, escalope cuite;0
+6521;Veau, escalope crue;0.58
+6522;Veau, noix,crue;0
+6523;Veau, noix grillée/poêlée;0
+6524;Veau, noix rôtie/cuite au four;0
+6530;Veau, filet cru;0
+6531;Veau, filet rôti/cuit au four;0.5
+6535;Veau, steak haché 20% MG cru;0.4
+6536;Veau, steak haché 15% MG cru;0
+6540;Veau, poitrine crue;0
+6550;Veau, rôti cru;0
+6551;Veau, rôti cuit;0
+6560;Veau, épaule crue;0
+6562;Veau, épaule grillée/poêlée;0
+6563;Veau, épaule braisée ou bouillie;0
+6564;Veau, viande, cuite (aliment moyen);0.011
+6580;Veau, pied cru;0
+6581;Veau, jarret braisé ou bouilli;0
+6582;Veau, tête, bouillie/cuite à l'eau;0
+6583;Veau, jarret cru;0
+6584;Viande blanche, cuite (aliment moyen);0.1
+6585;Viande rouge, cuite (aliment moyen);0.025
+6590;Veau, collier cru;0
+6591;Veau, collier braisé ou bouilli;0
+6900;Cheval, viande crue;0.5
+6901;Cheval, steak ou bifteck cru;0.4
+6902;Cheval, viande rôtie/cuite au four;0
+6903;Cheval, tende de tranche crue;0
+6904;Cheval, faux-filet cru;0
+6905;Cheval, entrecôte crue;0
+6906;Cheval, tende de tranche grillée/poêlée;0
+6907;Cheval, faux-filet grillé/poêlé;0
+6908;Cheval, entrecôte grillée/poêlée;0
+6909;Cheval, faux-filet rôti/cuit au four;0
+6910;Cheval, tende de tranche rôtie/cuite au four;0
+6999;Viande cuite (aliment moyen);0.14
+7000;Pain (aliment moyen);55
+7001;Pain blanc (par ex. : baguette, boule…);58.3
+7002;Pain au levain;53.1
+7004;Pain blanc, passé au grille-pain;64
+7007;Pain de tradition française (par ex. : baguette, boule…);56.7
+7009;Pain blanc précuit, à finir de cuire, préemballé;53.9
+7010;Pain bis (à la farine T80 ou T110);54
+7013;Pain sans gluten précuit, à finir de cuire, préemballé;39.8
+7098;Pain aux céréales et/ou aux graines, préemballé;39.7
+7099;Pain de campagne, préemballé;48.7
+7100;Pain de campagne;50
+7106;Pain complet au seigle, préemballé;39.5
+7107;Pain aux graines sans gluten, préemballé;38.8
+7109;Pain de mie complet, sans croûte, préemballé;42.8
+7110;Pain complet ou intégral (à la farine T150);41.2
+7111;Pain de mie complet, préemballé;41.8
+7113;Pain de mie aux céréales et/ou graines, préemballé;43.5
+7114;Pain azyme, préemballé;74.9
+7115;Pain au son;44.4
+7116;Pain de mie blanc sans gluten, préemballé;41.2
+7117;Pain de mie blanc, sans sucres ajoutés, préemballé;48.1
+7125;Pain de seigle et froment;51.5
+7130;Pain sans gluten, préemballé;37.1
+7160;Pain blanc, sans sel ajouté;57
+7170;Pain panini;50.6
+7180;Pain pita;48.8
+7200;Pain de mie blanc, préemballé;50.4
+7201;Pain de mie blanc, sans croûte, préemballé;50.2
+7210;Pain de mie brioché, préemballé;51.4
+7225;Pain brioché ou viennois, artisanal;48.6
+7255;Pain aux céréales et/ou graines;46.9
+7256;Muffin anglais complet, petit pain spécial, préemballé;31
+7257;Muffin anglais, petit pain spécial, préemballé;42.5
+7258;Pain bagel;53
+7259;Pain pour burger ou hot dog (bun), préemballé;47.2
+7260;Pain blanc, fait maison (avec farine pour machine à pain);52.1
+7261;Pain de campagne, fait maison (avec farine pour machine à pain);46.7
+7262;Pain pour burger ou hot dog (bun) complet, préemballé;48.2
+7263;Bretzel, pain frais;54.6
+7300;Biscotte classique;73.2
+7301;Biscotte briochée;72.1
+7302;Biscotte au germe de blé;69.9
+7310;Biscotte, sans sel ajouté;74.7
+7330;Biscotte aux céréales;68.1
+7340;Biscotte au blé complet;66
+7347;Cracker de table aux graines;49.9
+7348;Cracker de table au fromage et aux graines;47.3
+7349;Cracker de table au blé complet;55.6
+7351;Cracker de table au froment;68.6
+7352;Galette de riz complet soufflé;77.9
+7353;Galette de céréales soufflées;77.9
+7354;Galette de maïs soufflé;83.5
+7355;Galette de riz soufflé, nappée de chocolat;60.7
+7356;Galette de maïs soufflé, nappée de chocolat;63.2
+7357;Galette de céréale(s) soufflée(s), aux graines;77.7
+7359;Tartine croustillante au seigle, source ou riche en fibres;57.4
+7399;Toast ou pain grillé brioché aux raisins secs, tranches, préemballé;74.3
+7400;Pain grillé au froment, tranches, préemballé;71.8
+7402;Pain grillé au blé complet, tranches, préemballé;69.4
+7403;Pain grillé brioché, tranches, préemballé;67.6
+7407;Petit pain grillé suédois au froment;71.6
+7409;Petit pain grillé suédois aux céréales et graines;68.6
+7410;Tartine craquante extrudée, classique;75.8
+7412;Tartine craquante, extrudée et grillée, fourrée au chocolat;65.4
+7413;Tartine craquante, extrudée et grillée, fourrée aux fruits;74.9
+7414;Tartine craquante extrudées, source ou riche en fibres;71.3
+7419;Petit pain grillé suédois au blé complet, sans sucres ajoutés;65
+7420;Petit pain grillé suédois au blé complet;65.8
+7421;Petit pain grillé suédois aux fruits;73.8
+7422;Petit pain grillé suédois brioché;69.4
+7425;Pain grillé aux céréales, tranches, préemballé;70
+7431;Croûton, à tartiner, préemballé;70
+7432;Croûton nature, préemballé;62.4
+7500;Chapelure;74.3
+7525;Gressin, nature (sans sésame);68.8
+7600;Viennoiserie (aliment moyen);49
+7603;Croissant, sans précision (aliment moyen);46.2
+7615;Croissant ordinaire, artisanal;47.6
+7616;Croissant ordinaire, préemballé;46.7
+7619;Croissant pur beurre, sans précision (aliment moyen);45.7
+7620;Croissant pur beurre, artisanal;45.7
+7621;Croissant pur beurre, préemballé;45.7
+7650;Croissant aux amandes, artisanal;36.5
+7710;Pain au lait, artisanal;49
+7711;Pain au lait, préemballé;50.5
+7712;Pain au lait aux pépites de chocolat, préemballé;49.6
+7719;Panettone (brioche italienne aux raisins secs et écorces d'orange confite), préemballée;50.6
+7720;Pain aux raisins (viennoiserie), artisanal;53.4
+7730;Pain au chocolat, artisanal;45.4
+7733;Pain au chocolat, préemballé;48.6
+7735;Brioche (ou briochettes) aux pépites de chocolat ou fourrée au chocolat, préemballée;51.1
+7738;Brioche fourrée aux fruits, préemballée;52.4
+7739;Brioche fourrée crème pâtissière (type "chinois"), préemballée;45.7
+7740;Brioche nature, préemballée;52.7
+7742;Brioche nature, artisanale;50.7
+7744;Couronne des rois (brioche) aux fruits confits, préemballée;52.8
+7745;Brioche pur beurre (ex : gâche vendéenne) nature, préemballée;51.1
+7746;Brioche, sans précision (aliment moyen);52.1
+7811;Focaccia, garnie;29.5
+7812;Fougasse, garnie;42.1
+7813;Tortilla souple (à garnir), à base de maïs;58
+7814;Cake salé (garniture : fromage, légumes, viande, poisson, volaille, etc.), préemballé;25.6
+7815;Tortilla souple (à garnir), à base de blé;53
+8000;Rillettes traditionnelles de porc;3.73
+8001;Rillettes pur porc;0.13
+8002;Rillettes supérieures de porc;0.17
+8010;Rillettes de Tours (porc);0.1
+8015;Rillettes du Mans (porc);4.79
+8025;Rillettes pur oie;0.1
+8026;Rillettes de canard;1.03
+8030;Rillettes d'oie;0.99
+8040;Rillettes de poulet;0.49
+8059;Rillettes de crabe, préemballées;4.61
+8080;Rillettes de poisson, préemballées;0
+8081;Rillettes de saumon, préemballées;2.77
+8082;Rillettes de thon, préemballées;1.88
+8083;Rillettes de maquereau, préemballées;1
+8109;Confit de canard, viande (cuisse), sans peau, appertisé, réchauffé;0
+8110;Confit de canard, appertisé;0.15
+8111;Canard, magret fumé;0.5
+8120;Confit de foie de porc;1.3
+8125;Confit de foie de volaille;6.22
+8201;Pâté au poivre vert;1.45
+8206;Pâté au jambon;1.04
+8211;Pâté ou terrine de campagne;1.5
+8212;Pâté ou terrine de campagne, à teneur réduite en sel;4.2
+8214;Pâté breton;2.88
+8232;Terrine de canard;5.64
+8240;Pâté de lapin;1.73
+8242;Terrine de lapin;6.44
+8245;Pâté de gibier;3.28
+8250;Pâté ou terrine aux champignons (forestier);5.93
+8290;Tarama, au saumon fumé, préemballé;4.74
+8291;Terrine de poisson, préemballée;4.21
+8292;Terrine de fruits de mer (par ex. de Saint-Jacques), avec ou sans poisson, préemballée;7.89
+8293;Tarama, aux oeufs de cabillaud, préemballé;4.01
+8296;Terrine ou mousse de légumes, premballée;5.5
+8297;Flan de légumes aux oeufs;4.13
+8300;Pâté de foie de porc, supérieur;6.5
+8305;Pâté de foie de porc;2.91
+8312;Mousse de foie de porc supérieure ou crème de foie;10.9
+8313;Mousse de foie de porc;3.39
+8315;Mousse de canard;7.07
+8316;Pâté de foie de volaille;1.21
+8321;Foie gras, canard, entier, cuit;0.026
+8323;Foie gras, canard, bloc, sans morceaux;1.09
+8324;Foie gras, canard, bloc, 30% de morceaux;2.19
+8325;Foie gras, canard, bloc, 50% de morceaux;4.28
+8326;Pâté de foie d'oie;4.67
+8328;Foie gras, canard, cru;1.41
+8331;Foie gras, canard, bloc (aliment moyen);2.19
+8332;Pâté (aliment moyen);1.91
+8350;Galantine;1.28
+8373;Roulade de porc pistachée;3
+8391;Pâté en croûte;21.7
+8395;Jambon en croûte;17.8
+8400;Fromage de tête;3.15
+8406;Salade de museau de porc, avec sauce, préemballée;0.89
+8407;Salade de cervelas, avec sauce, préemballée;1.93
+8429;Jambon persillé en gelée;0.48
+8450;Museau de boeuf;0
+8500;Andouille;0.3
+8501;Andouille de Guéméné;0
+8504;Andouille, réchauffée à la poêle;0
+8512;Andouille de Vire;0
+8550;Andouillette, à cuire;0.5
+8551;Andouillette, grillée/poêlée;0.54
+8552;Andouillette de Troyes, à cuire;1
+8601;Tripes à la mode de Caen (estomac et pied de boeuf, carottes…), préemballées;0.5
+8612;Tripes à la tomate ou à la provençale, préemballées;0.55
+8703;Boudin noir, à cuire;0.29
+8704;Boudin noir, grillé/poêlé;3.78
+8705;Boudin, grillé/poêlé (aliment moyen);4.59
+8742;Boudin antillais, à cuire;9.2
+8800;Boudin blanc, grillé/poêlé;6.6
+8801;Boudin blanc, à cuire;3.64
+8803;Boudin blanc truffé, à cuire;9.01
+8903;Quenelle de veau en sauce, appertisée;14.8
+8910;Quenelle de volaille, à cuire;14.7
+8912;Quenelle de volaille en sauce, appertisée;10.3
+8932;Quenelle de poisson en sauce, appertisée;10.5
+8933;Quenelle de poisson, à cuire;23.6
+8937;Quenelle nature, à cuire;14.7
+9001;Épeautre, cru;59.5
+9003;Blé de Khorasan, cru;59.5
+9060;Blé dur complet, cru;59.3
+9080;Blé dur complet, précuit, à cuire;67.7
+9081;Blé dur (grains entiers), précuit, cuit, sans sel ajouté;28.2
+9082;Blé dur précuit, cuisiné, en sachet micro-ondable;29.6
+9085;Nouilles asiatiques cuisinées (boeuf, poulet, légumes…) non instantanées;18.8
+9100;Riz blanc, cru;77.5
+9101;Riz blanc étuvé, cru;79.4
+9102;Riz complet, cru;71.4
+9103;Riz complet, cuit, sans sel ajouté;37.6
+9104;Riz blanc, cuit, sans sel ajouté;33.2
+9105;Riz blanc étuvé, cuit, sans sel ajouté;31.7
+9107;Riz blanc, précuit, cuit, sans sel ajouté;28.1
+9108;Riz sauvage, cru;69.2
+9109;Riz rouge, cru;70.6
+9110;Riz rouge, cuit, sans sel ajouté;28.2
+9111;Riz sauvage, cuit, sans sel ajouté;19.7
+9113;Riz semi-complet, cuit, sans sel ajouté;34.4
+9119;Riz thaï ou basmati, cru;78.4
+9121;Riz, mélange de variétés (blanc, complet, rouge, sauvage, etc.), cru;78.1
+9124;Riz thaï, cuit, sans sel ajouté;31.4
+9125;Riz basmati, cuit, sans sel ajouté;32.9
+9230;Pop-corn ou maïs éclaté, à l'huile, salé;50.2
+9231;Pop-corn ou maïs éclaté, sans huile, non salé;59.7
+9232;Pop-corn ou maïs éclaté, au caramel;73.2
+9310;Avoine, crue;55.7
+9313;Flocons d'avoine bouillis/cuits à l'eau;10.3
+9320;Orge complète, crue;56.2
+9321;Orge perlée, crue;68.6
+9322;Orge perlée, bouilli/cuite à l'eau, sans sel ajouté;24.4
+9330;Mil complet, cru;64.3
+9331;Mil, cuit, sans sel ajouté;22.4
+9340;Quinoa, cru;58.1
+9341;Quinoa, bouilli/cuit à l'eau, sans sel ajouté;27.9
+9345;Amarante, crue;58.6
+9360;Sorgho complet, cru;65.4
+9380;Sarrasin complet, cru;67.5
+9390;Seigle complet, cru;60.8
+9410;Farine de blé tendre ou froment T110;68.6
+9415;Farine de blé tendre ou froment T150;64.9
+9435;Farine de blé tendre ou froment T65;71.5
+9436;Farine de blé tendre ou froment T55 (pour pains);73.7
+9437;Farine de blé tendre ou froment avec levure incorporée;74
+9440;Farine de blé tendre ou froment T45 (pour pâtisserie);76.5
+9445;Farine de blé tendre ou froment T80;73.2
+9480;Farine d'épeautre (grand épeautre);64
+9510;Amidon de maïs ou fécule de maïs;90.4
+9520;Farine de riz;73.9
+9530;Farine de seigle T170;44.8
+9532;Farine de seigle T85;68.7
+9533;Farine de seigle T130;70.9
+9540;Farine de sarrasin;68.4
+9545;Farine de maïs;80.9
+9550;Farine d'orge;64.4
+9555;Farine de millet;63.2
+9570;Farine de châtaigne;70.4
+9580;Farine de pois chiche;47
+9610;Semoule de blé dur, crue;69.8
+9612;Mélange de céréales et légumes secs, cru;59
+9614;Polenta ou semoule de maïs, précuite, à cuire;74
+9615;Polenta ou semoule de maïs, cuite, sans sel ajouté;16.9
+9621;Son de blé;22.7
+9640;Son d'avoine;50.6
+9641;Son de maïs;6.65
+9643;Son de riz;28
+9660;Germe de blé;35.1
+9681;Graine de couscous (semoule de blé dur précuite), à cuire;72.7
+9683;Semoule ou graine de couscous, cuite, sans sel ajouté;31
+9685;Semoule ou graine de couscous complète, cuite, sans sel ajouté;26.8
+9686;Semoule ou graine de couscous semi-complète, cuite, sans sel ajouté;32.4
+9690;Boulgour de blé, cru;65.8
+9691;Boulgour de blé, cuit, sans sel ajouté;24.1
+9810;Pâtes sèches, standard, crues;72.7
+9811;Pâtes sèches, standard, cuites, sans sel ajouté;31.4
+9815;Pâtes fraîches, aux oeufs, crues;53.8
+9816;Pâtes fraîches, aux oeufs, cuites, sans sel ajouté;32
+9821;Pâtes sèches, aux oeufs, crues;68
+9822;Pâtes sèches, aux oeufs, cuites, sans sel ajouté;23
+9824;Pâtes sèches, sans gluten, cuites, sans sel ajouté;34.4
+9863;Pâtes ou nouilles asiatiques sèches, au blé et aux oeufs, nature, crues;71
+9870;Pâtes sèches, au blé complet, crues;67.6
+9871;Pâtes sèches, au blé complet, cuites, sans sel ajouté;31.3
+9874;Pâtes sèches, sans gluten, crues;79
+9875;Pâtes sèches, sans gluten (à base de riz et maïs), cuites, sans sel ajouté;36.6
+9876;Pâtes sèches, sans gluten (à base de lentilles corail), cuites, sans sel ajouté;25.1
+9877;Pâtes sèches, semi-complètes, cuites, sans sel ajouté;31.8
+9900;Vermicelles de riz sèches, crues;80.5
+9901;Vermicelle de riz, cuite, sans sel ajouté;20.1
+9902;Vermicelles de soja sèches, crues;84.7
+9903;Vermicelle de soja, cuite, sans sel ajouté;14.4
+10000;Bigorneau, cuit;3.01
+10001;Calmar ou calamar ou encornet, cru;2.17
+10002;Calmar ou calamar ou encornet, à la romaine (beignet), préemballé;26.7
+10003;Coquille Saint-Jacques, noix et corail, crue;0.78
+10004;Coquille Saint-Jacques, noix et corail, cuite;3.22
+10005;Crabe, miettes et ou pattes décortiquées, appertisé, égoutté;4.16
+10006;Crevette grise, cuite;0.47
+10007;Crevette, cuite;0.2
+10008;Escargot, cru;1.29
+10009;Homard, bouilli/cuit à l'eau;0.11
+10010;Homard, cru;0.94
+10011;Huître, sans précision, crue;3.86
+10012;Langoustine, panée, frite;29
+10013;Moule, bouillie/cuite à l'eau;5.12
+10014;Moule commune, crue;2.69
+10015;Langouste, crue;1.07
+10016;Seiche, crue;0.51
+10017;Clam, praire ou palourde, cru;2.66
+10018;Poulpe, cru;0.97
+10019;Bulot ou buccin, cru;7.61
+10020;Bulot ou buccin, cuit;2.69
+10021;Crevette, crue;3.21
+10022;Langouste, bouillie/cuite à l'eau;1.3
+10023;Beignet de crevette;35.5
+10024;Langoustine, crue;1.53
+10025;Crabe ou tourteau, bouilli/cuit à l'eau;1.79
+10026;Moule de Méditerranée, crue;2.77
+10027;Clam, praire ou palourde, bouilli/cuit à l'eau;5.33
+10028;Moules, au naturel, appertisées, égouttées;2.6
+10030;Écrevisse, crue;0.81
+10031;Écrevisse, cuite;0.56
+10033;Crevette bouquet, sauvage, cuite;0
+10034;Coque, cuite;5.64
+10035;Huître creuse, crue;3.86
+10036;Huître plate, crue;1.16
+10037;Calmar ou calamar ou encornet, bouilli/cuit à l'eau;1.64
+10038;Crevette, surgelée, crue;0.74
+10039;Crabe, cru;0.027
+10041;Ormeau, cru;8.69
+10042;Escargot en sauce au beurre persillé, préemballé, cuit;1.75
+10043;Fruits de mer (aliment moyen);2.47
+10044;Langoustine, bouillie/cuite à l'eau;0
+10045;Coquille Saint-Jacques, noix, crue;1.15
+10048;Pecten d'Amérique ou peigne du Canada, noix, crue;1.78
+10049;Pétoncle ou peigne du Pérou, noix, crue;3.1
+10057;Araignée de mer, bouillie/cuite à l'eau;0.16
+10061;Crevette blanche ou crevette tropicale (rose), élevage, cuite;0.14
+10062;Crevette tropicale (tigrée), élevage, cuite;0.75
+10064;Crevette tropicale (rose), cuite (Penaeus brasiliensis);0
+10074;Bigorneau, cru;0
+10079;Poulpe, cuit;4.4
+10080;Fruits de mer, mélange ou cocktail, surgelés, cuits;2.83
+10081;Moules à la sauce catalane ou escabèche (tomate), appertisée, égouttée;4.9
+10082;Moules marinières (oignons et vin blanc), préemballées;7.43
+10083;Moules farcies (matière grasse, persillade…), préemballées, crues;4.2
+10084;Calmar ou calamar ou encornet, frit ou poêlé avec matière grasse;8.45
+10086;Crevettes, décortiquées, cuites, réfrigérées, préemballées;2.6
+10088;Ecrevisses, décortiquées, cuites, réfrigérées, préemballées;0.1
+10089;Crevettes grises, décortiquées, cuites, réfrigérées, préemballées;0.083
+10099;Escargot, cuit;1.39
+10100;Crevette sauvage, cuite;0.04
+10101;Crevette, élevage, cuite (aliment moyen);0.64
+10999;Cerfeuil, séché;37.8
+11000;Ail, cru;18.6
+11001;Bouillon de boeuf, déshydraté;18
+11002;Cerfeuil, frais;6.25
+11003;Ciboule ou ciboulette, fraîche;2.85
+11004;Cornichon, au vinaigre;0.78
+11005;Curry, poudre;2.63
+11006;Gingembre, poudre;58.3
+11007;Gélatine, sèche;0
+11008;Ketchup, préemballé;23.7
+11009;Levure de bière en paillettes;21.8
+11010;Levure de boulanger fraîche;11.9
+11013;Moutarde;4.33
+11014;Persil, frais;4.1
+11015;Poivre noir, poudre;39.9
+11016;Raifort, frais;7.79
+11017;Sel blanc alimentaire, non iodé, non fluoré (marin, ignigène ou gemme);0
+11018;Vinaigre;0.95
+11019;Poivre blanc, poudre;48.3
+11021;Moutarde à l'ancienne;2.2
+11023;Ail séché, poudre;63.7
+11024;Persil, séché;16.8
+11025;Cannelle, poudre;27.5
+11026;Coriandre, graine;13
+11027;Menthe, fraîche;5.3
+11029;Menthe, séchée;22.2
+11032;Basilic, séché;10.1
+11033;Basilic, frais;3.4
+11034;Marjolaine, séchée;20.3
+11035;Origan, séché;26.4
+11036;Romarin, séché;21.5
+11037;Sauge, séchée;20.4
+11038;Thym, séché;26.9
+11039;Safran;61.5
+11040;Câpres, au vinaigre;3.5
+11041;Bouillon de légumes, déshydraté;26
+11042;Cumin, graine;33.7
+11043;Tapenade, préemballée;3.29
+11044;Sel au céleri;4.14
+11045;Levure de boulanger déshydratée;14.3
+11046;Levure chimique ou poudre à lever;26.9
+11048;Noix de muscade;27.4
+11049;Paprika, poudre;18.8
+11050;Estragon, séché;42.8
+11051;Sauce tartare, préemballée;5.11
+11052;Clou de girofle;31.6
+11053;Laurier, feuille;48.6
+11054;Mayonnaise (70% MG min.), préemballée;3.41
+11055;Oignon au vinaigre;2.5
+11056;Quatre épices, poudre;50.5
+11058;Sel blanc alimentaire, iodé, non fluoré (marin, ignigène ou gemme);0
+11060;Herbes de Provence, séchées;23.1
+11061;Pavot, graine;13.7
+11062;Sarriette, séchée;23
+11063;Aneth, séché;42.2
+11064;Carvi, graine;11.9
+11065;Vanille, extrait alcoolique;2.41
+11066;Fenouil, graine;12.5
+11068;Romarin, frais;6.6
+11069;Sauge, fraîche;0.97
+11070;Thym, frais;10.5
+11073;Ketchup allégé en sucres, préemballé;13.8
+11074;Gingembre, racine fraîche;3.4
+11075;Cardamome, poudre;40.5
+11077;Fenugrec, graine;33.8
+11079;Mayonnaise à teneur réduite en matière grasse ou mayonnaise allégée, préemballée;8.82
+11080;Herbes aromatiques fraîches (aliment moyen);4.69
+11081;Epice (aliment moyen);37.8
+11082;Fleur de sel, non iodée, non fluorée;0
+11083;Sel marin gris, non iodé, non fluoré;0
+11084;Agar (algue), frais, cru;6.25
+11086;Spiruline (Spirulina sp.), séchée ou déshydratée;17.7
+11088;Poivre de Cayenne ou piment de Cayenne, poudre;29.4
+11089;Curcuma, poudre;44.4
+11090;Vinaigre de cidre;0.93
+11091;Vinaigre balsamique;18
+11092;Estragon, frais;4.1
+11093;Aneth, frais;3.9
+11094;Coriandre, fraiche;0.87
+11095;Ciboulette, séchée;38.1
+11096;Sel blanc alimentaire, iodé, fluoré à 25 mg /100 g (marin, ignigène ou gemme);0
+11097;Cornichon, aigre-doux;5
+11098;Vanille, extrait aqueux;14.4
+11100;Sauce barbecue, préemballée;30.3
+11101;Sauce béchamel, préemballée;6.2
+11102;Sauce béarnaise, préemballée;4.87
+11104;Sauce soja, préemballée;1.72
+11105;Sauce hollandaise, préemballée;3.2
+11107;Sauce tomate aux oignons, préemballée;7.69
+11108;Sauce vinaigrette à l'huile d'olive (50 à 75% d'huile), préemballée;3.03
+11109;Sauce vinaigrette allégée en matière grasse (25 à 50% d'huile), préemballée;2.39
+11110;Sauce vinaigrette (50 à 75% d'huile), préemballée;2.91
+11111;Sauce armoricaine, préemballée;3.95
+11112;Harissa (sauce au piment), préemballée;7.3
+11114;Sauce tomate à la viande ou sauce bolognaise, préemballée;7.27
+11115;Sauce au poivre vert, préemballée;5.3
+11120;Sauce bourguignonne, préemballée;7.85
+11121;Sauce madère, préemballée;3.6
+11122;Sauce à l'échalote à la crème, préemballée;11.9
+11128;Sauce carbonara, préemballée;4.7
+11129;Sauce chasseur, préemballée;4.66
+11132;Sauce au curry, chaude, préemballée;10.6
+11140;Sauce au beurre blanc, préemballée;3.4
+11143;Sauce béchamel au beurre, faite maison;8.97
+11157;Sauce moutarde, préemballée;4.7
+11158;Sauce au beurre, préemballée;5.2
+11159;Sauce à la crème;5.9
+11160;Sauce aux champignons, préemballée;6.3
+11161;Sauce à la crème aux épices;6.2
+11162;Sauce à la crème aux herbes;5.5
+11163;Sauce aigre douce, préemballée;37
+11164;Sauce au vin rouge, faite maison;7
+11166;Sauce au yaourt, faite maison;5.04
+11167;Sauce américaine, préemballée;9.99
+11168;Sauce aïoli, préemballée;5.44
+11169;Fond de veau pour sauces et cuisson, déshydraté;59.5
+11170;Sauce basquaise ou sauce aux poivrons, préemballée;7.41
+11171;Fond de volaille pour sauces et cuisson, déshydraté;63
+11172;Court-bouillon pour poissons, déshydraté;7
+11174;Bouillon de volaille, déshydraté;17
+11175;Gelée au madère, déshydratée;18
+11176;Gelée au madère;9.75
+11177;Sauce tomate aux champignons, préemballée;7.78
+11178;Sauce tomate aux olives, préemballée;7.5
+11179;Sauce pesto, préemballée;6.6
+11182;Sauce au poivre, chaude, préemballée;4.8
+11184;Sauce (aliment moyen);6.74
+11187;Sauce crudités ou sauce salade, préemballée;6.17
+11189;Sauce au fromage pour risotto ou pâtes, préemballée;4.24
+11191;Sauce au roquefort, préemballée;4.4
+11192;Sauce aux champignons et à la crème, préemballée;6.2
+11194;Sauce nuoc mâm ou sauce au poisson, préemballée;10.9
+11196;Sauce burger, préemballée;13.2
+11198;Sauce crudités ou sauce salade, allégée en matière grasse, préemballée;6.7
+11199;Sauce grand veneur, préemballée;8.45
+11202;Sauce indienne type tandoori ou tikka masala, préemballée;14.3
+11203;Sauce kebab, préemballée;6.93
+11205;Sauce rouille, préemballée;2.7
+11207;Sauce tomate aux petits légumes, préemballée;7.57
+11208;Sauce tomate au fromage, préemballée;8.09
+11210;Sauce pesto rosso, préemballée;8.58
+11212;Sauce au poivre, froide, préemballée;5.8
+11213;Sauce froide (aliment moyen);6.23
+11214;Préparation culinaire à base de soja, type "crème de soja";2.03
+11215;Caviar de tomates;6.8
+11216;Sauce soja sucrée, préemballée;39.5
+11217;Sauce pour nems à base de nuoc-mam dilué, préemballée;31.2
+11218;Sauce chaude (aliment moyen);7.65
+11219;Sauce végétale type bolognaise, aux protéines de soja, préemballée;5.05
+11220;Vinaigre de vin rouge;0
+11221;Extrait de levure, à tartiner;3.5
+11222;Ktipiti, tartinade de fromage frais aux poivrons rouges, préemballé;3.9
+11223;Sauce d'huître, préemballée;10.6
+11240;Sauce algérienne, préemballée;14
+11243;Sauce andalouse, préemballée;8.03
+11244;Sauce cocktail, préemballée;9.2
+11245;Sauce pommes frites, préemballée;10.3
+11246;Sauce samouraï, préemballée;5.09
+11247;Sauce au curry, froide, préemballée;8.49
+11248;Sauce Caesar, préemballée;7.04
+11299;Crème de pruneaux, préemballée;55
+11300;Sauce au chocolat, préemballée;62.3
+11301;Sauce teriyaki, préemballée;16
+11302;Sauce à l'oseille, préemballée;1.7
+11303;Fumet de poisson, prêt à consommer, préemballé;3.8
+11304;Fond de veau, préemballé;2.4
+11306;Ail, rôti/cuit au four;23.8
+11307;Ail, grillé/poêlé, sans matière grasse;22
+11507;Bicarbonate de soude;0
+11509;Édulcorant à l'aspartame, en poudre;3.7
+11510;Vermicelles multicolores;95.6
+12001;Camembert, sans précision sur le type de lait (pasteurisé ou cru);0
+12003;Fromage à pâte molle et croûte fleurie, non allégé en matière grasse (type camembert);0
+12004;Fromage à pâte molle et croûte fleurie, allégé en matière grasse (type camembert);1.07
+12006;Camembert au lait cru ou thermisé;0
+12007;Camembert au lait pasteurisé;1.29
+12008;Fromage à pâte molle et croûte fleurie, double crème environ 30% MG;0.64
+12010;Coulommiers;0
+12015;Fromage à pâte molle type carré ou brique, à croûte fleurie, non allégé en matière grasse;0
+12020;Brie, sans précision;0.68
+12021;Brie de Meaux;1.17
+12022;Brie de Melun;0
+12025;Carré de l'Est;0.83
+12028;Chaource;0.58
+12029;Maroilles, laitier;0
+12030;Maroilles, fermier;0
+12031;Neufchâtel;0
+12033;Fromage à pâte molle, triple crème, environ 38% MG;1.05
+12034;Fromage à pâte molle et croûte lavée (aliment moyen);0.42
+12035;Fromage à pâte molle et croûte lavée, allégé en matière grasse;1
+12036;Maroilles, sans précision;0
+12037;Livarot;0
+12038;Époisses;0
+12039;Munster;0.7
+12040;Langres;1.13
+12041;Fromage à pâte molle et croûte lavée, non allégé en matière grasse;0
+12042;Pont l'Évêque;0
+12045;Reblochon;0
+12049;Saint-Marcellin;0
+12050;Fromage à pâte molle et croûte mixte (lavée et fleurie) colorée;1
+12051;Mont d'or ou vacherin du Haut-Doubs (produit en France) ou vacherin-Mont d'Or (produit en Suisse);0.54
+12052;Saint-Félicien;0
+12053;Fromage pour tartiflette (pâte molle et croûte mixte);0.72
+12054;Spécialité fromagère non affinée en coque, enrichie en vitamines;3.5
+12059;Brocciu ou brucciu corse, fromage à base de lactosérum de brebis et/ou de chèvre non affiné;4
+12060;Fromage type feta, au lait de vache 100%;1.22
+12061;Fromage type feta, au lait de brebis 100%;0.83
+12063;Fromage type feta, au lait de vache 100%, à l'huile et aux aromates;0.16
+12064;Boulette d'Avesne;0
+12065;Bouchée apéritive de fromage au lait de vache non affiné, fourrée ou enrobée;2.92
+12066;Feta, au lait de brebis 70% minimum et lait de chèvre 30% maximum;0.45
+12067;Fromage type feta, au lait de vache 100%, à l'huile et aux aromates, égoutté;0.5
+12068;Fromage frais ou spécialité fromagère non affinée, nature, à tartiner, en barquette, non allégée en matière grasse;3.31
+12069;Fromage frais ou spécialité fromagère non affinée, nature, à tartiner, en barquette, allégée en matière grasse;5.12
+12070;Fromage frais ou spécialité fromagère non affinée, ail et fines herbes, à tartiner, non allégée en matière grasse;2.7
+12071;Brousse (fromage de brebis frais au lactosérum);4.81
+12072;Burrata;0.93
+12073;Fromage frais ou spécialité fromagère non affinée, olives, figues et noix, etc (autre que ail et fines herbes), à tartiner, non allégée en matière grasse;4.12
+12099;Emmental de Savoie ou emmenthal de Savoie;0
+12100;Fromage à pâte pressée cuite (aliment moyen);0.28
+12105;Beaufort;0.72
+12109;Cantal jeune;0
+12110;Comté;0
+12111;Fromage à effilocher ou à dérouler;2.68
+12112;Abondance;0
+12113;Gruyère IGP France;0.7
+12114;Gruyère, sans précision (origine France ou Suisse);0.78
+12115;Emmental ou emmenthal;0
+12116;Fromage à pâte pressée cuite type emmental ou emmenthal, allégé en matière grasse;1.18
+12118;Emmental ou emmenthal, râpé;0.58
+12119;Ossau-Iraty (fromage de brebis);1
+12120;Parmesan;1.14
+12121;Fontina;0.8
+12122;Pecorino (fromage de brebis);1
+12123;Grana Padano;1.17
+12300;Fromage fondu en tranchettes;5.34
+12302;Spécialité fromagère fondue aromatisée en cubes pour l’apéritif (cubes de fromage fondu au lait de vache);5.57
+12303;Fromage fondu en portion (triangle), non enrichi;8.52
+12304;Fromage fondu en portion (triangle), enrichi en vitamines;8.49
+12305;Fromage fondu, allégé en matière grasse;4.6
+12306;Fromage blanc fondu en portion (carré), non enrichi en vitamines;2.98
+12307;Fromage blanc fondu en portion (carré ou bâtonnet), enrichi en vitamines;3.39
+12311;Crème de camembert;4
+12325;Cancoillotte (spécialité fromagère fondue);0.48
+12342;Fromage frais ou spécialité fromagère non affinée, ail et fines herbes, à tartiner, allégée en matière grasse;4.5
+12355;Spécialité fromagère fondante au fromage blanc et aux noix;2.5
+12356;Snack pour enfants à base de fromage fondu et de gressins;24
+12500;Roquefort (fromage de brebis);0
+12519;Fourme de Montbrison;0
+12520;Fromage bleu au lait de vache, non allégé en matière grasse;0.68
+12521;Fromage bleu d'Auvergne;0
+12522;Fourme d'Ambert;0
+12523;Fromage bleu des Causses;0
+12524;Gorgonzola;0
+12526;Bleu de Gex ou fromage bleu du Haut-Jura ou bleu de Septmoncel;0
+12528;Fromage bleu au lait de vache, allegé en matière grasse;1
+12705;Fromage à pâte pressée non cuite type maasdam, allégé en matière grasse;0.8
+12716;Provolone;0
+12720;Fromage à pâte pressée non cuite, enrobé de cire, non allégé en matière grasse;0
+12721;Fromage à pâte pressée non cuite, enrobé de cire, allégé en matière grasse;0
+12722;Cantal entre-deux;0
+12724;Cantal;0
+12725;Salers;0
+12726;Cheddar;1.2
+12729;Edam;0
+12735;Mimolette jeune (moins de 6 mois d'affinage);0
+12736;Gouda;0
+12737;Mimolette demi-vieille (6 mois d'affinage minimum);0.75
+12738;Mimolette vieille (12 mois d'affinage minimum);0
+12740;Mimolette, sans précision;0
+12741;Fromage à pâte pressée non cuite type maasdam, non allégé en matière grasse;0
+12742;Mimolette extra-vieille (18 mois d'affinage minimum);1
+12743;Morbier;0
+12747;Fromage de brebis à pâte pressée non cuite des Pyrénées, type tomme ou tome;0.72
+12748;Saint-Nectaire, laitier;0.9
+12749;Raclette (fromage);0
+12751;Saint-Nectaire, fermier;1.2
+12752;Saint-Nectaire, sans précision;0.5
+12755;Saint-Paulin (fromage à pâte pressée non cuite demi-ferme);0
+12758;Tomme ou tome de vache;3.37
+12760;Tomme ou tome, allégée en matière grasse;0
+12761;Asiago;0
+12762;Fromage de brebis corse à pâte molle;0
+12763;Tome des Bauges;0
+12764;Tête de moine;0.5
+12765;Raclette (fromage) fumée;0.5
+12766;Raclette (fromage), au poivre;0.5
+12767;Gouda au cumin;0.6
+12768;Fromage type feta, au lait de brebis 100%, à l'huile et aux aromates, égoutté;0.1
+12771;Tomme ou tome de Savoie;0.97
+12773;Tomme ou tome des Pyrénées;0.7
+12775;Mélange de fromages râpés (ex : spécial gratins, spécial pâtes, spécial pizzas…);0.15
+12776;Raclette de Savoie (fromage);0
+12803;Fromage de chèvre lactique affiné, type palet, crottin ou bûchette;1.24
+12805;Fromage de chèvre frais, type palet, crottin ou bûchette;2.5
+12807;Sainte-Maure de Touraine (fromage de chèvre);1.12
+12810;Fromage de chèvre demi-sec;0
+12812;Fromage de chèvre bûche;0
+12813;Fromage de chèvre bûche, allégé en matière grasse;1
+12814;Fromage de chèvre à pâte molle non pressée non cuite et croûte naturelle;0.72
+12815;Fromage de chèvre sec;0
+12816;Fromage à pâte pressée demi-cuite;0
+12819;Fromage de chèvre à tartiner, nature;2.41
+12820;Fromage de chèvre à pâte molle et croûte fleurie (type camembert, cabécou);0
+12824;Fromage de brebis à pâte molle et croûte fleurie;0
+12828;Fromage de lactosérum de brebis;4.3
+12830;Chabichou (fromage de chèvre);1.5
+12831;Pélardon (fromage de chèvre);0
+12832;Crottin de chèvre, au lait cru;0
+12833;Crottin de chèvre, sans précision sur le type de lait - pasteurisé ou cru -;1
+12834;Crottin de Chavignol (fromage de chèvre);1.28
+12836;Picodon (fromage de chèvre);1
+12839;Pouligny Saint-Pierre (fromage de chèvre);1.38
+12842;Sainte-Maure (fromage de chèvre);0.91
+12845;Selles-sur-Cher (fromage de chèvre);1.17
+12846;Chevrot (fromage de chèvre);1.42
+12847;Rocamadour (fromage de chèvre);0.93
+12848;Valençay (fromage de chèvre);0.64
+12850;Fromage de chèvre à pâte pressée non cuite, type tomme ou tome ou gouda de chèvre;0.9
+12999;Fromage (aliment moyen);0.71
+13000;Abricot, dénoyauté, cru;9.01
+13001;Abricot, dénoyauté, sec;59.1
+13002;Ananas, chair sans peau, cru;11.7
+13004;Avocat, chair sans peau, sans noyau, cru;0
+13005;Banane, chair sans peau, crue;19.7
+13007;Cassis, cru;9.68
+13008;Ceriser, chair et peau, sans noyau, crue;13
+13009;Citron, chair sans peau, sans pépins, cru;1.56
+13010;Coing, cru;12.5
+13011;Datte, chair et peau, sans noyau, sèche;64.7
+13012;Figue, crue;13.5
+13013;Figue, sèche;55
+13014;Fraise, crue;6.03
+13015;Framboise, crue;5.83
+13016;Fruit de la passion ou maracudja, chair sans peau, avec pépins, cru;10.9
+13018;Grenade, chair sans peau, avec pépins, crue;14.3
+13019;Groseille, crue;7.06
+13020;Groseille à maquereau, crue;4.45
+13021;Kiwi, chair sans peau, avec pépins, cru;11
+13023;Litchi, chair sans peau, sans noyau, cru;16.1
+13024;Clémentine ou mandarine, chair sans peau, sans pépins, crue;9.17
+13025;Mangue, chair sans peau, sans noyau, crue;14.3
+13026;Melon cantaloup (par ex.: Charentais), chair sans peau, sans pépins, cru;14.8
+13027;Prune mirabelle, sans noyau, crue;18
+13028;Myrtille, crue;10.6
+13029;Mûre (de ronce), crue;6.53
+13033;Olive verte, en saumure, égouttée;0.61
+13034;Orange, chair sans peau, sans pépins, crue;8.03
+13035;Papaye, chair sans peau, crue;8.53
+13036;Pastèque, chair sans peau, sans pépins, crue;8.33
+13037;Poire, chair et peau, crue;12.3
+13038;Compote de pomme, préemballée;25.8
+13039;Pomme, chair et peau, crue;11.6
+13040;Pomelo (dit Pamplemousse), chair sans peau, sans pépins, cru;5.92
+13041;Prune Reine-Claude, sans noyau, crue;16.4
+13042;Pruneau, sans noyau, sec;55.4
+13043;Pêche, chair et peau, sans noyau, crue;7.55
+13044;Raisin blanc, à gros grain (type Italia ou Dattier), cru;16.6
+13045;Raisin noir, cru;15.6
+13046;Raisin sec;73.2
+13047;Rhubarbe, tige, crue;1.12
+13051;Mélange apéritif de fruits exotiques, sec;69.5
+13054;Carambole, chair et peau, crue;3.83
+13055;Cerise acérola, chair et peau, sans noyau, crue;6.59
+13056;Anone ou chérimole, chair sans peau, crue;15.4
+13061;Feijoa, chair sans peau, crue;8.2
+13063;Figue de Barbarie, chair et peau, avec pépins, crue;9.79
+13066;Kaki, chair et peau, cru;14.3
+13067;Citron vert ou lime, chair sans peau, sans pépins, cru;3.14
+13071;Mûre noire (du mûrier), crue;8.1
+13077;Ramboutan ou rambutan, chair sans peau, sans noyau, crue;20
+13080;Tamarin, fruit mûr, chair sans peau, avec pépins, cru;57.4
+13083;Goyave, chair sans peau, crue;9.02
+13085;Pomme Canada, chair sans peau, crue;11.6
+13086;Pomme Golden, chair sans peau, crue;11.7
+13089;Banane, chair sans peau, sèche;78.4
+13100;Prune, sans noyau, crue;9.92
+13101;Raisin Chasselas, cru;16.9
+13110;Griotte, crue;10.6
+13111;Pomme, sèche;55
+13113;Canneberge ou cranberry, crue;7.6
+13118;Pêche, chair et peau, sans noyau, sèche;65.4
+13121;Pomme Granny Smith, chair sans peau, crue;11.4
+13122;Pomme Granny Smith, chair et peau, crue;10.7
+13125;Citron, zeste, cru;5.4
+13126;Sureau, baie, crue;11.4
+13128;Chayote ou christophine ou chouchou, crue;2.8
+13129;Compote, tout type de fruits, allégée en sucres, préemballée, rayon frais;14.7
+13131;Olive noire, à l'huile (à la grecque);4.33
+13132;Myrtille, surgelée, crue;8.9
+13134;Salade de fruits, crue;18
+13136;Framboise, surgelée, crue;7
+13147;Olives vertes, fourrées ou farcies (anchois, poivrons, etc.);1.17
+13148;Nectarine ou brugnon, jaune, chair et peau, sans noyau, crue;11.3
+13149;Nectarine ou brugnon, blanche, chair et peau, sans noyau, crue;11.4
+13150;Mûre (de ronce), surgelée, crue;10.7
+13151;Compote de pomme, allégée en sucres, rayon ambiant;15.1
+13152;Dessert de fruits, tout type de fruits (en taux de sucres : compotes allégées en sucres < desserts de fruits < compotes), préemballé, rayon ambiant;20.6
+13153;Purée de fruits, tout type de fruits, type "compote sans sucres ajoutés", rayon ambiant;13.3
+13154;Spécialité de fruits, tout type de fruits, sucrée (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), préemballée, rayon ambiant;16.5
+13157;Petit pot fruit avec banane pour bébé;12.1
+13158;Petit pot fruit sans banane pour bébé;10.9
+13159;Boisson aux fruits pour bébé dès 4/6mois;8.57
+13160;Boisson à base de plantes pour bébé;5.8
+13161;Boisson infantile céréales lactées aux légumes pour dîner dès 4/6 mois;11.6
+13162;Boisson infantile céréales lactées aux fruits pour le goûter dès 4/6 mois;7.7
+13163;Boisson infantile céréales lactées pour le petit déjeuner dès 4/6 mois;12.1
+13164;Dessert infantile lacté type crème dessert;11.3
+13165;Dessert infantile lacté au riz ou à la semoule;11.7
+13166;Dessert infantile lacté, sucré, nature ou aux fruits;12.5
+13167;Céréales instantanées, poudre à reconstituer, dès 4/6 mois;88.3
+13168;Céréales instantanées, poudre à reconstituer, dès 6 mois;81.1
+13169;Boisson infantile céréales lactées pour le petit déjeuner dès 8/9 mois;11.6
+13170;Boisson infantile céréales lactées pour le petit déjeuner dès 12 mois;12.6
+13171;Boisson infantile lactées aux fruits pour le goûter dès 4/6 mois (sans céréales);10.4
+13172;Boisson infantile céréales lactées aux légumes pour diner dès 12 mois;23.6
+13173;Boisson infantile céréales lactées pour le petit déjeuner;12.7
+13174;Spécialité de fruits, tout type de fruits, sans sucres ajoutés (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), préemballée, rayon ambiant;12.7
+13175;Pomme, chair sans peau, rôtie/cuite au four;12.9
+13176;Pomme, chair sans peau, bouillie/cuite à l'eau;11.2
+13177;Chayote ou christophine ou chouchou, bouillie/cuite à l'eau;2.29
+13178;Canneberge ou cranberry, séchée, sucrée;76.4
+13179;Pomelo (dit Pamplemousse) jaune, chair sans peau, sans pépins, cru;7.31
+13180;Pomelo (dit Pamplemousse) rose, chair sans peau, sans pépins, cru;6.2
+13182;Boisson infantile céréales lactées (aliment moyen);12.6
+13183;Baie de goji, séchée;49
+13184;Olive (aliment moyen);0.65
+13185;Compote ou assimilé, tout type de fruits, sans précision sur la teneur en sucres (allégée en sucres ou non, sans sucres ajoutés…) ni sur le rayon (aliment moyen);19.1
+13186;Olive noire (aliment moyen);0.26
+13187;Purée de pommes, type "compote sans sucres ajoutés", rayon ambiant;11.6
+13188;Poire Conférence, chair sans peau, crue;11.4
+13189;Poire Williams, chair sans peau, crue;11.5
+13190;Pomme Chantecler, chair sans peau, crue;11.2
+13191;Pomme Gala, chair sans peau, crue;11.9
+13192;Pomme Pink lady, chair sans peau, crue;12.8
+13193;Pêche blanche, chair et peau, sans noyau, crue;9.48
+13194;Pêche blanche, chair sans peau, sans noyau, crue;9.63
+13195;Pêche jaune, chair sans peau, sans noyau, crue;9.8
+13199;Compote, tout type de fruits autres que pomme seule, allégée en sucres, préemballée, rayon ambiant;15.4
+13200;Mangue José, chair sans peau, sans noyau, crue, prélevée à La Réunion (Mangifera indica L.);19.3
+13201;Ananas Victoria ou Queen Victoria, chair sans peau, crue, prélevé à La Réunion;15.1
+13202;Papaye Colombo (fruit mûr), chair sans peau, sans pépins, crue, prélevée à La Réunion (Carica papaya L.);7.88
+13203;Rhubarbe, tige, cuite;1.35
+13204;Compote de pêche, préemballée;24.9
+13205;Compote d'abricot, préemballée;24.1
+13206;Compote de rhubarbe, préemballée;25.8
+13207;Dessert de fruits, tout type de fruits (en taux de sucres : compotes allégées en sucres < desserts de fruits < compotes), préemballé, rayon frais;17.7
+13208;Spécialité de fruits divers, sucrée (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), préemballée, rayon frais;18.2
+13209;Spécialité de fruits, tout type de fruits, sans sucres ajoutés (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), préemballée, rayon frais;12.2
+13210;Purée de fruits, tout type de fruits, type "compote sans sucres ajoutés", préemballée, rayon frais;12.7
+13211;Compote, autres fruits, préemballée;23.9
+13212;Compote de pomme, sans précision sur la teneur en sucres ni sur le rayon (aliment moyen);22.4
+13213;Dessert de fruits, tout type de fruits (en taux de sucres : compotes allégées en sucres < desserts de fruits < compotes), préemballé, sans précision sur le rayon (aliment moyen);19.4
+13214;Purée de fruits, tout type de fruits, type "compote sans sucres ajoutés", sans précision sur le rayon (aliment moyen);13.3
+13215;Spécialité de fruits, tout type de fruits, (mélange chairs et/ou purées de fruits, mais toujours avec autre ingrédient), sans précision sur la teneur en sucres ni sur le rayon (aliment moyen);16.5
+13395;Raisin cru (aliment moyen);16.3
+13396;Pomme, chair sans peau, crue (aliment moyen);11.9
+13397;Poire, chair, crue (aliment moyen);11.4
+13398;Pêche, chair sans peau, sans noyau, crue (aliment moyen);9.74
+13399;Nectarine ou brugnon, chair et peau, sans noyau, crue (aliment moyen);11.3
+13400;Abricot pays, chair et peau, sans noyau, au sirop, appertisé, non égoutté, prélevé à la Martinique;13.3
+13401;Abricot pays, chair et peau, sans noyau, cru, prélevé à la Martinique;10.8
+13406;Chips d'abricot pays, prélevé à la Martinique;68.7
+13416;Jus de mandarine commune, pur jus filtré pasteurisé, prélevée à la Martinique;9.4
+13417;Jus de mandarine commune, pur jus filtré, prélevée à la Martinique;8.63
+13418;Jus de mandarine macaque, pur jus filtré, prélevée à la Martinique;10.8
+13421;Jus de prune de cythère verte "géante" (variété locale), fruit mûr, pur jus filtré, prélevée à la Martinique;7.13
+13422;Jus de prune de cythère verte "géante" (variété locale), fruit vert, pur jus filtré, prélevée à la Martinique;6.55
+13423;Jus de prune de cythère verte "naine" (variété hybride), fruit mûr, pur jus filtré, prélevée à la Martinique;9.97
+13424;Jus de prune de cythère verte "naine" (variété hybride), fruit vert, pur jus filtré, prélevée à la Martinique;6.34
+13425;Mandarine commune, chair sans peau, sans pépins, au sirop, appertisée, non égouttée, prélevée à la Martinique;17.4
+13426;Mango bassignac, chair sans peau, sans noyau, cru, prélevé à la Martinique;18.5
+13427;Mangue moussache, chair sans peau, sans noyau, crue, prélevé à la Martinique;20.9
+13428;Mangue julie, chair sans peau, sans noyau, crue, prélevée à la Martinique;18.3
+13429;Mangue verte, chair sans peau, sans noyau, crue, prélevée à la Martinique;12.2
+13499;Fruit du jacquier ou jacque, chair sans peau, cru;20.6
+13523;Datte du désert, chair et peau, sans noyau, crue;31.3
+13529;Dourian ou durian, chair sans peau, sans noyau, cru;23.3
+13547;Kaki de brousse, fruit, cru;17.1
+13549;Kumquat, chair et peau, sans pépin, cru;9.6
+13552;Longan, chair sans peau, sans noyau, cru;14
+13564;Nèfle du Japon, chair et peau, sans noyau, crue;9.9
+13583;Prune violette, sans noyau, crue;9.6
+13614;Pamplemousse chinois, chair sans peau, sans pépins, cru;7.14
+13620;Pomme Golden, chair et peau, crue;12.8
+13621;Raisin noir Muscat, cru;20
+13623;Abricot, dénoyauté, sec, moelleux (réhydraté à 35-45%);51.1
+13704;Abricot au sirop (sans précision sur léger ou classique), appertisé, égoutté (aliment moyen);15.5
+13705;Macédoine ou cocktail ou salade de fruits, au sirop (sans précision sur léger ou classique), appertisé, égouttée (aliment moyen);15.2
+13706;Macédoine ou cocktail ou salade de fruits, au sirop, appertisé, égoutté;16.8
+13707;Macédoine ou cocktail ou salade de fruits, au sirop, appertisé, non égoutté;17.8
+13708;Macédoine ou cocktail ou salade de fruits, au sirop léger, appertisé, égoutté;13.7
+13709;Macédoine ou cocktail ou salade de fruits, au sirop léger, appertisé, non égoutté;14
+13712;Abricot au sirop léger, appertisé, égoutté;13.5
+13713;Abricot au sirop léger, appertisé, non égoutté;14
+13714;Abricot au sirop, appertisé, égoutté;16
+13715;Abricot au sirop, appertisé, non égoutté;16.3
+13716;Ananas au jus d'ananas, appertisé, égoutté;12.9
+13717;Ananas au jus d'ananas, appertisé, non égoutté;12.9
+13718;Ananas au sirop léger, appertisé, égoutté;15.3
+13719;Ananas au sirop léger, appertisé, non égoutté;15.6
+13724;Litchi, chair sans peau, sans noyau, au sirop léger, appertisé, égoutté;14.3
+13730;Pêche, sans noyau, au sirop léger, appertisée, égouttée;13.5
+13731;Pêche, sans noyau, au sirop léger, appertisée, non égouttée;14
+13734;Poire au sirop léger, appertisée, égouttée;13.9
+13735;Poire au sirop léger, appertisée, non égouttée;14.5
+13742;Melon miel ou melon honeydew, chair sans peau, sans pépins, cru;4.3
+13996;Fruit séché (aliment moyen);61.3
+13997;Fruits rouges, crus (framboises, fraises, groseilles, cassis);7
+13998;Coulis de fruits rouges (framboises, fraises, groseilles, cassis);27.7
+13999;Fruit cru (aliment moyen);12.1
+14000;Chevreuil, viande rôtie/cuite au four;0
+14002;Sanglier, viande crue;0
+14003;Sanglier, viande rôtie/cuite au four;0
+14004;Lièvre, viande crue;0
+14005;Chevreuil, viande crue;0
+14006;Cerf, viande crue;0
+14007;Cerf, viande rôtie/cuite au four;0
+14008;Gibier à poil, cuit (aliment moyen);0
+15000;Amande, avec peau, sans sel ajouté;9.51
+15001;Cacahuète, sans sel ajouté;14.8
+15002;Cacahuète, grillée, salée;14.2
+15004;Noisette, sans sel ajouté;7.16
+15005;Noix, cerneau, séchée;6.88
+15006;Noix de coco, chair, fraîche;4.69
+15007;Noix de coco, chair, sèche;7.81
+15008;Noix du Brésil ou noix d'Amazonie, sans sel ajouté;4.23
+15009;Pistache, grillée, salée;15.9
+15010;Sésame, graine;12.8
+15011;Tournesol, graine;10.1
+15013;Crème de marron ou confiture de châtaigne, préemballée;65.9
+15014;Noix de coco, amande immature, fraîche;6.22
+15015;Purée de marrons, appertisée;22.8
+15017;Mélange apéritif de graines salées et fruits séchés;23.7
+15018;Mélange apéritif de graines salées et raisins secs;27.1
+15019;Noix de cajou, grillée, salée;26.7
+15020;Châtaigne, bouillie/cuite à l'eau;23
+15021;Châtaigne, grillée;41.1
+15024;Châtaigne, crue;36.8
+15025;Pignon de pin;2.93
+15026;Noix de pécan, sans sel ajouté;4.25
+15027;Noix de macadamia, sans sel ajouté;5.22
+15029;Graine germée de luzerne, crue;0.81
+15032;Luzerne, graine;39.3
+15033;Noisette grillée, sans sel ajouté;8.81
+15034;Lin, graine;6.49
+15035;Sésame, graine décortiquée;10.3
+15037;Cacahuète, grillée à sec, salée;17.9
+15038;Sésame, grillé, graine décortiquée;9.14
+15039;Châtaigne ou marron, appertisé;28.8
+15041;Amande, émondée, sans sel ajouté;8.76
+15042;Amande, grillée, salée;12.2
+15043;Noix de macadamia, grillée, salée;9.95
+15044;Pistache, grillée, sans sel ajouté;14.9
+15045;Tournesol, graine, grillé, salé;12.7
+15046;Noix de pécan, salées;5
+15047;Chia, graine, séchée;7.72
+15048;Mélange apéritif de graines et fruits séchés, sans sel ajouté;51
+15049;Mélange apéritif de graines et raisins secs, sans sel ajouté;31.8
+15050;Noisette grillée, salée;7.67
+15052;Lin, brun, graine;3.56
+15053;Cacahuète, grillée, sans sel ajouté;14.4
+15054;Noix de cajou, grillée, sans sel ajouté;21.3
+15055;Noix de cajou, grillée à sec, sans sel ajouté;23.5
+15057;Cacahuète, grillée, aromatisée;14.6
+15058;Cacahuète caramélisée ou chouchou;51.4
+15059;Mélange apéritif de graines grillées, salées;9.69
+15062;Amande, grillée, salée, goût fumé;9.01
+15063;Chanvre ou chènevis, graine décortiquée;5.38
+15064;Courge, graine, séchée;5.39
+15065;Fruits à coques et cacahuète, salé (aliment moyen);17.6
+15066;Fruits à coques et cacahuète, sans sel ajouté (aliment moyen);10.5
+15201;Pâte d'amande, préemballée;70.3
+15202;Beurre de cacahuète ou pâte d'arachide;17.3
+15203;Tahin ou purée de sésame;13.8
+16030;Huile ou beurre de cacao;0
+16040;Huile ou graisse de coco, sans précision;0.41
+16050;Huile ou graisse de coco, vierge;0
+16060;Huile ou graisse de coco (coprah), raffinée;0
+16080;Matière grasse ou graisse végétale solide (type margarine) pour friture ou graisse à frire;0
+16110;Huile ou beurre de karité;0
+16128;Huile pour friture, sans précision;0
+16150;Huile de palme, raffinée;0
+16200;Huile ou graisse de palmiste, sans précision;0
+16400;Beurre à 80% MG minimum, doux;0.71
+16401;Huile de beurre ou beurre concentré;0
+16402;Beurre à 80% MG, demi-sel;0.5
+16403;Beurre à 80% MG, salé;0.68
+16404;Beurre à 80% MG minimum, doux, tendre;0.5
+16410;Beurre à 60-62% MG, à teneur réduite en matière grasse, doux;0.7
+16411;Beurre à 60-62% MG, à teneur réduite en matière grasse, demi-sel;0.5
+16412;Beurre ou assimilé allégé (léger ou à teneur réduite en matière grasse), doux (aliment moyen);3.7
+16413;Beurre sans précision sur la teneur en matière grasse (allégé ou non), demi-sel (aliment moyen);0.53
+16414;Beurre ou assimilé sans précision sur la teneur en matière grasse, doux (aliment moyen);0.88
+16415;Beurre à 39-41% MG, léger, doux;3.6
+16416;Beurre à 39-41% MG, léger, demi-sel;4
+16520;Saindoux;0
+16530;Lard gras, cru;0
+16540;Graisse de poulet;0
+16550;Graisse de canard;0
+16560;Graisse d'oie;0
+16570;Graisse de dinde;0
+16588;Matière grasse tartinable à teneur en MG <= 41%, doux, aux stérols végétaux;1.3
+16589;Matière grasse tartinable à teneur en MG > 62%, doux, riche en oméga 3;0.00005
+16590;Matière grasse tartinable à teneur en MG > 62%, doux, standard;0.089
+16591;Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, standard;0.14
+16592;Matière grasse tartinable à teneur en MG <= 41%, doux, standard;2.94
+16594;Matière grasse tartinable à teneur en MG > 41% et <= 62%, demi-sel, standard;0.34
+16595;Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, aux stérols végétaux;0
+16596;Matière grasse tartinable à teneur en MG > 41% et <= 62%, doux, riche en oméga 3;0.12
+16597;Matière grasse tartinable à teneur en MG > 41% et <= 62%, demi-sel, riche en oméga 3;0.0001
+16598;Matière grasse tartinable à teneur en MG <= 41%, demi-sel, aux stérols végétaux;1.4
+16599;Matière grasse tartinable à teneur en MG <= 41%, doux, riche en oméga 3;0.4
+16600;Matière grasse tartinable à teneur en MG <= 41%, demi-sel, standard;2.8
+16601;Matière grasse tartinable, sans précision sur la teneur en matière grasse, doux, standard (aliment moyen);0.43
+16602;Matière grasse tartinable, sans précision sur la teneur en matière grasse, demi-sel, standard (aliment moyen);0.66
+16603;Matière grasse tartinable, sans précision sur la teneur en matière grasse, doux, riche en oméga 3 (aliment moyen);0.13
+16713;Matière grasse laitière à 15-25% MG, légère, "à tartiner", doux, enrichie en vitamine(s);6.2
+17001;Huile végétale (aliment moyen);0.032
+17020;Huile de noyaux d'abricot;0
+17030;Huile d'amande;0
+17040;Huile d'arachide;0
+17100;Huile d'avocat;0
+17110;Huile de germe de blé;0
+17130;Huile de colza;0
+17170;Huile de coton;0
+17180;Huile de lin;0.018
+17190;Huile de maïs;0
+17210;Huile de noisette;0
+17220;Huile de noix;0
+17270;Huile d'olive vierge extra;0
+17325;Huile de pavot;0
+17350;Huile de pépins de raisin;0
+17390;Huile de son de riz;0
+17400;Huile de sésame;0
+17420;Huile de soja;0
+17440;Huile de tournesol;0
+17630;Huile de foie de morue;0
+17640;Huile de sardine;0
+17645;Huile de saumon;0
+17650;Huile de hareng;0
+17700;Huile combinée (mélange d'huiles);0.49
+17701;Huile combinée, mélange d'huile d'olive et de graines;0
+17800;Huile de cameline;0
+17900;Huile d'argan ou d'argane;0
+18001;Boisson gazeuse aromatisée, sans fruit, sans sucres ajoutés, avec édulcorants;0.063
+18003;Café, moulu;20.3
+18004;Café, non instantané, sans sucres ajoutés, prêt à boire;1.35
+18005;Café, poudre soluble;41.9
+18007;Cocktail ou boisson apéritive sans alcool à base de jus de fruits sans sirop;10.7
+18009;Eau minérale, embouteillée, faiblement minéralisée (aliment moyen);0.00091
+18010;Limonade, sucrée;8.24
+18011;Eau de coco;3.33
+18012;Boisson à l'eau minérale ou de source, aromatisée, sucrée;4.05
+18013;Tonic ou bitter, sans sucres ajoutés, avec édulcorants;0.058
+18014;Tonic ou bitter, sucré, avec édulcorants;5.54
+18015;Boisson au thé, aromatisée, sucrée, avec édulcorants;4.25
+18016;Limonade, sucrée, avec édulcorants;2
+18017;Sirop à diluer, sucré;62.5
+18018;Cola, sucré;10
+18019;Boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sucrée;11.3
+18020;Thé infusé, sans sucres ajoutés;0
+18021;Boisson plate aux fruits (teneur en fruits < 10%), sans sucres ajoutés, avec édulcorants;0.96
+18022;Tisane infusée ou infusion, sans sucres ajoutés;0.2
+18023;Boisson plate aux fruits (teneur en fruits < 10%), sucrée;6.39
+18024;Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sucrée, avec édulcorants;5.83
+18025;Kombucha, préemballé;1.45
+18026;Boisson gazeuse aromatisée, sans fruit, sucrée;8.28
+18028;Boisson à l'eau minérale ou de source, aromatisée, sans sucres ajoutés, sans édulcorants;0.026
+18029;Boisson rafraîchissante sans alcool (aliment moyen);6.86
+18030;Boisson à l'eau minérale ou de source, aromatisée, sans sucres ajoutés, avec édulcorants;0.0001
+18033;Boisson gazeuse aux fruits (teneur en fruits < 10%), sucrée, avec édulcorants;6.79
+18034;Boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sucrée, avec édulcorants;6.92
+18035;Limonade, sans sucres ajoutés, avec édulcorants;0.12
+18037;Cola, sucré, avec édulcorants;6.07
+18039;Diabolo (limonade et sirop), sucré;8.43
+18041;Lait de coco;4.29
+18044;Eau minérale (aliment moyen);0.0061
+18045;Eau minérale, embouteilée, plate (aliment moyen);0.0062
+18046;Eau minérale, embouteilée, gazeuse (aliment moyen);0.0046
+18048;Boisson gazeuse aux fruits (teneur en jus non spécifiée), sucrée (aliment moyen);10.9
+18049;Boisson gazeuse aux fruits (teneur en fruits < 10%), sucrée;8.36
+18050;Boisson gazeuse aux fruits (teneur en fruits < 10%), à teneur réduite en sucres;7.15
+18051;Boisson gazeuse aux fruits (teneur en fruits >= 10% et < 50%), sans sucres ajoutés, avec édulcorants;0.91
+18057;Boisson préparée à partir de boisson concentrée à diluer type menthe, fraise, etc, sans sucres ajoutés, avec édulcorants, type "sirop 0%", diluée dans l'eau;1.5
+18058;Boisson préparée à partir de sirop à diluer type menthe, fraise, etc, sucré, dilué dans l'eau;7.7
+18059;Boisson concentrée à diluer, sans sucres ajoutés, avec édulcorants, type "sirop 0%";3.79
+18060;Cola, sans sucres ajoutés, avec édulcorants;0.25
+18062;Boisson au thé, aromatisée, sans précision sur la teneur en sucres et édulcorants (aliment moyen);5.26
+18063;Cola, sans précision sur la teneur en sucres et édulcorants (aliment moyen);6.88
+18064;Boisson au thé, aromatisée, à teneur réduite en sucres;3.75
+18065;Boisson au thé, aromatisée, sans sucres ajoutés, avec édulcorants;0.22
+18066;Eau du robinet;0
+18067;Cola, sucré, sans caféine;10.2
+18068;Cola, sans sucres ajoutés, avec édulcorants, sans caféine;0.13
+18069;Café, décaféiné, poudre soluble;76
+18070;Café décaféiné, non instantané, sans sucres ajoutés, prêt à boire;0.6
+18071;Café expresso, non instantané, sans sucres ajoutés, prêt à boire;1.16
+18072;Café décaféiné, instantané, sans sucres ajoutés, prêt à boire;0.4
+18073;Café, instantané, sans sucres ajoutés, prêt à boire;0.3
+18075;Boisson au thé, aromatisée, sucrée;5.78
+18076;Thé, feuille;6.3
+18078;Boisson gazeuse aromatisée, sans fruit, sucrée, avec édulcorants;5.58
+18100;Cacao, sans sucres ajoutés, poudre soluble;11.6
+18101;Poudre cacaotée ou au chocolat pour boisson, sucrée;75.6
+18102;Poudre maltée, cacaotée ou au chocolat pour boisson, sucrée, enrichie en vitamines et minéraux;79.4
+18104;Chocolat chaud, boisson instantanée, sucrée, prête à boire (reconstituée avec du lait demi-écrémé);9.5
+18106;Chocolat chaud, boisson instantanée, sucrée, enrichie en vitamines, prête à boire (reconstituée avec du lait demi-écrémé);9.91
+18107;Boisson à l'amande, nature, sans sucres ajoutés, non enrichie, préemballée;0.68
+18110;Boisson à l'amande, sucrée, enrichie en calcium, préemballée;3.96
+18111;Boisson à l'amande, préemballée (aliment moyen);0.68
+18112;Boisson végétale, préemballée (aliment moyen);2.38
+18113;Boisson au soja, préemballée (aliment moyen);2.93
+18150;Chicorée et café, poudre soluble;66.9
+18151;Café au lait, café crème ou cappuccino, instantané ou non, sans sucres ajoutés, prêt à boire;2.31
+18152;Chicorée, poudre soluble;57.2
+18153;Chicorée et café, instantané, sans sucres ajoutés, prête à boire (reconstituée avec du lait demi-écrémé);5.9
+18154;Thé noir, infusé, sans sucres ajoutés;0.3
+18155;Thé vert, infusé, sans sucres ajoutés;1.09
+18160;Café au lait ou cappuccino, poudre soluble;70.1
+18161;Chicorée, instantanée, sans sucres ajoutés, prête à boire (reconstituée avec du lait demi-écrémé);7.1
+18162;Chicorée et café, instantané, sans sucres ajoutés, prête à boire (reconstituée avec de l'eau);6.06
+18163;Café au lait ou cappuccino au chocolat, poudre soluble;63
+18167;Poudre cacaotée ou au chocolat pour boisson, sucrée, enrichie en vitamines et minéraux;79.3
+18168;Poudre cacaotée ou au chocolat pour boisson, sucrée, enrichie en vitamines;85
+18220;Spécialité à diluer au citron pour boissons ou usages culinaires, sans sucres ajoutés;1.01
+18294;Boisson plate aux fruits (teneur en fruits < 10%), sucrée, rayon frais, enrichie en vitamine(s);8.42
+18295;Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sucrée, enrichie en vitamine(s);9.49
+18296;Boisson aux fruits avec de la purée de fruits type smoothie (teneur en fruits >=50%), enrichie en vitamine(s);11.5
+18297;Boisson plate aux fruits (teneur en fruits >= 50%), rayon ambiant, enrichie en vitamine(s);10.9
+18298;Boisson plate aux fruits (teneur en fruits >= 50%), rayon ambiant;10
+18299;Citronnade, boisson plate au citron (teneur en fruits >= 10% et < 50%), sucrée;5.77
+18300;Boisson aux fruits avec de la purée de fruits type smoothie (teneur en fruits >= 50%), sans sucres ajoutés, rayon frais;12.1
+18304;Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), à teneur réduite en sucres;4.71
+18305;Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sans sucres ajoutés;3.18
+18306;Boisson à l'aloe vera, sucrée;8.11
+18309;Boisson plate aux fruits (teneur en fruits non spécifiée), sucrée;11.2
+18315;Boisson plate au(x) fruits et au(x) légume(s);10
+18316;Kéfir d'eau et de fruits, préemballé;0.9
+18324;Boisson énergisante, sans précision sur la teneur en sucres et édulcorants (aliment moyen);8.77
+18325;Boisson plate aux fruits (teneur en fruits non spécifiée), sans précision sur la teneur en sucres et édulcorants ni sur l'enrichissement (aliment moyen);9.38
+18326;Boisson à l'eau minérale ou de source, aromatisée, sans précision sur la teneur en sucres et édulcorants (aliment moyen);0.47
+18327;Limonade, sans précision sur la teneur en sucres et édulcorants (aliment moyen);7.09
+18328;Boisson préparée à partir de sirop ou de boisson concentrée à diluer type menthe, fraise, etc, diluée dans l'eau, sans précision sur la teneur en sucres et édulcorants (aliment moyen);7.21
+18329;Boisson gazeuse aromatisée, sans fruit, sans précision sur la teneur en sucres et édulcorants (aliment moyen);6.87
+18339;Boisson plate aux fruits (teneur en fruits >= 10% et < 50%), sucrée;9.92
+18340;Boisson gazeuse aux fruits (teneur en fruits < 10%), sans sucres ajoutés, avec édulcorants;0.45
+18341;Boisson gazeuse à la pomme (teneur en fruits >= 50%), sans sucres ajoutés;7.5
+18343;Boisson au(x) fruit(s) et au lait;10.7
+18344;Tonic ou bitter, sucré;8.27
+18345;Boisson gazeuse aux fruits (teneur en fruits < 10%), sans sucres ajoutés, sans édulcorants;4.17
+18347;Boisson à la sève de bouleau;0.7
+18348;Boisson pour le sport, sucrée;5.41
+18349;Boisson pour le sport, sucrée, avec édulcorants;4.82
+18352;Boisson énergisante, sucrée;10.2
+18353;Boisson énergisante, sans sucres ajoutés, avec édulcorants, enrichie en vitamines;2.06
+18354;Boisson énergisante, sucrée, avec édulcorants;6.86
+18356;Tonic ou bitter, sans précision sur la teneur en sucres et édulcorants (aliment moyen);7.21
+18430;Eau de source gazeuse ou plate;0
+18899;Boisson à l'avoine, nature, sans sucres ajoutés, non enrichie, préemballée;7.78
+18900;Boisson au soja, nature, non enrichie, préemballée;1.87
+18901;Boisson au soja, nature, enrichie en calcium, préemballée;2.18
+18902;Boisson au soja, aromatisée, sucrée, non enrichie, préemballée;7.54
+18903;Boisson au soja, aromatisée, sucrée, enrichie en calcium, préemballée;2.89
+18904;Boisson au riz, nature, préemballée;10.8
+18906;Boisson à la châtaigne, nature, préemballée;13.5
+18907;Boisson à la noix de coco, nature, préemballée;2.75
+19000;Lait de grand mélange, en vrac;4.65
+19012;Lait de croissance infantile, liquide (aliment lacté destiné aux enfants en bas âge);7.77
+19013;Lait 1er âge, prêt à consommer (préparation pour nourrissons);8.04
+19014;Lait 2e âge, prêt à consommer (préparation de suite);8.23
+19015;Lait infantile pour prématurés, prêt à consommer;48.5
+19016;Lait entier (aliment moyen);4.78
+19021;Lait en poudre, entier;42
+19023;Lait entier, UHT;4.77
+19024;Lait entier, pasteurisé;4.8
+19026;Lait concentré sans sucres ajoutés, entier;9.91
+19027;Lait concentré sucré, entier;56.5
+19033;Lait demi-écrémé (aliment moyen);4.97
+19037;Lait demi-écrémé, UHT, enrichi en vitamine D;4.8
+19038;Lait à 1,2% MG, UHT, enrichi en vitamines;4.79
+19039;Lait, sans précision sur la teneur en matière grasse, UHT (aliment moyen);4.97
+19041;Lait demi-écrémé, UHT;5
+19042;Lait demi-écrémé, pasteurisé;4.9
+19044;Lait en poudre, demi-écrémé;43.4
+19050;Lait écrémé, UHT;5.01
+19051;Lait écrémé, pasteurisé;4.7
+19054;Lait en poudre, écrémé;54
+19060;Lait demi-écrémé (ou à teneur en matière grasse légèrement inférieure), UHT, à teneur réduite en lactose;4.69
+19114;Boisson lactée aromatisée à la vanille, sucrée, au lait partiellement écrémé, enrichie en vitamine D;11
+19116;Boisson lactée aromatisée au café, sucrée, au lait partiellement écrémé, enrichie en vitamine(s) et/ou minéraux;8.9
+19117;Boisson lactée aromatisée au café, sucrée, au lait partiellement écrémé, non enrichie;8.84
+19118;Boisson lactée aromatisée au chocolat, sucrée, au lait partiellement écrémé, non enrichie;11
+19119;Boisson lactée aromatisée au chocolat, sucrée, au lait partiellement écrémé, enrichie en vitamine(s) et/ou minéraux;10.8
+19120;Boisson lactée aromatisée (sans précision sur l'arôme), sucrée, au lait partiellement écrémé, enrichie et/ou restaurée en vitamine(s) et/ou minéraux (aliment moyen);10.7
+19127;Boisson lactée aromatisée à la fraise, sucrée, au lait partiellement écrémé, enrichie en vitamine D;10.7
+19200;Lait de chèvre, entier, UHT;4.2
+19201;Lait de chèvre, demi-écrémé, UHT;4.13
+19202;Lait de chèvre, entier, cru;4.01
+19225;Lait de jument, entier;6.22
+19250;Lait de brebis, entier;4.5
+19270;Lait de bufflesse, entier;5.1
+19402;Crème ou spécialité à base de crème légère, sans précision sur la teneur en matière grasse (aliment moyen);2.86
+19403;Crème ou spécialité à base de crème légère, sans précision sur la teneur en matière grasse, fluide (aliment moyen);3.97
+19404;Crème ou spécialité à base de crème légère, sans précision sur la teneur en matière grasse, épaisse ou semi-épaisse (aliment moyen);4.53
+19410;Crème 30% MG, épaisse, rayon frais;1.38
+19411;Crème d'Isigny, >= 35% MG;3
+19415;Crème 30% MG, semi-épaisse, UHT;1.94
+19417;Crème 30% MG, fluide, UHT;3.69
+19420;Crème chantilly, sous pression, UHT;10.6
+19430;Crème 12 à 25% MG, légère, semi-épaisse, UHT;4.34
+19431;Crème 12 à 25% MG, légère, épaisse, rayon frais;4.55
+19432;Spécialité à base de crème légère 4-5% MG, fluide ou épaisse;4.5
+19433;Spécialité à base de crème légère 4% MG environ, fluide ou épaisse;5.28
+19434;Spécialité culinaire à base de crème et d'aromates 19% MG, à cuisiner;3
+19435;Spécialité culinaire à base de crème légère et d'aromates 12% MG, à cuisiner;2
+19436;Crème 12 à 20% MG, légère, fluide, rayon frais;4.3
+19437;Fromage de chèvre pané à dorer, préemballé;15
+19500;Lait fermenté à boire, aromatisé, avec édulcorants, allégé en sucres, 0% MG, au L Casei;3.64
+19501;Fromage blanc, nature ou aux fruits (aliment moyen);6.34
+19508;Lait fermenté ou yaourt à boire, aromatisé, sucré;10.7
+19516;Lait fermenté à boire, aromatisé, sucré, au L Casei;10.8
+19534;Lait fermenté ou yaourt à boire, aromatisé, sucré, enrichi en vitamine D;12.3
+19535;Lait fermenté ou yaourt à boire, aux fruits, sucré;11.9
+19536;Lait fermenté ou yaourt à boire, aux fruits, sucré, enrichi en vitamine D;12.4
+19538;Lait fermenté à boire, nature, sucré, au L Casei;10.8
+19539;Lait fermenté type yaourt au bifidus, aromatisé, sucré;10.8
+19541;Lait fermenté type yaourt au bifidus, aux fruits, 0% MG, avec édulcorants;6.71
+19542;Lait fermenté type yaourt au bifidus, aux fruits, sucré;10.8
+19543;Lait fermenté type yaourt aux esters de stérol, aux fruits, 0% MG, avec édulcorants;6.6
+19544;Lait fermenté type yaourt au bifidus, nature, 0% MG;5.75
+19546;Lait fermenté type yaourt au bifidus, nature;10.8
+19550;Yaourt à la grecque nature, au lait de brebis;4.28
+19551;Lait fermenté à boire, aromatisé, sucré, enrichi en vitamine D, au L Casei;12.1
+19552;Yaourt à la grecque sur lit de fruits, sucré;14.4
+19553;Yaourt au lait de brebis, aromatisé, sucré;9.16
+19554;Yaourt au lait de brebis, nature, 3% MG environ;3.48
+19555;Yaourt au lait de brebis, sur lit de fruits, sucré;15.2
+19556;Yaourt au lait de chèvre, nature;2.53
+19557;Yaourt ou lait fermenté, sur lit de fruits, sucré;14
+19559;Yaourt ou lait fermenté, aromatisé, 0% MG, avec édulcorants;7.73
+19572;Fromage frais type petit suisse, aromatisé chocolat, sucré;22.5
+19574;Yaourt ou lait fermenté, aromatisé, 0% MG, avec édulcorants, enrichi en vitamine D;7.75
+19575;Yaourt ou lait fermenté, aromatisé, sucré;12.7
+19577;Yaourt ou lait fermenté, aromatisé, à la crème, sucré;13
+19578;Yaourt ou lait fermenté, aromatisé, sucré, enrichi en vitamine D;11.7
+19579;Yaourt ou lait fermenté, aux céréales;16
+19580;Yaourt ou lait fermenté, aux copeaux de chocolat, à la crème, sucré;14.9
+19581;Yaourt ou lait fermenté, aux fruits, 0% MG, avec édulcorants;5.66
+19582;Yaourt ou lait fermenté, aux fruits, 0% MG, avec édulcorants, enrichi en vitamine D;6
+19584;Mascarpone;3.1
+19585;Ricotta;4.09
+19587;Yaourt ou lait fermenté, aux fruits, sucré;12.6
+19589;Yaourt ou lait fermenté, aux fruits, à la crème, sucré;13.4
+19590;Mozzarella au lait de vache;0.7
+19591;Mozzarella au lait de bufflonne ou buflesse ("di bufala");0.18
+19592;Yaourt ou lait fermenté, aux fruits, sucré, enrichi en vitamine D;12.3
+19593;Yaourt ou lait fermenté, nature;4.26
+19594;Yaourt ou lait fermenté, nature, 0% MG;4.89
+19596;Yaourt ou lait fermenté, nature, 0% MG, enrichi en vitamine D;4.86
+19598;Yaourt ou lait fermenté, nature, à la crème;3.8
+19599;Yaourt ou lait fermenté, nature, sucré;10.7
+19600;Yaourt ou lait fermenté, nature, sans précision sur teneur en matière grasse et sucre (aliment moyen);5.85
+19624;Yaourt ou lait fermenté, nature ou aux fruits (aliment moyen);7.98
+19628;Yaourt ou lait fermenté, aux fruits (aliment moyen);11.7
+19638;Faisselle au coulis de fruits;8.5
+19639;Faisselle, 0% MG;4.65
+19641;Faisselle, 6% MG environ;3.36
+19643;Fromage blanc et crème fouettée, sur lit de fruits, sucré;16
+19644;Fromage blanc, nature, 0% MG;4.22
+19645;Fromage blanc, nature, 0% MG, enrichi en vitamine D;4.76
+19646;Fromage blanc, nature, 2-3% MG;3.86
+19648;Fromage blanc, nature, 2-3% MG, enrichi en vitamine D;4.87
+19650;Fromage blanc et crème fouettée, nature;3.8
+19654;Fromage blanc ou spécialité laitière, aux copeaux de chocolat, 7-8% MG, sucré;16.3
+19656;Fromage blanc ou spécialité laitière, aux fruits, 0% MG, sucré;12.8
+19657;Fromage blanc ou spécialité laitière, aux fruits, 2-3% MG, sucré;12
+19659;Fromage blanc ou spécialité laitière, aux fruits, 6-7% MG, sucré;14.4
+19660;Fromage blanc ou spécialité laitière, sur lit de fruits, 7-8% MG, sucré;12.8
+19663;Fromage frais type petit suisse, nature, 0% MG;4.2
+19664;Fromage frais type petit suisse, nature, 4% MG environ;3.11
+19665;Mousse de fromage blanc sur lit de fruits, 0% MG, avec édulcorants, enrichie en calcium et vitamine D;6
+19666;Fromage frais type petit suisse, nature, 10% MG environ;2.61
+19669;Spécialité laitière riche en protéines, sur lit de fruits, sucrée;11.5
+19671;Yaourt ou lait fermenté, aromatisé ou aux fruits, 0% MG (aliment moyen);6.14
+19672;Yaourt ou lait fermenté, aromatisé ou aux fruits, non allégé en matière grasse (aliment moyen);12.5
+19673;Crème dessert, allégée en matière grasse, rayon frais;12.6
+19674;Flan aux oeufs, rayon frais;17.7
+19675;Yaourt ou lait fermenté, aromatisé ou aux fruits, avec édulcorants (aliment moyen);6.14
+19676;Yaourt ou lait fermenté, aromatisé ou aux fruits, sucré (aliment moyen);12.6
+19677;Yaourt ou lait fermenté, aromatisé ou aux fruits, non allégé en matière grasse, sucré (aliment moyen);12.6
+19678;Lait emprésuré aromatisé, rayon frais;16
+19679;Lait gélifié aromatisé, nappé caramel, rayon frais;16.8
+19680;Lait gélifié aromatisé, rayon frais;19.5
+19681;Liégeois ou viennois (chocolat, café, caramel ou vanille), rayon frais;16.1
+19682;Yaourt ou lait fermenté, aromatisé ou aux fruits (aliment moyen);11.9
+19684;Oeufs au lait, rayon frais;14.7
+19685;Panna cotta, avec préparations de fruits ou caramel, rayon frais;15.9
+19686;Spécialité laitière ou dessert lacté, aromatisé, à faible teneur en matière grasse, sucré, avec édulcorants, rayon frais;11.9
+19688;Baba au rhum, rayon frais;28.3
+19691;Fromage blanc ou spécialité laitière, aux fruits, 0% MG, avec édulcorants, sucré, enrichi en vitamine D;6.45
+19692;Dessert au soja, aux fruits, sucré, enrichi en calcium, fermenté, rayon frais;12.9
+19693;Dessert au soja, nature, sans sucres ajoutés, non enrichi, fermenté, rayon frais;2.05
+19694;Dessert au soja, nature, sans sucres ajoutés, enrichi en calcium, fermenté, rayon frais;1.1
+19695;Dessert au soja, aux fruits, sucré, non enrichi, fermenté, rayon frais;11
+19696;Dessert au soja, aux amandes, sucré, enrichi en vitamines et minéraux, fermenté, rayon frais;2.85
+19697;Fromage blanc ou spécialité laitière, aromatisé, 0% MG, avec édulcorants, sucré, enrichi en vitamine D;6.7
+19698;Tiramisu au café, rayon frais;30.2
+19699;Tiramisu aux fruits, rayon frais;32.1
+19705;Fromage blanc ou spécialité laitière, aromatisé, 0% MG, avec édulcorants, sucré;6
+19707;Fromage blanc ou spécialité laitière, sur lit de fruits, 0% MG, avec édulcorants, sucré, enrichi en vitamine D;6
+19708;Fromage blanc ou spécialité laitière, sur lit de fruits, 0% MG, avec édulcorants, sans sucres ajoutés, enrichi en vitamine D;5.63
+19709;Fromage blanc ou spécialité laitière, aromatisé, 0% MG, avec édulcorants, sans sucres ajoutés;3.9
+19711;Fromage blanc, nature, 7-8% MG;5.87
+19712;Fromage blanc, nature, au lait de brebis, 5% MG environ;4.29
+19713;Fromage blanc, nature, au lait de chèvre, 7% MG environ;3.04
+19714;Fromage blanc ou spécialité laitière, aromatisé, 0% MG, sucré;12.3
+19715;Fromage blanc ou spécialité laitière, aromatisé, 2-3% MG, sucré;12.8
+19716;Fromage blanc, nature, 2-3% MG, sucré;10.9
+19718;Fromage blanc ou spécialité laitière, aromatisé, 7-8% MG, sucré;12.8
+19719;Fromage frais type petit suisse, aux fruits, 2-3% MG, sucré;12.9
+19720;Fromage frais type petit suisse, aux fruits, 2-3% MG, sucré, enrichi en vitamine D;4.68
+19721;Fromage frais type petit suisse, aromatisé, 2-3% MG, sucré;12.3
+19722;Fromage frais type petit suisse, aromatisé, 2-3% MG, sucré, enrichi en vitamine D;12.2
+19723;Yaourt ou lait fermenté, nature, enrichi en vitamine D;4.4
+19724;Spécialité laitière riche en protéines, nature;3.45
+19725;Fromage blanc ou spécialité laitière, sur lit de fruits, 0% MG, sucré;11.5
+19726;Yaourt ou lait fermenté, nature, sucré, enrichi en vitamine D;10.9
+19727;Yaourt au lait de chèvre, aux fruits, sucré;11.6
+19728;Yaourt au lait de chèvre, sur lit de fruits, sucré;13.2
+19733;Yaourt ou lait fermenté, sur lit de fruits, à la crème, sucré;14.2
+19801;Lait fermenté à boire ou lait ribot, nature, maigre;3.87
+19805;Lait fermenté à boire ou lait ribot, nature, au lait entier;1.99
+19852;Mousse à la crème de marrons, rayon frais;34.4
+19860;Yaourt à la grecque nature;3.73
+19862;Yaourt à la grecque aromatisé, sucré;14.2
+19863;Tzatziki à base de yaourt, préemballé;3.8
+19864;Tzatziki à base de fromage frais, préemballé;2.98
+19865;Kéfir de lait;4.5
+19882;Yaourt au lait de brebis, nature, 6% MG environ;3.98
+19999;Poivron, vert, jaune ou rouge, cuit (aliment moyen);5.42
+20000;Artichaut, cuit;0.99
+20002;Aubergine, cuite;4.17
+20003;Betterave rouge, cuite;7.13
+20004;Bette ou blette, côte (sans feuille), crue;1.63
+20005;Bette ou blette, côte (sans feuille), cuite;1.23
+20007;Carotte, appertisée, égouttée;3.29
+20009;Carotte, crue;5.16
+20010;Champignon, tout type, cru;2.25
+20011;Champignon, tout type, appertisé, égoutté;2.56
+20012;Salade ou chicorée frisée, crue;2.13
+20014;Chou rouge, cru;4.33
+20015;Chou vert, cuit;3.04
+20016;Chou-fleur, cru;2.13
+20017;Chou-fleur, bouilli/cuit à l'eau;1.6
+20018;Coeur de palmier, appertisé, égoutté;5.5
+20019;Concombre, chair et peau, cru;2.87
+20020;Courgette, chair et peau, crue;1.75
+20021;Courgette, chair et peau, cuite;1.4
+20022;Cresson de fontaine, cru;1.11
+20023;Céleri branche, cru;2.41
+20025;Céleri-rave, cuit;4.6
+20026;Endive, crue;2.83
+20027;Épinard, cuit;0.25
+20028;Fenouil, cru;2.63
+20029;Graine germée de haricot mungo ou pousse de "soja", appertisée, égouttée;2.57
+20030;Haricot vert, cuit;3
+20031;Laitue, crue;1.22
+20033;Navet, cuit;3.8
+20034;Oignon, cru;6.25
+20035;Oignon, cuit;6.2
+20036;Petits pois, appertisés, égouttés;13.7
+20037;Petits pois, cuits;4.7
+20038;Pissenlit, cru;6.1
+20039;Poireau, cru;4.55
+20041;Poivron, vert, jaune ou rouge, cru;3.5
+20044;Potiron, cru;3.5
+20045;Radis rouge, cru;1.53
+20046;Salsifis, cuit;12.3
+20048;Tomate, pelée, appertisée, égouttée;1.61
+20049;Maïs doux, en épis, cuit;18.6
+20050;Topinambour, cuit;14.4
+20051;Macédoine de légumes, appertisée, égouttée;5.59
+20052;Artichaut, cru;4.84
+20053;Aubergine, crue;2.7
+20054;Cardon, cru;1.7
+20055;Céleri-rave, cru;3.98
+20056;Champignon de Paris ou champignon de couche, cru;1.83
+20057;Brocoli, cru;2.15
+20058;Chou de Bruxelles, cru;4.59
+20059;Épinard, cru;3.06
+20060;Épinard, appertisé, égoutté;0.93
+20061;Haricot vert, cru;4.14
+20062;Haricot vert, appertisé, égoutté;2.07
+20063;Haricot beurre, appertisé, égoutté;3.25
+20064;Navet, pelé, cru;4.39
+20065;Chou-rave, cru;2.44
+20066;Maïs doux, appertisé, égoutté;18.3
+20067;Artichaut, appertisé, égoutté;6.5
+20068;Tomate, concentré, appertisé;17.1
+20069;Chou vert, cru;2.74
+20070;Haricot vert, surgelé, cru;4.76
+20071;Haricot vert, surgelé, cuit;5.1
+20072;Petits pois, crus;11.4
+20074;Artichaut, cuit à la vapeur sous pression;3.24
+20076;Asperge, appertisée, égouttée;1.2
+20077;Chou de Bruxelles, appertisé, égoutté;4.1
+20078;Céleri branche, appertisé, égoutté;1.38
+20079;Champignon de Paris ou champignon de couche, appertisé, égoutté;0.64
+20081;Salsifis, appertisé, égoutté;4.33
+20082;Chou-fleur, surgelé, cru;2.5
+20083;Epinard, haché ou purée ou en branches, surgelé, cru;1
+20084;Petits pois, surgelés, crus;9.5
+20085;Poivron vert, cru;3.43
+20086;Poivron vert, cuit;2.36
+20087;Poivron rouge, cru;5.98
+20088;Poivron rouge, cuit;6.41
+20089;Radis noir, cru;5.52
+20090;Scarole, crue;2
+20091;Betterave rouge, crue;6.34
+20092;Carotte, déshydratée;56
+20093;Petits pois et carottes, appertisés, égouttés;8.58
+20094;Chou-rave, bouilli/cuit à l'eau;4.4
+20095;Chou rouge, bouilli/cuit à l'eau;3.32
+20096;Potiron, cuit;4.47
+20097;Échalote, crue;12.2
+20099;Mâche, crue;0.5
+20101;Légumes, mélange surgelé, crus;5.71
+20102;Champignon de Paris ou champignon de couche, bouilli/cuit à l'eau;3
+20103;Champignon, chanterelle ou girolle, crue;1.77
+20105;Champignon, morille, crue;0.1
+20108;Maïs doux, en épis, surgelé, cru;17
+20111;Oseille, crue;1.6
+20114;Champignon, pleurote, crue;1.5
+20116;Chou blanc, cru;4.63
+20118;Fenouil, bouilli/cuit à l'eau;0.8
+20119;Tomate verte, crue;4
+20123;Batavia, crue;1.78
+20124;Petits pois, surgelés, cuits;7.95
+20125;Champignon de Paris ou champignon de couche, sauté/poêlé, sans matière grasse;4.53
+20128;Courge musquée, chair sans peau, crue;4.6
+20132;Potimarron, chair sans peau, cru;3.1
+20134;Courge hokkaïdo, chair sans peau, crue;9.98
+20136;Courge melonnette, chair sans peau, crue;5.98
+20137;Tomate, pelée, appertisée, au jus, non égouttée;3.15
+20138;Courge butternut (doubeurre), chair sans peau, crue;5.4
+20139;Courge, crue;1.6
+20141;Courge butternut (doubeurre), chair sans peau, bouillie/cuite à l'eau;4.56
+20143;Courge spaghetti, chair sans peau, cuite;5.06
+20145;Courge spaghetti, chair sans peau, crue;5.41
+20151;Piment, cru;5.75
+20155;Artichaut, coeur, appertisé, égoutté;2.31
+20156;Artichaut, fond, appertisé, égoutté;3.02
+20158;Tétragone cornue, cuite;1
+20160;Champignon, cèpe, cru;2
+20162;Chicorée rouge, crue;1.6
+20163;Chicorée verte, crue;0.5
+20165;Rutabaga, cuit;4.26
+20166;Citrouille, chair sans peau, crue;5.79
+20167;Chou chinois pé-tsaï, cru;2.1
+20168;Poivron jaune, cru;4.73
+20169;Tomate, chair, appertisée;3.63
+20170;Tomate, purée, appertisée;8.42
+20171;Laitue romaine, crue;1.35
+20172;Tomate cerise, crue;5.62
+20173;Pois mange-tout ou pois gourmand, cru;6.2
+20180;Oignon, séché;74.1
+20181;Panais, cru;12.6
+20183;Graine germée de haricot mungo ou pousse de "soja", crue;3.4
+20188;Bambou, pousses, appertisées, égouttées;1.9
+20189;Tomate, séchée;43.5
+20192;Tomate côtelée ou coeur de boeuf, crue;3.4
+20194;Haricots blancs à la sauce tomate, appertisés;11.7
+20195;Haricot beurre, cru;5.6
+20196;Topinambour, cru;15.8
+20197;Salsifis noir, ou scorsonère d'Espagne, cru;15.3
+20198;Bambou, pousse, crue;2.57
+20199;Cresson alénois, cru;1.22
+20200;Laitue iceberg, crue;2.5
+20201;Rutabaga, cru;5.7
+20203;Haricot beurre, surgelé, cru;4.59
+20204;Brocoli, surgelé, cru;1.5
+20206;Chou de Bruxelles, surgelé, cru;4.69
+20208;Carotte, surgelée, crue;4.95
+20210;Concombre, chair sans peau, cru;2.23
+20211;Champignon, lentin comestible ou shiitaké, séché;63.9
+20212;Champignon, lentin comestible ou shiitaké, cuit;12.3
+20214;Petits pois et carottes, surgelés, crus;7.1
+20216;Pois mange-tout ou pois gourmand, bouilli/cuit à l'eau;3.39
+20217;Roquette, crue;2.1
+20218;Chou frisé, cru;4.2
+20219;Chou frisé, cuit;3.63
+20221;Chou chinois pé-tsaï, sauté/poêlé;2.77
+20228;Champignon de Paris ou champignon de couche, surgelé, cru;0.93
+20230;Courgette, chair et peau, surgelée, crue;2
+20231;Crosne, surgelé, cru;5.51
+20232;Artichaut, fond, surgelé, cru;7.02
+20233;Maïs doux, surgelé, cru;19.8
+20234;Navet, surgelé, cru;2.8
+20235;Oignon, surgelé, cru;5.22
+20236;Poireau, surgelé, cru;3.37
+20237;Salsifis, surgelé, cru;4.68
+20238;Oignon rouge, cru;5.63
+20239;Oignon jaune, cru;6.39
+20240;Piperade basquaise, préemballée;5.38
+20241;Cardon, cuit;3.63
+20242;Tomate, chair et peau, bouillie/cuite à l'eau;2.8
+20243;Pois mange-tout ou pois gourmands, cuits;5.92
+20246;Petit pot légumes, dès 4-6 mois;3.8
+20247;Petit pot légumes, avec féculent, dès 4/6 mois;6.45
+20248;Plat légumes, avec féculent, dès 6-8 mois;6.9
+20249;Plat légumes, avec féculent et lait/crème, dès 6/8 mois;9.12
+20250;Plat légumes, avec féculent et lait/crème, dès 8/12 mois;8.1
+20251;Plat légumes, avec féculent et lait/crème, dès 12 mois;8.53
+20252;Soupe pour bébé légumes et pomme de terre;5.88
+20253;Soupe pour bébé légumes, céréales et lait;7.19
+20254;Plat légumes, avec féculent et lait/crème, dès 18 mois;8.59
+20255;Échalote, cuite;13.5
+20256;Tomate, séchée, à l'huile;7.98
+20257;Haricots verts, purée;4.2
+20258;Légumes (3-4 sortes en mélange), purée;4.25
+20259;Brocoli, purée;2.75
+20260;Tomate, coulis, appertisé (purée de tomates mi-réduite à 11%);7.57
+20261;Carotte, purée;5.06
+20262;Poêlée de légumes assaisonnés sans champignon, surgelée, crue;5
+20263;Légumes pour potages, surgelés, crus;5.83
+20264;Courgette, purée;6.5
+20265;Julienne ou brunoise de légumes, surgelée, crue;4.08
+20266;Légumes pour ratatouille, surgelés;3.23
+20267;Printanière ou jardinière de légumes, surgelée, crue (petits pois, pommes de terre, haricots verts, carottes, oignon);8.48
+20268;Tomate, double concentré, appertisé;19.3
+20269;Haricot plat, cru;4.47
+20270;Épinard, jeunes pousses pour salades, cru;0
+20271;Macédoine de légumes, précuite, à finir de cuire, surgelée;7.5
+20272;Mesclun ou salade, mélange de jeunes pousses;2.5
+20273;Poêlée de légumes assaisonnés à l'asiatiques ou wok de légumes, surgelée, crue;4
+20274;Poêlée de légumes assaisonnés grillée, méridionale ou méditerranéenne, surgelée, crue;4.33
+20275;Poivron rouge, appertisé, égoutté;4.5
+20276;Tomate ronde, crue;3.42
+20277;Asperge blanche, bouillie/cuite à l'eau;1.63
+20278;Céleri-rave, purée;2.83
+20279;Asperge, verte, crue;2.03
+20280;Chou romanesco ou brocoli à pomme, cru;2.2
+20282;Asperge, blanche ou violette, pelée, crue;1.62
+20283;Salicorne (Salicornia sp.), crue;0.98
+20284;Petits pois, purée;8
+20288;Salade sucrine, crue;2.58
+20289;Tomate, chair et peau, rôtie/cuite au four;3.53
+20290;Chou romanesco ou brocoli à pomme, cuit;2.03
+20291;Potimarron, chair sans peau, cuit à l'étouffée;7.05
+20292;Courge butternut (doubeurre), chair sans peau, cuite;5.24
+20293;Haricot coco, bouilli/cuit à l'eau;13.7
+20295;Salade feuille de chêne, crue;1.03
+20296;Brèdes chou de Chine ou bok choy ou pak choï, tiges et feuilles, cuites à la vapeur, prélevées à La Réunion (Brassica rapa subsp. Chinensis);1.7
+20297;Chayote ou christophine ou chouchou, chair sans peau, sans noyau, cuite à la vapeur, prélevée à La Réunion (Sechium edule);3.5
+20298;Carotte, purée cuisinée à la crème, préemballée;4.57
+20299;Asperge verte, bouillie/cuite à l'eau;1.73
+20300;Aubergine, chair et peau, rôtie/cuite au four;3.83
+20301;Bette ou blette, côte et feuille, bouillie/cuite à l'eau;1.43
+20302;Brocoli, bouilli/cuit à l'eau, croquant;1.23
+20303;Brocoli, bouilli/cuit à l'eau, fondant;1.03
+20304;Brocoli, cuit à la vapeur;2.53
+20305;Carotte, bouillie/cuite à l'eau, croquante;6.33
+20306;Carotte, bouillie/cuite à l'eau, fondante;5.73
+20307;Carotte, cuite à la vapeur;7.33
+20308;Chou blanc, bouilli/cuit à l'eau;3.23
+20309;Chou de Bruxelles, bouilli/cuit à l'eau;5.4
+20310;Chou rouge, cuit à l'étouffée;5.7
+20311;Chou vert, bouilli/cuit à l'eau;1.83
+20312;Chou-fleur, cuit à la vapeur;3.41
+20313;Courgette, chair et peau, rôtie/cuite au four;3.13
+20314;Céleri branche, cuit à l'étouffée;2.48
+20315;Céleri rave, bouilli/cuit à l'eau;4.32
+20316;Endive, rôtie/cuite au four;4.38
+20317;Fenouil, cuit à l'étouffée;1.94
+20318;Haricot beurre, bouilli/cuit à l'eau;4.45
+20320;Haricot vert, bouilli/cuit à l'eau;3.39
+20321;Navet, bouilli/cuit à l'eau;3.23
+20322;Oignon blanc ou jaune, sauté/poêlé sans matière grasse;6.73
+20323;Oignon nouveau ou oignon frais ou cébette, sauté/poêlé sans matière grasse;3.56
+20324;Oignon rouge, sauté/poêlé;7.55
+20325;Panais, cuit à l'étouffée;16.6
+20326;Petits pois, bouillis/cuits à l'eau;9.93
+20327;Poireau, bouilli/cuit à l'eau;2.23
+20328;Poivron jaune, sauté/poêlé;5.33
+20329;Poivron rouge, sauté/poêlé;6.53
+20330;Poivron vert, sauté/poêlé;3.53
+20331;Potimarron, chair sans peau, bouilli/cuit à l'eau;6.88
+20332;Potiron, rôti/cuit au four;5.66
+20333;Salsifis, bouilli/cuit à l'eau;9.29
+20335;Échalote, sautée/poêlée sans matière grasse;12.3
+20336;Épinard, bouilli/cuit à l'eau;0
+20337;Saucisse végétale au tofu (convient aux véganes ou végétaliens), préemballée;5.69
+20338;Quenelle au tofu (ne convient pas aux véganes ou végétaliens), préemballée;4.97
+20339;Chou chinois pak choï ou pak choy (feuilles vertes ressemblant à des blettes), cuit;0.78
+20340;Chou chinois pak choï ou pak choy (feuilles vertes ressemblant à des blettes), cru;1.2
+20343;Tomate marmande, crue;2.81
+20344;Tomate noire de Crimée, crue;3.08
+20345;Tomate allongée, crue;3.29
+20346;Chou kale, cru;0.32
+20347;Moringa, gousse, cru;5.33
+20348;Moringa, feuille, cru;6.28
+20349;Asperge, bouillie/cuite à l'eau (aliment moyen);1.67
+20350;Brocoli, bouilli/cuit à l'eau (aliment moyen);1.03
+20351;Brocoli, cuit (aliment moyen);1.79
+20352;Carotte, bouillie/cuite à l'eau (aliment moyen);5.73
+20353;Carotte, cuite (aliment moyen);6.24
+20354;Céleri branche, cuit (aliment moyen);1.38
+20355;Chou rouge, cuit (aliment moyen);5.13
+20356;Fenouil, cuit (aliment moyen);1.8
+20357;Potimarron, chair sans peau, cuit (aliment moyen);6.88
+20358;Tomate, chair et peau, cuite (aliment moyen);3.06
+20359;Lentille, sèche (aliment moyen);44.5
+20360;Lentille, bouillie/cuite à l'eau (aliment moyen);16.2
+20385;Tomate sans précision, crue (aliment moyen);3.69
+20496;Légumes pour couscous, surgelés, crus;6.47
+20497;Légumes pour couscous, cuits;3.87
+20498;Poêlée de légumes assaisonnés aux champignons ("champêtre"), surgelée;4
+20499;Légume cuit (aliment moyen);3.67
+20500;Fève, bouillie/cuite à l'eau;9.35
+20501;Haricot blanc, sec;43.9
+20502;Haricot blanc, bouilli/cuit à l'eau;12
+20503;Haricot rouge, bouilli/cuit à l'eau;12.3
+20506;Pois cassé, bouilli/cuit à l'eau;16.3
+20507;Pois chiche, bouilli/cuit à l'eau;17.7
+20508;Haricot flageolet, appertisé, égoutté;12.2
+20510;Lentille, cuisinée, appertisée, égouttée;12.3
+20511;Haricot blanc, appertisé, égoutté;10.9
+20513;Haricot flageolet, bouilli/cuit à l'eau;12
+20515;Pois cassé, sec;47.5
+20516;Pois chiche, sec;47.5
+20517;Fève à écosser, fraîche, crue;4.2
+20518;Fève, sèche;33.3
+20521;Graine germée de lentille, fraîche, crue;19
+20524;Haricot rouge, appertisé, égoutté;13
+20525;Haricot rouge, sec;46.1
+20527;Pois d'Angole vert, frais, cru;18.8
+20529;Haricot de Lima ou pois savon ou pois du Cap ou pois souche, cru;15.3
+20530;Haricot mungo, sec;47.6
+20531;Haricot mungo, frais, bouilli/cuit à l'eau;11.9
+20532;Pois chiche, appertisé, égoutté;15
+20534;Lupin, graine, sec;21.5
+20535;Lentille corail, sèche;44.9
+20537;Haricot flageolet, frais, surgelé, cru;25.6
+20539;Haricot flageolet, vert, sec;42.1
+20540;Haricot flageolet, vert, bouilli/cuit à l'eau;13
+20541;Fève, pelée, fraîche, surgelée, crue;12.2
+20542;Fève, pelée, fraîche, surgelée, bouillie/cuite à l'eau;9
+20543;Fève, fraîche, surgelée, bouillie/cuite à l'eau;7.4
+20584;Tomate grappe, crue;3.67
+20585;Lentille verte, sèche;44.5
+20586;Lentille blonde, sèche;48.3
+20587;Lentille verte, bouillie/cuite à l'eau;16.2
+20588;Lentille blonde, bouillie/cuite à l'eau;16.3
+20589;Lentille corail, bouillie/cuite à l'eau;15
+20590;Crosne, cuit;9.11
+20591;Protéine de soja texturée, réhydratée;7.03
+20700;Légume sec, cuit (aliment moyen);13.8
+20801;Chips de chair de giraumon (variété locale), prélevé à la Martinique;12.3
+20802;Chips de chair de giraumon (variété phoenix), prélevé à la Martinique;13.9
+20804;Chayote ou christophine ou chouchou à peau blanche, chair sans peau, sans noyau, cuite à la vapeur, prélevée à la Martinique;5.93
+20805;Chayote ou christophine ou chouchou à peau verte, chair sans peau, sans noyau, cuite à la vapeur, prélevée à la Martinique;4.6
+20810;Cresson, feuille, cru, prélevé à la Martinique;0
+20812;Farine de pulpe de patate douce, prélevée à la Martinique;50.1
+20813;Fruit à pain, chair sans peau, cuit à la vapeur, prélevé à la Martinique;21
+20814;Giraumon (variété locale), chair sans peau, cuit à la vapeur, prélevé à la Martinique;4.51
+20815;Giraumon (variété locale), chair sans peau, cuit à la vapeur, surgelé, prélevé à la Martinique;3.75
+20816;Giraumon (variété locale), chair sans peau, râpé, cru, prélevé à la Martinique;2.42
+20817;Giraumon (variété phoenix), chair sans peau, cuit à la vapeur, prélevé à la Martinique;5.62
+20818;Giraumon (variété phoenix), chair sans peau, râpé, cru, prélevé à la Martinique;3.51
+20819;Giraumon (variété phoenix), chair sans peau, surgelé, cuit à la vapeur, prélevé à la Martinique;4.37
+20821;Gombo, entier, cuit à la vapeur, prélevé à la Martinique;4.69
+20822;Gombo, sans pédoncule, blanchi, surgelé, prélevé à la Martinique;5.28
+20823;Igname cousse-couche, pulpe, cuit à la vapeur, prélevé à la Martinique;17.9
+20824;Igname jaune, pulpe, cuit à la vapeur, prélevé à la Martinique;27.6
+20825;Igname saint martin, pulpe, cuit à la vapeur, prélevé à la Martinique;18.4
+20832;Patate douce, pulpe, cuite à la vapeur, prélevée à la Martinique;25.2
+20833;Pois d'Angole, entier, cuit à la vapeur, prélevé à la Martinique;11.1
+20901;Soja, graine entière;20.9
+20903;Isolat de soja;1.76
+20904;Tofu nature, préemballé;2.87
+20906;Tofu soyeux, préemballé;1.53
+20911;Dessert au soja, aromatisé, sucré, enrichi en calcium, rayon frais;15.3
+20912;Tofu fumé, préemballé;2.91
+20914;Galette ou pavé au soja;8.5
+20915;Farine de soja complète;25.7
+20916;Miso;18.1
+20917;Tempeh;7.89
+20918;Sirop pour fruits appertisés au sirop;17.7
+20919;Sirop léger pour fruits appertisés au sirop;14.3
+20921;Dessert au soja, aromatisé, sucré, non enrichi, rayon frais;16
+20922;Dessert végétal sans soja (amande, avoine, chanvre, coco, riz), aromatisé, sucré, non enrichi, rayon frais;15.8
+20923;Dessert végétal sans soja (coco, riz), aux fruits, sucré, enrichi en calcium, fermenté, rayon frais;16
+20924;Sirop léger pour poire appertisée;14.6
+20925;Dessert au soja, aromatisé, sucré, enrichi en calcium et vitamine D, rayon frais;15.3
+20926;Dessert au soja, aux fruits, sucré, enrichi en calcium et vitamine D, fermenté, rayon frais;13.8
+20927;Dessert végétal sans soja (amande, avoine, chanvre, coco, riz), nature, sans sucres ajoutés, non enrichi, rayon frais;6.7
+20928;Dessert végétal sans soja, rayon frais (aliment moyen);15.8
+20929;Dessert au soja, rayon frais (aliment moyen);8.19
+20982;Spiruline (algue), fraîche, crue;2.02
+20983;Criste marine, fraîche, crue;3.43
+20985;Laitue de mer (Ulva sp.), séchée ou déshydratée;13.8
+20986;Kombu royal (Saccharina latissima), séché ou déshydraté;23.1
+20987;Nori (Porphyra sp., Pyropia), séchée ou déshydratée;11.7
+20988;Dulse (Palmaria palmata), séchée ou déshydratée;20.8
+20989;Maërl ou lithothamne (Lithothamnion), séché ou déshydraté;3.52
+20990;Kombu ou kombu japonais (Saccharina japonica), séché ou déshydraté;24.9
+20991;Kombu breton (Laminaria digitata), séché ou déshydraté;22.9
+20992;Haricot de mer (Himanthalia elongata), séchée ou déshydratée;26.4
+20993;Gracilaire ou ogonori (Gracilaria verrucosa), séchée ou déshydratée;23.4
+20994;Fucus vésiculeux (Fucus serratus ou Fucus vesiculosus), séché ou déshydraté;12.4
+20995;Ao-nori (Ulva sp., ex Enteromorpha sp.), séchée ou déshydratée;19.5
+20996;Lichen de mer ou pioca ou goémon rouge (Chondrus crispus), séché ou déshydraté;15
+20997;Chlorelle (chlorella), séchée ou déshydratée;30.9
+20998;Ascophylle noueux ou goémon noir (Ascophyllum nodosum), séché ou déshydraté;16.3
+20999;Wakamé atlantique (Alaria esculenta), séché ou déshydraté;13.3
+21001;Mouton, viande crue;0
+21003;Mouton, épaule crue;0.1
+21004;Mouton, pied cru;0
+21005;Mouton, tête crue;0
+21006;Mouton, gigot cru;0
+21007;Mouton, gigot rôti/cuit au four;0
+21500;Agneau, côtelette crue;0
+21501;Agneau, côtelette grillée/poêlée;0
+21502;Agneau, gigot cru;0.48
+21503;Agneau, gigot rôti/cuit au four;0
+21504;Agneau, épaule crue;0.45
+21505;Agneau, épaule maigre crue;0
+21506;Agneau, épaule rôtie/cuite au four;0
+21507;Agneau, épaule maigre rôtie/cuite au four;0
+21508;Agneau, collier braisé ou bouilli;0
+21509;Agneau, côte filet grillée/poêlée;0
+21512;Agneau, côte première grillée/poêlée;0
+21513;Agneau, selle, partie maigre rôtie/cuite au four;0
+21514;Agneau, collier cru;0
+21515;Agneau, selle crue;0
+21516;Agneau, côte filet crue;0
+21517;Agneau, côte première crue;0
+21518;Agneau, gigot grillé/poêlé;0
+21519;Agneau, gigot braisé;0
+21520;Agneau, selle, partie maigre grillée/poêlée;0
+21521;Agneau, côte ou côtelette, crue (aliment moyen);0.35
+21522;Agneau, côte ou côtelette, cuite (aliment moyen);0
+21523;Agneau, viande, cuite (aliment moyen);0
+21524;Agneau, côte ou côtelette, grillée/poêlée (aliment moyen);0
+21525;Agneau, côte découverte crue;1.38
+21800;Chevreau, viande crue;0
+21801;Chevreau, viande cuite;0
+22000;Oeuf cru;0.06
+22001;Oeuf, blanc (blanc d'oeuf), cru;0.73
+22002;Oeuf, jaune (jaune d'oeuf), cru;1.09
+22003;Oeuf, jaune (jaune d'oeuf), en poudre;2.11
+22004;Oeuf, blanc (blanc d'oeuf), en poudre;7.8
+22008;Oeuf, blanc (blanc d'oeuf), cuit;1.12
+22009;Oeuf, jaune (jaune d'oeuf), cuit;1.31
+22010;Oeuf dur;0.52
+22011;Oeuf poché;0.89
+22013;Oeuf, en poudre;1.52
+22014;Oeuf à la coque;1.08
+22050;Oeuf de caille, cru;0.41
+22060;Oeuf de cane, cru;1.45
+22070;Oeuf d'oie, cru;1.35
+22080;Oeuf de dinde, cru;1.13
+22500;Omelette nature, faite maison;0.9
+22502;Oeuf brouillé, avec matière grasse;0.44
+22505;Oeuf au plat, sans matière grasse;1.4
+22506;Omelette au fromage, faite maison;2.56
+22507;Omelette aux lardons, faite maison;1.46
+22508;Omelette aux champignons, faite maison;2.28
+22509;Omelette à la ciboulette, faite maison;1.98
+22510;Tortilla espagnole aux oignons (omelette aux pommes de terre et oignons), préemballée;11.7
+22511;Omelette, garnitures diverses : légumes, fromages, viandes... (aliment moyen);4.83
+23000;Gâteau (aliment moyen);51.8
+23001;Cheesecake, préemballé;34.1
+23005;Gâteau Paris-Brest (pâte à choux crème mousseline praliné);29.1
+23006;Forêt noire, pâtisserie type génoise au chocolat et crème multi-couches, avec ou sans cerises;39.1
+23007;Gâteau mousse de fruits sur génoise, type miroir, bavarois;30.8
+23008;Entremets type Opéra;37.6
+23009;Fraisier ou framboisier;25
+23021;Baba au rhum, artisanal;36.3
+23022;Canelé;61
+23023;Kouign amann, préemballé;53.2
+23024;Macaron moelleux fourré à la confiture ou à la crème;56.5
+23027;Macaron sec;77.7
+23030;Bûche de Noël pâtissière;39.8
+23031;Brownie au chocolat et aux fruits à coques, préemballé;45.9
+23032;Brownie au chocolat, préemballé;50.6
+23033;Rocher coco ou congolais (petit gâteau à la noix de coco), préemballé;56.1
+23050;Biscuit de Savoie;56.3
+23080;Quatre-quarts (beurre, oeufs, sucre, farine), artisanal;46
+23081;Quatre-quarts (beurre, oeufs, sucre, farine), préemballé;48.2
+23082;Barre pâtissière, préemballée;54.7
+23103;Gâteau moelleux au citron, préemballé;49.6
+23120;Gâteau breton fourré à la crème de pruneaux, préemballé;59.3
+23121;Far breton aux pruneaux;32
+23122;Kouign Amann, artisanal;48.7
+23200;Pain d'épices, préemballé;71.8
+23220;Pain d'épices fourré aux fruits ou nonnette, préemballé;75
+23300;Baklava ou baklawa (pâtisserie orientale aux amandes et sirop);49.2
+23301;Corne de gazelle (pâtisserie orientale aux amandes en forme de croissant recouverte de sucre glace);60.2
+23399;Pâte brisée, préemballée, cuite (aliment moyen);46.4
+23402;Pâte à pizza fine, préemballée, crue;47.4
+23410;Pâte brisée, matière grasse végétale, préemballée, crue;42.7
+23412;Pâte brisée, matière grasse végétale, préemballée, cuite;46.4
+23414;Pâte brisée, pur beurre, préemballée, crue;45
+23415;Pâte brisée, pur beurre, surgelée, préemballée, crue;43.3
+23416;Pâte brisée, pur beurre, préemballée, cuite;61.1
+23420;Pâte feuilletée, matière grasse végétale, crue;41
+23424;Pâte feuilletée, pur beurre, préemballée, crue;40
+23425;Pâte feuilletée, pur beurre, surgelée, préemballée, crue;35.3
+23426;Pâte feuilletée, pur beurre, préemballée, cuite;42
+23430;Feuille de brick ou khatfa, préemballée, cuite à sec sans matière grasse;57.1
+23440;Pâte sablée, préemballée, crue;50
+23442;Pâte sablée, préemballée, cuite;64.3
+23444;Pâte sablée, pur beurre, préemballée, crue;53.6
+23445;Pâte phyllo ou pâte filo, crue;50.7
+23446;Pâte sablée, pur beurre, surgelée, préemballée, crue;60.9
+23448;Pâte sablée, pur beurre, préemballée, cuite;63
+23455;Chou à la crème, sans précision (chantilly ou pâtissière);25.1
+23456;Chou à la crème chantilly, Saint-honoré;22.9
+23457;Chou à la crème pâtissière;34.9
+23467;Chouquette;40.6
+23472;Profiterole avec glace vanille et sauce chocolat;31.4
+23474;Profiteroles (crème pâtissière et sauce chocolat), rayon frais;31.1
+23477;Éclair;31.6
+23479;Tarte aux fruits et crème pâtissière;30
+23480;Chausson aux pommes;42.2
+23481;Tarte normande aux pommes (garniture farine, oeufs, crème, sucre, calvados), artisanale;38.7
+23485;Tarte au citron;43.1
+23490;Tarte ou tartelette aux pommes;32.7
+23491;Tarte aux fraises, artisanale;31
+23493;Crumble aux pommes, préemballé;35.4
+23494;Tarte aux abricots;41
+23495;Tarte aux fruits rouges;36.5
+23496;Tarte tatin aux pommes;38.1
+23497;Tarte au chocolat, fabrication artisanale;40.9
+23498;Tarte ou tartelette aux fruits (aliment moyen);34.1
+23525;Flan pâtissier aux oeufs ou à la parisienne;33.2
+23531;Charlotte aux fruits;28.2
+23534;Gâteau de semoule aux raisins et caramel, rayon frais;24.5
+23536;Gâteau de riz au caramel, rayon frais;25.4
+23540;Gâteau moka ou gâteau au café;23
+23585;Gâteau au chocolat, préemballé;51
+23586;Gâteau au chocolat type fondant ou mi-cuit, préemballé;43
+23588;Gâteau ou cake au yaourt, préemballé;52
+23594;Gâteau moelleux nature type génoise, préemballé;57.6
+23680;Galette des rois feuilletée, fourrée à la pomme;29.1
+23684;Galette des rois feuilletée, fourrée frangipane, et Pithiviers;33.4
+23799;Crêpe, nature, préemballée, rayon frais;41.6
+23800;Crêpe, nature, préemballée, rayon température ambiante;59.9
+23801;Galette de sarrasin, nature, souple (à garnir) préemballée;30.5
+23802;Gâteau basque à la crème pâtissière;51.5
+23803;Gâteau basque aux cerises;63.3
+23804;Crêpe fourrée au chocolat et aux billes de céréales croustillantes, préemballée;58.3
+23805;Blinis;34.6
+23815;Crêpe fourrée au sucre, préemballée;58.7
+23820;Crêpe fourrée à la confiture, faite maison;54
+23821;Crêpe fourrée au chocolat ou à la pâte à tartiner chocolat et noisettes, faite maison;54.3
+23827;Pancake (petite crêpe épaisse), sucrée, préemballée;45.3
+23828;Pancake (petite crêpe épaisse), fourrée à la pâte à tartiner chocolat noisette, préemballée;50.1
+23829;Crêpe fourrée au chocolat, préemballée;58.6
+23830;Crêpe fourrée fraise, préemballée;64.3
+23849;Gaufre fine fourrée au miel, au caramel ou à la vergeoise, préemballée;67
+23850;Gaufre bruxelloise ou liégeoise nature, artisanale;36.1
+23851;Gaufre moelleuse (type bruxelloise ou liégeoise), nature ou sucrée, préemballée;52.1
+23852;Gaufre moelleuse (type bruxelloise ou liégeoise), au chocolat, préemballée;54.4
+23853;Gaufre croustillante (fine ou sèche), nature ou sucrée, préemballée;67.6
+23880;Beignet ou donut rond moelleux, sans fourrage, saupoudré de sucre;39.4
+23881;Beignet ou donut fourré aux fruits (fourrage type confiture), préemballé;49.5
+23885;Beignet ou donut fourré ou nappé goût chocolat ou chocolat noisette, préemballé;48
+23900;Pâtisserie (aliment moyen);35.5
+23909;Cake aux fruits (confits et/ou raisins secs), préemballé;55.2
+23925;Gâteau marbré au chocolat, préemballé;50.5
+23935;Gâteau moelleux nature, préemballé;53.1
+23937;Gâteau moelleux aux fruits, préemballé;69
+23938;Gâteau moelleux aux fruits à coque, type gâteau creusois, préemballé;48.8
+23939;Gâteau moelleux fourré au chocolat, type mini-cake, mini-roulé, ourson…, préemballé;55.4
+23941;Gâteau moelleux fourré aux fruits type mini-roulé ou mini-cake fourré, préemballé;57.7
+23943;Gâteau moelleux aux pépites de chocolat, type mini-cake, préemballé;50.2
+23944;Gâteau moelleux fourré au chocolat et enrobé ou nappé de chocolat, préemballé;53.8
+23945;Gâteau moelleux fourré au chocolat et au lait, enrobé de chocolat, préemballé;52.9
+23951;Muffin, aux fruits (myrtilles et autres), préemballé;49.1
+23952;Muffin, au chocolat, préemballé;52.5
+24000;Biscuit sec, sans précision;67.8
+24001;Biscuit sec nature;74.9
+24002;Biscuit sec à teneur garantie en vitamines;72.3
+24003;Biscuit sec à teneur garantie en vitamines et minéraux;61.1
+24004;Biscuit sec aux fruits, hyposodé ou à teneur réduite en sel;64
+24006;Biscuit sec au soja, enrichi en vitamines et minéraux;60.3
+24008;Biscuit sec fourré aux fruits, allégé en matière grasse;75.3
+24009;Spéculoos;71.2
+24010;Biscuit sec, avec matière grasse végétale;74
+24011;Biscuit sec, assortiment;61.4
+24012;Biscuit sec au chocolat, sans sucres ajoutés, avec édulcorants, enrichi en vitamines;64.6
+24013;Biscuit sec, sans sucres ajoutés, avec édulcorant;72.1
+24014;Biscuit sec avec tablette de chocolat et fourrage au lait;62.3
+24015;Biscuit sec petit beurre;73.4
+24016;Biscuit sec avec tablette de chocolat;68.8
+24017;Biscuit sec petit beurre au chocolat (tablette ou pépites);63.8
+24018;Biscuit sec sans gluten, petit beurre;79.3
+24019;Biscuit sec sans gluten, au chocolat;64
+24020;Biscuit sec aux céréales complètes;63
+24021;Biscuit sec petit beurre au blé complet;66.6
+24028;Biscuit sec au sésame, non enrichi;60
+24029;Biscuit sec au sésame, enrichi en vitamines et minéraux;60
+24031;Biscuit sec sans chocolat, allégé en matière grasse;71
+24034;Biscuit sec pour petit déjeuner, sans chocolat, non enrichi;65.8
+24035;Biscuit sec pour petit déjeuner, allégé en sucres;66.2
+24036;Biscuit sec au chocolat, non enrichi;59.5
+24037;Biscuit sec fourré à la pâte ou purée de fruits (ex : figue);71.6
+24038;Biscuit sec, sablé, nappé de chocolat;63.5
+24040;Biscuit sec pour petit déjeuner, au chocolat, non enrichi;62.9
+24041;Biscuit sec pour petit déjeuner, tous parfums, enrichi en vitamines et minéraux;67.3
+24042;Biscuit sec au chocolat, enrichi en vitamines et minéraux;61.9
+24048;Biscuit sec, sablé, galette ou palet, autre que pur beurre;64.5
+24049;Biscuit sec, sablé, galette ou palet, au beurre;66.8
+24050;Biscuit sec, sablé, galette ou palet, au beurre, au chocolat;63.5
+24051;Biscuit (génoise), nappé de chocolat, type barquette;59.5
+24052;Biscuit sec (tartelette), nappé au chocolat, préemballé;59.7
+24054;Biscuit sec, sablé, galette ou palet, aux fruits;66.3
+24056;Florentin (biscuit sec au chocolat et aux amandes);50.7
+24057;Biscuit sec, sablé, fourré aux fruits type lunette de Romans;69.2
+24061;Biscuit meringué fourré (chocolat, noisette, noix de coco…), nappé ou sur base de chocolat;54.5
+24070;Biscuit sec à la noix de coco;65.4
+24071;Sablé pâtissier, artisanal;59.4
+24224;Biscuit au chocolat fourré ("sandwiché") parfum vanille, rond, noir et blanc;69.2
+24225;Goûter sec fourré ("sandwiché") parfum lait ou vanille;70
+24230;Goûter sec fourré ("sandwiché") parfum chocolat, au blé complet;69.3
+24231;Goûter sec fourré ("sandwiché") parfum chocolat;67.5
+24240;Goûter sec fourré ("sandwiché") parfum fruits;73.6
+24300;Gaufrette (éventail, cigarette…), sans fourrage;80
+24311;Gaufrette fourrée et/ou enrobée de chocolat;56.6
+24312;Gaufrette fourrée, aux fruits à coque (noisette, amande, praliné, etc.), avec ou sans chocolat;49
+24313;Gaufrette, fourrée vanille;60.1
+24320;Gaufrette fourrée, aux fruits;81
+24370;Crêpe dentelle nature;73.1
+24371;Crêpe dentelle, nappée de chocolat;67.4
+24430;Biscuit sec aux oeufs à la cuillère (cuiller) ou boudoir;74.5
+24441;Biscuit sec, type langue de chat ou cigarette russe;72.7
+24520;Meringue;93.2
+24614;Biscuit sec croquant aux amandes (ex. canistrelli);68.2
+24615;Biscuit sec fin ou tuile, aux amandes;68
+24616;Biscuit sec fin ou tuile, saveur citron ou orange;69.7
+24630;Madeleine, pur beurre, préemballée;52.4
+24631;Madeleine au chocolat (nappage, pépites ou fourrage…), préemballée;53.7
+24632;Madeleine ordinaire, préemballée;55.3
+24654;Biscuit sec ou galette à l'avoine, nappée de chocolat;61.3
+24655;Biscuit sec ou galette à l'avoine;63.9
+24656;Cookie aux cranberries et au chocolat blanc, préemballé;65.9
+24657;Biscuit sec, type batonnet, stick, vrille ou torsade, nappé de chocolat;63.1
+24658;Biscuit sec feuilleté, type palmier ou autres, nappé de chocolat;59.7
+24659;Biscuit sec feuilleté, type palmier ou autres, préemballé;56.8
+24660;Biscuit sec feuilleté, type palmier ou autres, artisanal;47.8
+24663;Tarte aux poires amandine;37.7
+24664;Gâteau aux amandes type financier, préemballé;44.3
+24666;Mille-feuille;43.7
+24674;Gâteau moelleux sans gluten (cake, madeleine…), préemballé;50.7
+24675;Gâteau moelleux sans gluten (cake, brownie…), au chocolat, préemballé;49.6
+24676;Cookie au chocolat et aux fruits à coque (noisettes, amandes, noix de pécan…), préemballé;57
+24678;Biscuit (génoise), nappé aux fruits, type barquette;74.4
+24679;Biscuit sec (tartelette), nappé aux fruits, préemballé;71.3
+24680;Biscuit moelleux fourré à l'orange et enrobé de sucre glace;80
+24684;Cookie au chocolat, préemballé;61
+24685;Cône ou cornet classique, pour glace;80.4
+24686;Biscuit (génoise), fourré aux fruits (ex : orange, cerise…), nappé de chocolat;66.6
+24687;Cookie aux pépites de chocolat et à la noix de coco, préemballé;54.5
+24689;Biscuit pour bébé;73.3
+24998;Poisson blanc en sauce, préemballé (aliment moyen);4.67
+24999;Dessert (aliment moyen);32.9
+25001;Blanquette de veau, préemballée;3.1
+25002;Cassoulet, appertisé;9.41
+25003;Choucroute garnie, préemballée;2.8
+25009;Hachis parmentier à la viande, préemballé;9.39
+25010;Petit salé ou saucisse aux lentilles, préemballé;8.89
+25013;Pot-au-feu, préemballé;3.2
+25018;Ratatouille cuisinée, préemballée;4.97
+25019;Ravioli au boeuf, sauce tomate, appertisé;12.5
+25020;Soufflé au fromage;4.75
+25026;Épinard à la crème, préemballé;4.1
+25029;Couscous au mouton;12.2
+25031;Paëlla, préemballée;17.1
+25033;Boeuf bourguignon, préemballé;4.17
+25037;Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cru;8.39
+25038;Gratin ou cassolette de poisson et / ou fruits de mer, préemballé, cuit;5.28
+25043;Couscous à la viande ou au poulet, allégé en matière grasse, préemballé,;11.5
+25052;Gratin d'aubergine, préemballé;5.5
+25056;Gratin dauphinois, préemballé;14.5
+25057;Poêlée de pommes de terre préfrites, lardons ou poulet, et autres, sans légumes verts, préemballée;17
+25058;Canard en sauce (poivre vert, chasseur, etc.), préemballé;10.2
+25063;Lapin à la moutarde, préemballé;0.5
+25065;Boeuf aux carottes, préemballé;2.91
+25071;Potée auvergnate (chou et porc);4.85
+25073;Endive au jambon, préemballée;4.71
+25077;Saumon sauce à l'oseille, préemballé;8.23
+25081;Lasagnes ou canellonis à la viande (bolognaise), préemballés;13.5
+25085;Pâtes à la bolognaise (spaghetti, tagliatelles…), préemballées;13.6
+25086;Poisson blanc à la bordelaise (chapelure, huile…), préemballé;5.3
+25088;Riz cantonais, préemballé;23.6
+25089;Cordon bleu de volaille, préemballé;14.6
+25098;Cassoulet au porc, appertisé;8.6
+25099;Cassoulet au canard ou oie, appertisé;10.1
+25101;Gratin de chou-fleur, préemballé;3.3
+25103;Tomate farcie, préemballée;2.95
+25106;Chou farci, préemballé;2
+25107;Couscous au poisson;14.2
+25108;Samossa ou samoussa ou brick garni, préemballé, cuit;16.5
+25110;Ravioli chinois à la vapeur à la crevette, cuit;23.2
+25111;Chili con carne, préemballé;13
+25121;Coq au vin;4
+25122;Gratin de pâtes au jambon, préemballé;16.4
+25123;Moussaka, préemballée;5.16
+25124;Navarin d'agneau aux légumes;3.85
+25125;Paupiette de veau;4.67
+25126;Paupiette de volaille;8.8
+25127;Couscous royal (avec plusieurs viandes), préemballé;14
+25128;Poisson blanc à la provençale ou niçoise (sauce tomate), préemballé;3.1
+25131;Lasagnes ou cannellonis aux légumes, préemballées, cuits;10.1
+25135;Pâtes à la carbonara (spaghetti, tagliatelles…), préemballées;14.2
+25137;Tartiflette (pommes de terre, reblochon, lardons…), préemballée;13.5
+25138;Couscous au poulet;15.6
+25139;Lasagnes ou cannellonis au poisson, préemballées;13
+25140;Poisson blanc à la florentine (sauce aux épinards), préemballé;2
+25141;Poisson blanc à la marinière (sauce aux oignons, vin blanc, moules), préemballé;2.2
+25142;Poisson blanc à la sauce moutarde, préemballé;5.4
+25143;Poisson blanc à la parisienne (sauce aux champignons), préemballé;3
+25145;Poisson blanc à l'estragon, préemballé;4.2
+25146;Poisson blanc sauce oseille, préemballé;3
+25149;Pâtes fraîches farcies (ex : raviolis, tortellinis, ravioles du Dauphiné), au fromage, préemballées, cuites;26.8
+25150;Couscous de légumes, préemballé;16.4
+25151;Feuilleté ou friand au poisson et/ou fruits de mer, préemballé, à cuire;27.9
+25152;Couscous à la viande, préemballé;12.5
+25154;Gratin de poisson et purée ou brandade aux pommes de terre ou parmentier de poisson, préemballé;8.57
+25155;Pâtes fraîches farcies (ex : raviolis, tortellinis), au fromage et aux légumes, préemballées, cuites;27.8
+25157;Pâtes fraîches farcies (ex : raviolis, tortellinis), au boeuf (ex : bolognaise), préemballées, crues;40.3
+25158;Pâtes fraîches farcies (ex : raviolis, tortellinis), au boeuf (ex : bolognaise), préemballées, cuites;25.1
+25159;Tajine de mouton, préemballé;4.5
+25162;Gratin de légumes, préemballé;6.91
+25163;Boulettes au boeuf, cuites;5.65
+25164;Osso buco de veau à la milanaise (jarret de porc , légumes, vin blanc);3.5
+25169;Spécialité chinoise type bouchée à la vapeur, préemballée, cuite;28
+25172;Viande en sauce (aliment moyen);4.23
+25173;Escalope panée, viennoise ou milanaise, veau, cuite;12.6
+25174;Poulet au curry et au lait de coco, préemballé;4.07
+25175;Meloukhia, plat à base de boeuf et corète, fait maison;1.2
+25181;Pâtes fraîches farcies (ex : raviolis, tortellinis, ravioles du Dauphiné), au fromage, préemballées, crues;37.3
+25182;Pâtes fraîches farcies (ex : raviolis, tortellinis), au fromage et aux légumes, préemballées, crues;41.4
+25183;Nouilles aux crevettes, préemballées, sautées/poêlées;12.6
+25186;Boulettes au porc et au boeuf (à la suédoise), préemballées, crues;4.8
+25187;Risotto, aux légumes, préemballé;18.4
+25188;Risotto, aux fruits de mer, préemballé;12.5
+25189;Risotto, aux fromages, préemballé;30.9
+25190;Poulet basquaise, préemballé;2.5
+25192;Ravioli aux légumes, à la sauce tomate, appertisés;13.5
+25193;Pâtes fraîches farcies (ex : raviolis, tortellinis), aux légumes, préemballées, cuites;20.9
+25194;Boulettes au boeuf et à l'agneau (type kefta), préemballées, crues;9.7
+25195;Parmentier de canard, préemballé, à cuire;8.51
+25196;Riste d'aubergines (aubergines, tomates, oignons), préemballée;10.6
+25198;Pâtes en sauce aux fromages (spaghetti, tagliatelles…), préemballées;15.9
+25199;Palet ou galette de légumes, préfrit, surgelé;8.67
+25200;Palette à la diable, préemballée;1
+25201;Langue de boeuf sauce madère, préemballée;4.5
+25203;Pâtes fraîches farcies (ex : raviolis, tortellinis), aux légumes, préemballées, crues;41.4
+25204;Tajine de poulet, préemballé;14.4
+25205;Chop suey (porc ou poulet, légumes), préemballé;7.8
+25207;Porc au caramel, préemballé;11.4
+25208;Palet ou galette de légumes, préfrit, surgelé, cuit;8.45
+25210;Saumon farci, préemballé;0.4
+25211;Boulettes au boeuf, à la sauce tomate, préemballées;5.5
+25213;Paupiette de veau, préemballée, rôtie/cuite au four;0.48
+25216;Pâtes fraîches farcies (ex : raviolis, tortellinis), cuites (aliment moyen);25.6
+25217;Feuille de vigne farcie au riz ou dolmas, égouttée, préemballée;18.6
+25219;Lasagnes ou cannellonis aux légumes et au fromage de chèvre, préemballés, cuits;14
+25221;Boulettes au boeuf et à l'agneau (type kefta), préemballées, cuites;7.5
+25222;Boulettes au porc et au boeuf (à la suédoise), préemballées, cuites;7.7
+25223;Bouchées ou émincé végétal au soja et blé (convient aux véganes ou végétaliens), préemballé;6.76
+25224;Bouchées ou émincé au soja et blé (ne convient pas aux véganes ou végétaliens), préemballé;8.19
+25225;Nuggets ou croquette panée de blé (sans soja), préemballé;22.4
+25226;Nuggets ou croquette panée de soja et blé (ne convient pas aux véganes ou végétaliens), préemballé;18.5
+25227;Nuggets ou croquette panée de soja et blé (convient aux véganes ou végétaliens), préemballé;19.7
+25228;Pané soja et blé (ne convient pas aux véganes ou végétaliens);16.8
+25229;Bâtonnet pané soja et blé (convient aux véganes ou végétaliens), préemballée;18.8
+25230;Pané soja, blé et fromage, type cordon bleu, préemballé;15.1
+25231;Ravioli au tofu, à la sauce tomate, préemballés;12.5
+25232;Saucisse végétale au blé ou seitan, préemballé;7.53
+25233;Galette de céréales au fromage (sans soja), préemballée;27.8
+25234;Galette de céréales aux légumes (sans soja), préemballée;28
+25238;Gratin de légumes, fait maison;3.59
+25242;Paëlla (poulet fruit de mer, chorizo, colin), fait maison;22
+25243;Nouilles asiatiques instantanées, aromatisées, cuites;21.1
+25396;Feuilleté ou friand jambon fromage, préemballé;22.7
+25398;Feuilleté ou friand au fromage, préemballé, à cuire;26.2
+25399;Feuilleté ou friand aux escargots, préemballé;23.1
+25401;Feuilleté ou friand au fromage, préemballé, cuit;28.1
+25402;Feuilleté ou friand à la viande, préemballé;27.3
+25403;Hot-dog, préemballé;26.3
+25404;Pizza au fromage ou pizza margherita, préemballée;29.6
+25405;Quiche lorraine, préemballée;21.5
+25409;Crêpe ou galette béchamel et jambon, préemballée;24.3
+25410;Crêpe ou galette béchamel, jambon et fromage, préemballée;16.3
+25411;Crêpe ou galette béchamel et champignon, préemballée, surgelée;20
+25412;Bouchée à la reine, à la viande/volaille/quenelle;24.5
+25413;Hamburger, de restauration rapide;29.5
+25414;Cheeseburger, de restauration rapide;22.3
+25415;Double cheeseburger, de restauration rapide;19.4
+25416;Burger au poisson, de restauration rapide;26.7
+25417;Tarte aux légumes, préemballée;21.8
+25418;Croissant au jambon fromage, fait maison;24.8
+25419;Rouleau de printemps;16.6
+25428;Sandwich grec ou kebab, pita, crudités;17
+25429;Sandwich grec ou kebab, baguette, crudités;29.9
+25431;Sandwich baguette, thon crudités mayonnaise, fait maison;32.1
+25433;Accra de poisson, préemballé;15.1
+25434;Sandwich panini, jambon cru mozzarella, tomates;25.7
+25435;Pizza jambon fromage, préemballée;26.2
+25437;Gougère;22.7
+25438;Samoussa ou samossa ou brick garni, fait maison, cuit;8.48
+25444;Tarte au fromage, préemballée;20
+25454;Tarte à la provençale, préemballée;21.8
+25456;Sushi ou maki aux produits de la mer;26.9
+25457;Pizza à la viande, type bolognaise, préemballée;27
+25459;Burritos au boeuf;14.3
+25460;Fajita au poulet, préparé maison avec un kit;16
+25462;Pizza au chorizo ou salami, préemballée;24.7
+25463;Pizza aux fruits de mer, préemballée;25.2
+25464;Pizza au saumon, préemballée;26
+25468;Pizza au chèvre et lardons, préemballée;26.5
+25472;Pizza aux légumes ou pizza 4 saisons, préemballée;25.1
+25475;Sandwich baguette, jambon, oeuf, crudités, beurre;31.7
+25476;Sandwich baguette, poulet crudités mayonnaise, fait maison;34.9
+25477;Pizza champignons fromage, préemballée;24.2
+25478;Pizza aux fromages, préemballée;30.5
+25485;Sandwich baguette, jambon emmental, préemballé;27.9
+25488;Sandwich baguette, saumon fumé beurre;41.7
+25490;Sandwich baguette, thon maïs crudités, préemballé;23.9
+25501;Sandwich panini, trois fromages;25
+25502;Burger au poulet, de restauration rapide;23.8
+25503;Bouchée à la reine, au poisson et fruits de mer, faite maison;13.7
+25504;Brochette de volaille, crue;0.8
+25505;Brochette de boeuf, crue;0
+25506;Brochette mixte de viande;1.02
+25508;Feuilleté ou friand jambon fromage, fait maison;29.4
+25509;Préparation à base de fromage(s) pour fondue savoyarde, préemballée;3.4
+25510;Gnocchi à la pomme de terre, cuit;34.1
+25511;Légumes farcis (sauf tomate);3.6
+25512;Nuggets ou croquette panée de volaille, préemballé;18
+25513;Pan bagnat;27.8
+25516;Pizza (aliment moyen);27.4
+25517;Sandwich baguette, jambon beurre, fait maison;35.1
+25518;Sandwich baguette, camembert beurre, fait maison;34.8
+25519;Sandwich baguette, pâté cornichons;33.5
+25520;Sandwich baguette, saucisson beurre, fait maison;35.2
+25521;Sandwich baguette, jambon emmental beurre;30.2
+25522;Sandwich (aliment moyen);30.3
+25523;Toasts ou canapés salés, garnitures diverses, préemballés;22.4
+25524;Tomate à la provençale, fait maison;6.55
+25525;Sauce tomate cuisinée pour pizza;4.71
+25528;Pissaladière, préemballée;26.3
+25529;Tarte à l'oignon, préemballée;23.5
+25530;Sandwich baguette, crudités diverses mayonnaise;30.6
+25531;Sandwich baguette, dinde crudités mayonnaise;31.2
+25532;Sandwich baguette, oeuf crudités mayonnaise;31.6
+25533;Sandwich baguette, porc crudités mayonnaise;31.2
+25535;Sandwich baguette, merguez ketchup moutarde;32.7
+25536;Sandwich baguette, salami beurre;33.9
+25537;Carpaccio de saumon avec marinade, fait maison;0.22
+25538;Carpaccio de boeuf, avec marinade (huile, herbes, fromage), fait maison;0.55
+25539;Brochette de poisson;0.86
+25540;Brochette de crevettes;1.6
+25541;Brochette d'agneau;2.54
+25542;Croque-madame, fait maison;16.1
+25543;Sandwich baguette (aliment moyen);33.2
+25546;Fromage pané au jambon, préemballé;15.3
+25547;Croque-monsieur, préemballé;26.1
+25548;Pizza jambon fromage champignons ou pizza royale, reine ou regina, préemballée;25.9
+25549;Crêpe ou galette béchamel et fromage, préemballée;17
+25550;Flammenkueche ou tarte flambée aux lardons, préemballée;31.8
+25551;Beignet de viande, volaille ou poisson, fait maison, cuit;10
+25552;Crêpe ou galette béchamel, jambon et fromage et champignon, préemballée;14.7
+25553;Tarte ou tourte aux poireaux, préemballée;20.9
+25555;Tarte au saumon, préemballée;24.2
+25556;Beignet de légumes;12.1
+25557;Brick à l'oeuf, fait maison, cuit;12.3
+25558;Samossa ou samoussa ou brick au boeuf, fait maison, cuit;33.5
+25559;Brick à la pomme de terre, fait maison, cuit;19.6
+25560;Tourte au riesling (porc, riesling, champignons), préemballée;23.7
+25561;Tarte à la tomate, préemballée;23.4
+25562;Crêpe ou galette complète (oeuf, jambon, fromage), préemballée;15.2
+25564;Tarte aux noix de Saint-Jacques, préemballée;21.7
+25565;Yakitori (brochettes japonaises grillées en sauce);9.3
+25566;Brochette de porc, crue;2.1
+25568;Pastilla au poulet, préemballée;14.1
+25570;Pizza aux lardons, oignons et fromage, préemballée;28.3
+25571;Falafel ou boulette de pois-chiche et/ou fève, vente à emporter;18.7
+25572;Crêpe ou galette aux noix de Saint-Jacques, préemballée;15.5
+25573;Tarte ou quiche salée (aliment moyen);24.3
+25575;Sandwich pain de mie complet, thon crudités, préemballé;24.3
+25576;Sandwich pain de mie complet, jambon fromage, préemballé;23.8
+25577;Sandwich pain de mie complet, poulet crudités, préemballé;23
+25578;Feuilleté ou friand salé (aliment moyen);27.5
+25580;Bouchée à la reine, garnie (aliment moyen);19.1
+25581;Crêpe ou galette béchamel et champignon, préemballée, cuite;18.5
+25582;Nem ou pâté impérial, au poulet, préemballé, cuit;20.9
+25583;Nem ou pâté impérial, au porc, préemballé, cuit;22.6
+25584;Nem ou pâté impérial, aux crevettes et/ou au crabe, préemballé, cuit;23.7
+25585;Brochette de boeuf, cuite;0.33
+25586;Brochette de volaille, cuite;1.39
+25587;Parmentier de canard, préemballé, cuit;10.5
+25588;Gratin de légumes en sauce blanche type béchamel, préemballé, cuit;6.74
+25589;Boulette végétale au soja et/ou blé, préemballée;7.98
+25590;Falafel ou boulette de pois-chiche et/ou fève, préemballé;17.7
+25591;Galette ou pavé aux lentilles, soja et légumes, préemballé;16.7
+25592;Galette ou pavé au blé (seitan) et légumes, préemballé;20.8
+25593;Galette ou pavé au blé et soja (convient aux véganes ou végétaliens), préemballé;8.15
+25594;Galette ou pavé au blé et soja (ne convient pas aux véganes ou végétaliens), préemballé;13.3
+25595;Galette ou pavé au soja et fromage, préemballé;6.08
+25596;Galette ou pavé au soja et légumes, préemballé;8.36
+25597;Galette ou pavé au soja, fromage et légumes, préemballé;7.72
+25598;Seitan, préemballé;6.74
+25599;Sandwich pain de mie complet, jambon, préemballé;26.3
+25600;Salade de céleri rémoulade, préemballée;3.14
+25601;Salade de thon et légumes, appertisée;8.13
+25602;Salade composée avec viande ou poisson, appertisée;6.4
+25604;Salade verte, crue, sans assaisonnement;1.5
+25605;Champignons à la grecque, préemballés;3.53
+25606;Salade de pommes de terre, faite maison;9.9
+25608;Taboulé ou salade de semoule aux légumes, préemballé;23.7
+25609;Salade de pomme de terre à la piémontaise, préemballée;8.87
+25610;Salade de museau de boeuf, avec sauce, préemballée;0.8
+25614;Salade de riz, appertisée;16.1
+25615;Salade de pâtes au fromage et légumes, avec sauce;13.7
+25616;Crudité, sans assaisonnement (aliment moyen);3.06
+25619;Salade de pâtes aux légumes et poisson ou viande, avec sauce, préemballée;14.2
+25620;Guacamole, préemballé;4.64
+25621;Houmous, préemballé;9
+25623;Tarte au maroilles ou flamiche au maroilles, préemballée;23
+25624;Caviar d'aubergine, préemballé;4.4
+25625;Crêpe ou galette au poisson et / ou fruits de mer, préemballée;15
+25626;Macédoine de légumes en salade, avec sauce, préemballée;3.47
+25628;Salade César au poulet (salade verte, fromage, croûtons, sauce), préemballée;4.88
+25629;Salade végétarienne à base de boulgour et/ou quinoa et légumes, préemballée;17.4
+25632;Sandwich baguette, thon crudités mayonnaise, vente à emporter;28.8
+25633;Sandwich baguette, jambon beurre, vente à emporter;38.8
+25634;Sandwich baguette, jambon emmental, vente à emporter;34.5
+25635;Lasagnes ou cannellonis au fromage et aux épinards, préemballés;11.4
+25638;Sandwich baguette, poulet crudités mayonnaise, vente à emporter;29.7
+25639;Sandwich baguette, saucisson beurre, vente à emporter;36.9
+25640;Sandwich baguette, camembert beurre, vente à emporter;32.9
+25641;Sandwich pain de mie complet, saucisson ou rosette, préemballé;26.3
+25642;Salade de céleri et carotte rémoulade, préemballée;5.43
+25643;Burger au poulet, préemballé;25.2
+25644;Cheeseburger, préemballé;22.7
+25645;Sandwich pain de mie complet, bacon crudités, préemballé;25.8
+25646;Wrap végétarien fromage crudités;19.5
+25647;Wrap poulet crudités;23.6
+25648;Wrap jambon crudités;25.2
+25649;Crêpe ou galette chèvre, lardon, préemballée;16.3
+25650;Sandwich pain de mie complet, thon oeuf crudités, préemballé;23.1
+25651;Sandwich pain de mie complet, saumon fumé, préemballé;24.1
+25652;Sandwich pain de mie complet, jambon oeuf crudités, préemballé;25.6
+25653;Sandwich pain de mie complet, jambon fromage crudités, préemballé;22.9
+25654;Sandwich pain de mie complet, jambon crudités, préemballé;22.4
+25655;Sandwich pain viennois, jambon oeuf crudités, préemballé;26.6
+25656;Sandwich pain viennois, thon oeuf crudités, préemballé;26.6
+25657;Sandwich pain viennois, poulet oeuf crudités, préemballé;27
+25658;Sandwich pain viennois, poulet crudités, préemballé;26.4
+25659;Sandwich pain polaire, poulet crudités, préemballé;28.1
+25660;Sandwich pain polaire, saumon, préemballé;27.2
+25661;Sandwich pain polaire, jambon fromage, préemballé;27.2
+25662;Sandwich pain de mie complet, poulet, préemballé;25.3
+25663;Sandwich baguette, poulet crudités, préemballé;28.2
+25664;Salade de pomme de terre au thon, préemballée;8.13
+25665;Salade de pomme de terre à la saucisse, préemballée;8.75
+25666;Salade composée à base de crudités, charcuterie et fromage, avec sauce, préemballée;4.96
+25667;Salade composée à base de crudités et produits de la mer, avec sauce, préemballée;7.58
+25668;Salade composée à base de crudités, oeuf et produits de la mer, avec sauce, préemballée;3.77
+25669;Salade composée à base de crudités, poulet et fromage, avec sauce, préemballée;5.28
+25670;Salade composée à base de crudités et poulet, avec sauce, préemballée;4.28
+25671;Pizza au chèvre, préemballée;27.1
+25674;Nem ou pâté impérial, préemballé, cuit (aliment moyen);22.4
+25900;Soupe aux lentilles, préemballée à réchauffer;7.64
+25901;Soupe à la volaille et aux légumes, préemballée à réchauffer;2.6
+25903;Soupe aux légumes variés, préemballée à réchauffer;4.5
+25904;Soupe de poissons et/ou crustacés, préemballée à réchauffer;2.71
+25905;Soupe aux légumes variés, déshydratée reconstituée;5.7
+25907;Soupe aux poireaux et pommes de terre, préemballée à réchauffer;5.12
+25908;Soupe à la volaille et aux vermicelles, préemballée à réchauffer;3.28
+25909;Bouillon de viande et légumes type pot-au-feu, prêt à consommer;0.24
+25910;Soupe à l'oignon, préemballée à réchauffer;4.26
+25912;Soupe aux champignons, préemballée à réchauffer;4.1
+25913;Soupe à la carotte, préemballée à réchauffer;4.03
+25914;Soupe à la tomate, préemballée à réchauffer;5.88
+25915;Soupe chorba frik, à base de viande et de frik;5.4
+25916;Soupe minestrone, préemballée à réchauffer;4.97
+25917;Soupe au pistou, déshydratée reconstituée;4.77
+25919;Soupe de poissons et/ou crustacés, déshydratée reconstituée;5.66
+25923;Soupe asiatique, avec pâtes, déshydratée reconstituée;5.69
+25924;Soupe marocaine, déshydratée reconstituée;6.43
+25925;Soupe aux poireaux et pommes de terre, déshydratée reconstituée;4.93
+25928;Soupe à la volaille et aux légumes, déshydratée reconstituée;4.58
+25930;Bouillon de boeuf, déshydraté reconstitué;0.36
+25932;Soupe aux asperges, déshydratée reconstituée;5.38
+25933;Soupe à la tomate et aux vermicelles, préemballée à réchauffer;6.09
+25934;Soupe aux céréales et aux légumes, déshydratée reconstituée;6.8
+25935;Soupe à la tomate, déshydratée reconstituée;6.45
+25936;Soupe aux champignons, déshydratée reconstituée;4.86
+25942;Soupe à l'oignon, déshydratée reconstituée;3.36
+25945;Soupe au potiron, préemballée à réchauffer;4.48
+25947;Bouillon de volaille, déshydraté reconstitué;0.28
+25948;Bouillon de légumes, déshydraté reconstitué;0.51
+25949;Soupe à la tomate et aux vermicelles, déshydratée reconstituée;5.36
+25950;Soupe à la volaille et aux vermicelles, déshydratée reconstituée;3.85
+25953;Soupe au pistou, préemballée à réchauffer;3.94
+25954;Soupe au potiron, déshydratée reconstituée;4.95
+25955;Soupe asiatique, avec pâtes, préemballée à réchauffer;4.06
+25956;Soupe minestrone, déshydratée reconstituée;5.56
+25957;Soupe au cresson, déshydratée reconstituée;3.95
+25958;Soupe au cresson, préemballée à réchauffer;5.4
+25962;Soupe aux légumes avec fromage, préemballée à réchauffer;4.77
+25963;Soupe aux légumes verts, préemballée à réchauffer;3.96
+25964;Soupe aux légumes verts, déshydratée reconstituée;4.84
+25965;Soupe aux pois cassés, préemballée à réchauffer;5.69
+25967;Soupe froide type gaspacho ou gazpacho, préemballée;3.21
+25968;Soupe aux asperges, préemballée à réchauffer;3.8
+25969;Soupe (aliment moyen);4.81
+25970;Bouillon de viande et légumes type pot-au-feu, non dégraissé, déshydraté;28.9
+25971;Bouillon de viande et légumes type pot-au-feu, dégraissé, déshydraté;30.9
+25972;Soupe miso, déshydratée reconstituée;2.37
+25973;Soupe aux légumes et aux vermicelles, déshydratée reconstituée;6.19
+25974;Soupe aux légumes et aux vermicelles, préemballée à réchauffer;5.4
+25975;Soupe au boeuf et aux vermicelles, déshydratée reconstituée;4.29
+25976;Soupe asiatique, avec poulet et pâtes, préemballée à réchauffer;6.3
+25990;Mahi-mahi, chair, cuit;1.47
+25991;Mahi-mahi, chair, cru;1.15
+25992;Saumon fumé, aux cinq baies;1.44
+25993;Saumon fumé, à l'aneth et au citron;0.37
+25994;Maquereau, filet grillé, appertisé, en sauce, égoutté;0.96
+25996;Saumon, cuit, sans précision (aliment moyen);0.61
+25997;Cabillaud, cuit, sans précision (aliment moyen);0
+25998;Hareng fumé, doux;0.44
+25999;Anchois, filets, roulés aux câpres, salés, à l'huile, semi-conserve, égouttés;1.56
+26000;Anchois, filets, marinés à l'huile, semi-conserve, égouttés;0.47
+26001;Bar rayé ou bar d'Amérique, cru;0
+26002;Carrelet ou plie ou plie commune, pané, frit;15.2
+26003;Carrelet ou plie ou plie commune, cuit à la vapeur;0
+26004;Oeufs de lompe ou oeufs de lump, semi-conserve;1.01
+26005;Caviar, semi-conserve;0
+26006;Lieu ou colin d'Alaska, cru;0.51
+26008;Églefin, cuit à la vapeur;0
+26009;Flétan de l'Atlantique ou flétan, cru;0
+26010;Hareng mariné ou rollmops, préemballé;1.95
+26011;Hareng, cru;0
+26012;Hareng, frit;0
+26013;Hareng fumé, au naturel;0.5
+26014;Hareng, grillé/poêlé;1
+26016;Limande-sole, panée, frite;11.9
+26017;Limande-sole, cuite à la vapeur;1.9
+26018;Lotte ou baudroie, crue;0
+26019;Maquereau, rôti/cuit au four;0
+26020;Maquereau, frit;0
+26021;Merlan, frit;0.55
+26022;Merlan, cuit à la vapeur;0
+26023;Cabillaud, rôti/cuit au four;0
+26024;Morue, salée, bouillie/cuite à l'eau;0
+26025;Cabillaud, cuit à la vapeur;0
+26026;Mulet, rôti/cuit au four;0
+26027;Pilchard, sauce tomate, appertisé, égoutté;1.5
+26028;Nuggets ou croquette panée de poisson, préemballé;18.4
+26029;Poisson pané, surgelé, cru;15.6
+26030;Poisson pané, frit;13.5
+26031;Raie, rôtie/cuite au four;0
+26033;Roussette ou petite roussette ou saumonette, cuite;0
+26034;Sardine, à l'huile, appertisée, égouttée;0.31
+26035;Sardine, sauce tomate, appertisée, égouttée;1.83
+26036;Saumon, élevage, cru;0
+26037;Saumon fumé;0.13
+26038;Saumon, cuit à la vapeur;0.9
+26039;Thon, au naturel, appertisé, égoutté;0
+26040;Sardine, à l'huile d'olive, appertisée, égouttée;0.11
+26041;Thon, rôti/cuit au four;0
+26042;Turbot, sauvage, cru;0
+26043;Cabillaud, cru;0
+26044;Merlu, cru;0
+26046;Surimi, bâtonnets, tranche ou râpé saveur crabe;11.8
+26047;Lieu noir, surgelé, cru;0
+26048;Merlu, filet, surgelé, cru;1.7
+26051;Maquereau, cru;0.93
+26052;Raie, crue;0.5
+26053;Thon, cru;2.72
+26055;Carrelet ou plie ou plie commune, cru;0
+26056;Oeufs de cabillaud, fumés, semi-conserve;0.1
+26057;Limande, crue;0
+26058;Sole, crue;0
+26059;Sole, cuite à la vapeur;0
+26060;Sole, rôtie/cuite au four;0
+26061;Sole, bouillie/cuite à l'eau;0
+26062;Sole, frite;0
+26063;Rascasse ou rascasse de profondeur, crue;0
+26064;Thon albacore, cru;1
+26065;Sardine, crue;0
+26068;Thon listao ou bonite à ventre rayé, cru;0
+26069;Thon rouge, cru;0.59
+26072;Bar commun ou loup, cru;0.9
+26073;Raie, cuite au court-bouillon;0
+26074;Roussette ou petite roussette ou saumonette, crue;0
+26075;Loup de l'Atlantique, cru;0
+26076;Thon germon ou thon blanc, cru;0
+26077;Thon germon ou thon blanc, cuit à la vapeur sous pression;0
+26079;Anchois, cru;0
+26080;Dorade royale ou daurade ou vraie daurade, sauvage, crue;0.6
+26081;Lotte ou baudroie, grillée/poêlée;0
+26082;Espadon, cru;1
+26083;Éperlan, cru;0
+26084;Cardine franche, crue;0
+26085;Rouget-barbet de roche, cru;0
+26086;Maquereau, filet sauce tomate, appertisé, égoutté;5.5
+26087;Maquereau, fumé;0.92
+26088;Dorade royale ou daurade ou vraie daurade, élevage, crue;0
+26090;Haddock (fumé) ou églefin fumé;0
+26091;Mulet, cru;1.35
+26092;Truite de mer, crue;0.81
+26093;Espadon, rôti/cuit au four;0
+26094;Turbot, rôti/cuit au four;0.83
+26095;Merlan, cru;0
+26096;Maquereau, filet sauce moutarde, appertisé, égoutté;1.5
+26097;Maquereau, filet au vin blanc, appertisé, égoutté;1
+26098;Morue, salée, sèche;1.1
+26099;Dorade grise ou daurade grise, ou griset, crue;0
+26100;Bogue, crue;0.53
+26101;Bonite ou bonite à dos rayé, crue;0
+26102;Maquereau espagnol ou maquereau blanc ou billard, cru;0
+26103;Denté ou denté commun, cru;0.65
+26104;Saint-Pierre, cru;0
+26106;Grondin, cru;3.4
+26107;Corb, cru;0
+26108;Capelan, cru;0
+26109;Dorade rose ou daurade rose ou pageot rose, crue;0
+26110;Rouget-barbet de roche, vapeur;0
+26111;Saupe, crue;0.5
+26113;Chinchard, cru;0
+26119;Saumon, appertisé, égoutté;4.9
+26120;Merlu, cuit à l'étouffée;0
+26122;Églefin, cru;1.02
+26123;Maquereau, filet (grillé ou non), au naturel, appertisé, égoutté;0.018
+26124;Merlan, pané;13
+26125;Cabillaud ou morue du Pacifique, cru;0
+26126;Églefin, grillé/poêlé;0
+26127;Congre ou congre commun, cru;3.15
+26128;Grenadier (de roche), cru;0
+26129;Lieu jaune ou colin, cru;0
+26130;Julienne ou lingue, crue;0
+26133;Tacaud, cru;0
+26134;Lieu noir, cru;0
+26135;Limande-sole, crue;0
+26136;Sardine, grillée/poêlée;0
+26140;Poisson cuit (aliment moyen);0.32
+26141;Foie de morue, cru;1
+26142;Foie de morue, appertisé, égoutté;1
+26146;Vivaneau, cru;0
+26147;Vivaneau, cuit;0
+26148;Rascasse ou rascasse de profondeur, cuite à la vapeur;0
+26151;Oeufs de truite, semi-conserve;4
+26152;Lieu ou colin d'Alaska, fumé;0
+26153;Sabre, cru;0
+26154;Flétan du Groënland ou flétan noir ou flétan commun, cru;0
+26157;Carangue, cru;0
+26159;Coulirou, cru;0
+26161;Saumon, sauvage, cru;0
+26162;Requin, cru;1.34
+26166;Orphie commune, crue;3.06
+26168;Lompe, crue;0
+26170;Brème, cru;1.03
+26171;Omble chevalier, cru;0
+26172;Loup tacheté, cru;0
+26173;Sprat, cru;0.57
+26174;Turbot, cru;0
+26175;Corégone lavaret ou lavaret, cru;0
+26177;Anchois, filets, salés, à l'huile, semi-conserve, égouttés;0
+26178;Mérou, cru;0.72
+26179;Thon germon ou thon blanc, à l'huile d'olive, appertisé, égoutté;1.01
+26180;Thon à l'huile de tournesol, entier, appertisé, égoutté;0.76
+26181;Thon albacore, au naturel, appertisé, égoutté;3.67
+26192;Lieu jaune ou colin, cuit;0
+26194;Lingue bleue, crue;0
+26200;Sole tropicale ou sole-langue, crue;0.53
+26201;Turbot, élevage, cru;0
+26205;Bar commun ou loup (Méditerranée), sauvage, cru;0
+26206;Bar commun ou loup (Méditerranée), élevage, cru;0
+26208;Baudroie rousse ou Lotte, crue;0
+26210;Sébaste du nord ou grand sébaste, ou dorade sébaste, ou daurade sébaste, crue;0
+26211;Saumon, élevage, cuit au micro-onde;0
+26213;Hoki, tout lieu de pêche, cru;0
+26214;Hoki de Nouvelle-Zélande, cru;0
+26217;Saumon, élevage, bouilli/cuit à l'eau;0
+26219;Grondin perlon, cru;0
+26222;Dorade grise ou daurade grise ou griset, rôtie/cuite au four;1.43
+26223;Saumon argenté du Pacifique (coho), cru;0
+26229;Saumon, grillé/poêlé;0
+26230;Saumon, élevage, rôti/cuit au four;0.98
+26231;Sardine, filets sans arêtes à l'huile d'olive, appertisés, égouttés;1.16
+26232;Hareng fumé, à l'huile;2
+26233;Merlu blanc du Cap, surgelé, cru;0
+26234;Julienne ou lingue, cuite;0
+26235;Chinchard maigre, cru;0
+26236;Chinchard gras, cru;0
+26237;Hareng maigre, cru;0
+26238;Hareng gras, cru;0.77
+26239;Surimi, fourré au fromage frais;9.24
+26240;Joëls (petits poissons entiers) pour friture, crus;0
+26241;Empereur, filet, sans peau, cru;0
+26242;Thon à la tomate, miettes, appertisées, égouttées;4.33
+26243;Thon, à la catalane ou à l'escabèche (sauce tomate), appertisé;6
+26244;Rouget-barbet, filet avec peau, surgelé, cru (Thaïlande,Vietnam, Sénégal…);0
+26245;Thon à l'huile de tournesol, miettes, appertisées, égouttées;0
+26247;Flétan du Groënland ou flétan noir ou flétan commun, cuit à la vapeur;1.28
+26248;Sole, grillée/poêlée;0
+26249;Poisson blanc, cuit (aliment moyen);0.32
+26256;Ficelle picarde, préemballée;11.9
+26257;Salade de carottes râpées, avec sauce, préemballée;5.67
+26258;Salade de betterave, avec sauce, préemballée;5.11
+26259;Salade de chou et carotte ou coleslaw, avec sauce, préemballée;5.78
+26260;Salade de concombre à la crème/fromage blanc, préemballée;0.58
+26261;Salade de lentilles et saucisse fumée, préemballée;8.9
+26262;Salade grecque, avec sauce, préemballée;1.4
+26263;Salade de riz au thon et légumes, avec sauce, préemballée;16.8
+26264;Gnocchi à la pomme de terre, à cuire;35
+26265;Gnocchi à la semoule, à cuire;37
+26266;Croissant au jambon fromage, préemballé;22
+26267;Tarte épinard chèvre, préemballée;21.3
+26268;Tielle sétoise, préemballée;29.4
+26269;Taboulé ou salade de semoule au poulet, préemballé;20.1
+26270;Pizza au thon, préemballée;23.7
+26271;Pizza kebab, préemballée;26.6
+26272;Pizza au poulet, préemballée;28.2
+26273;Pizza type raclette ou tartiflette, préemballée;27.3
+26274;Pizza au speck ou jambon cru, préemballée;27.4
+26275;Oeufs de saumon du Pacifique, semi-conserve;5.16
+26276;Salade de pâtes au surimi, avec sauce, préemballée;14.1
+26277;Salade Alaska au surimi, ananas, carottes, avec sauce, préemballée;7.12
+26278;Salade de pâtes au poulet, fromage et crudités, avec sauce, préemballée;12.4
+26279;Salade de pâtes aux poulet, oeuf, fromage et crudités, avec sauce, préemballée;12.4
+26280;Salade de pâtes au jambon cru, fromage et crudités, avec sauce, préemballée;15.1
+26281;Salade de chou rouge, avec sauce, préemballée;4.73
+26282;Salade de pâtes au poulet et crudités, avec sauce, préemballée;13.5
+26692;Anchois, filets, marinés à l'orientale (huile, piments…), semi-conserve, égouttés;0.48
+26693;Anchois, filets, salés, à l'huile de tournesol, semi-conserve, égouttés;0.54
+26694;Anchois, filets, salés, à l'huile d'olive, semi-conserve, égouttés;1.36
+26695;Saumon, sauvage, fumé;0.048
+26696;Saumon, élevage, fumé;0.14
+26697;Sardine, à l'huile de tournesol, appertisée, égouttée;0.27
+26698;Sardine, à l'huile d'arachide, appertisée, égouttée;1.07
+26700;Anchois, filets, marinés, semi-conserve, égouttés (aliment moyen);0.48
+26998;Truite saumonée, sautée/poêlée;0
+26999;Anguille, cuite (aliment moyen);0
+27000;Anguille, rôtie/cuite au four;0
+27001;Anguille, bouillie/cuite à l'eau;0
+27002;Brochet, rôti/cuit au four;0
+27003;Carpe, élevage, crue;0
+27004;Carpe, rôtie/cuite au four;0
+27005;Perche ou perche européenne, rôtie/cuite au four;0
+27006;Truite, rôtie/cuite au four;0
+27007;Truite ou truite fario, cuite à la vapeur;0
+27008;Truite ou truite fario, élevage, crue;0
+27009;Truite arc en ciel, élevage, crue;0
+27010;Perche ou perche européenne, crue;0.6
+27011;Brochet, cru;1
+27012;Esturgeon d’Europe occidentale, cru;0.87
+27014;Truite arc en ciel, élevage, rôtie/cuite au four;0
+27015;Truite arc en ciel, élevage, cuite à la vapeur;0
+27016;Anguille, crue;2.06
+27017;Pangas, poisson-chat, machoiron, cru;0
+27018;Pangas, poisson-chat, machoiron, cuit;0
+27019;Tilapia, cru;0
+27021;Truite saumonée, crue;0
+27023;Lotte de rivière, crue;0
+27024;Sandre, cru;1.06
+27025;Perche du Nil, crue;0
+27029;Truite, élevage, fumée;3.17
+27030;Bar commun ou loup, rôti/cuit au four;1.02
+27031;Dorade royale ou daurade ou vraie daurade, rôtie/cuite au four;0
+28001;Porc, épaule crue;0.38
+28002;Porc, poitrine crue;0
+28009;Porc, palette crue;0
+28010;Porc, épaule cuite;0
+28100;Porc, côte crue;0.38
+28101;Porc, côte grillée/poêlée;0
+28102;Porc, rouelle de jambon crue;0
+28103;Porc, rouelle de jambon cuite;0
+28104;Porc, carré cru;0.4
+28105;Porc, carré cuit;0.6
+28202;Porc, filet maigre, en rôti, cuit;0
+28203;Porc, filet mignon cuit;0
+28204;Porc, filet mignon cru;0.4
+28205;Porc, viande, cuite (aliment moyen);0.22
+28300;Porc, rôti cru;0.5
+28301;Porc, rôti cuit;0.65
+28302;Porc, échine crue;0.1
+28400;Porc, travers cru;0.6
+28401;Porc, travers braisé;0
+28451;Porc, échine rôtie/cuite au four;0
+28460;Porc, escalope de jambon crue;0
+28461;Porc, escalope de jambon cuite;0
+28470;Porc, bardière découennée crue;0.1
+28471;Porc, gorge découennée crue;0.14
+28472;Porc, hachage sans jarret, sans bateau, découenné, dégraissé, désossé, cru;0.23
+28473;Porc, jambon sans jarret, sans bateau, découenné, dégraissé, désossé, cru;0.28
+28474;Porc, jambonneau arrière, découenné, dégraisssé, désossé, cru;0.28
+28475;Porc, maigre 90/10 cru;0.24
+28476;Porc, maigre 80/20 cru;0.26
+28477;Porc, palette, découennée, dégraissée, désossée, crue;0.25
+28479;Porc, poitrine cutter, sans mouille, crue;0.22
+28480;Porc, rôti filet avec chaînette, cru;0.37
+28501;Lardon nature, cru;1.01
+28502;Poitrine de porc en salaison, fumée, crue;0.79
+28503;Bresaola;0.49
+28504;Lardon nature, cuit;2
+28507;Poitrine de porc en salaison, nature, crue;0.76
+28530;Oreille de porc demi-sel;0.6
+28540;Pied de porc demi-sel;0.01
+28550;Poitrine de porc demi-sel;1.3
+28700;Jambon de porc à cuire ou jambon à rôtir/cuire au four;1.75
+28720;Lardon fumé, cru;0.35
+28723;Lardon, cru, à teneur réduite en sel;0.78
+28725;Lardon fumé, cuit;4.8
+28727;Filet de bacon;0.7
+28800;Jambon cru;4.27
+28801;Jambon cru fumé;0.98
+28803;Jambon cuit, fumé;0.79
+28804;Jambon cru fumé, allégé en matière grasse;0.1
+28811;Jambon de Bayonne;4.51
+28812;Jambon sec;0.48
+28844;Jambon sec de Parme;0.3
+28845;Jambon sec Serrano;0.76
+28850;Coppa;1
+28858;Pancetta ou poitrine roulée sèche;2.49
+28860;Viande des Grisons;0.56
+28900;Jambon cuit, supérieur;0.76
+28901;Jambon cuit, supérieur, avec couenne;0.91
+28902;Jambon cuit, supérieur, découenné;0.77
+28905;Jambon à l'os braisé;0.3
+28906;Jambon cuit, supérieur, découenné dégraissé;0.14
+28907;Jambon cuit, supérieur, dégraissé découenne, à teneur réduite en sel;0.74
+28910;Jambon cuit, choix;1.7
+28911;Épaule de porc, cuite, choix, découennée dégraissée;2.8
+28912;Jambon cuit, choix, avec couenne;0.55
+28913;Jambon cuit, choix, découenné dégraissé;1.88
+28917;Rond de jambon cuit;1.4
+28922;Dés, allumettes, râpé ou haché de jambon;2.08
+28924;Épaule de porc, cuite, standard, découennée dégraissée;2.89
+28925;Jambon cuit, de Paris, découenné dégraissé;1.08
+28927;Haché de volaille;3.5
+28929;Dés, allumettes, râpé ou haché de jambon de volaille;1.58
+28960;Jambonneau, cuit;5.43
+28963;Jambon de poulet ou blanc de poulet en tranche;1.39
+28964;Jambon de dinde ou blanc de dinde en tranche;0.023
+28965;Jambon de volaille ou blanc de volaille, à teneur réduite en sel, en tranche;1.6
+28976;Rôti de volaille en salaison, cuit;1.28
+29209;Boisson au soja et jus de fruits concentrés, préemballée;9.5
+30005;Chipolata cuite;0.8
+30011;Saucisse de Toulouse cuite;1.28
+30050;Chair à saucisse crue;0.6
+30051;Chair à saucisse, pur porc, crue;0
+30052;Farce porc et boeuf crue;4.4
+30104;Saucisse de Morteau;1.17
+30105;Saucisse de Montbéliard, à cuire;1.72
+30108;Saucisse de Morteau bouillie/cuite à l'eau;0
+30110;Saucisse de Toulouse crue;0.64
+30115;Chipolata crue;1
+30130;Saucisse de volaille façon charcutière;1.14
+30131;Saucisse de volaille type knack;1.82
+30134;Saucisse de Francfort;3.37
+30150;Merguez crue;1.15
+30155;Merguez, boeuf et mouton, cuite;1.8
+30156;Merguez, boeuf et mouton, crue;2.8
+30176;Saucisse de foie;0.9
+30181;Haché végétal à base de soja, préemballé;7.01
+30300;Saucisson sec;5.48
+30301;Saucisson sec pur porc;1.79
+30302;Saucisson sec pur porc, qualité supérieure;2.1
+30304;Rosette ou fuseau;4.86
+30308;Saucisson sec de Lyon pur porc;0.83
+30309;Saucisse sèche;4.04
+30311;Saucisson sec aux noix et/ou noisettes;1.78
+30312;Pavé au poivre (charcuterie);1.51
+30314;Saucisson sec allégé en matière grasse;1.57
+30315;Chorizo;1.24
+30316;Chorizo supérieur, doux ou fort, type saucisse sèche;1.87
+30317;Chorizo supérieur, doux ou fort, type charcuterie en tranches;1.47
+30350;Salami;2.59
+30351;Salami pur porc;0.75
+30366;Salami type danois;2.42
+30700;Saucisson à l'ail;0.56
+30701;Saucisson pur porc cuit;1.3
+30707;Saucisson brioché, cuit;20.9
+30730;Cervelas;1.56
+30731;Cervelas obernois;1
+30732;Cervelas à l'ail, pur porc;0.2
+30742;Saucisse de Strasbourg ou knack, à cuire;1.39
+30743;Saucisse de Strasbourg ou knack, à teneur réduite en sel, à cuire;1.5
+30746;Saucisse cocktail;1.46
+30764;Saucisse de jambon pur porc;3.96
+30780;Saucisse (aliment moyen);1.22
+30789;Mortadelle;0.69
+30790;Mortadelle, pur porc;4.46
+30791;Mortadelle, porc et boeuf;2.53
+30797;Mortadelle pistachée pur porc;0.42
+30801;Saucisson de cheval type cervelas;1.4
+30886;Gelée, autres fruits ou mélange de fruits (extra ou classique);61.9
+30887;Confiture, autres fruits ou mélange de fruits, allégée en sucres (extra ou classique);38
+30888;Marmelade ou confiture d'autres agrumes ou mélange d'agrumes (extra ou classique);59.5
+30889;Marmelade ou confiture d'orange, allégée en sucres;40.6
+30900;Charcuterie (aliment moyen);1.94
+30990;Confiture de mûre (extra ou classique);58.3
+30991;Gelée de mûre (extra ou classique);60
+30992;Confiture de rhubarbe (extra ou classique);58.6
+30993;Confiture de pêche (extra ou classique);59.5
+30994;Confiture de figue (extra ou classique);59.1
+30995;Confiture de fraise, allégée en sucres;40.3
+30996;Confiture d'abricot, allégée en sucres;40.5
+30997;Confiture de framboise, allégée en sucres;39.2
+30998;Gelée de framboise (extra ou classique);61
+30999;Confiture ou marmelade, tout type de fruits, sans précision sur la teneur en sucres (aliment moyen);57.1
+31000;Barre chocolatée biscuitée;61.4
+31001;Barre chocolatée non biscuitée enrobée;66.4
+31002;Barre à la noix de coco, enrobée de chocolat;60.2
+31004;Chocolat au lait, tablette;58.9
+31005;Chocolat noir 50 % de cacao environ, tablette;53
+31006;Confiture ou marmelade ou gelée, tout type de fruits, non allégée en sucres (aliment moyen);59.3
+31007;Chewing-gum, sucré;86.4
+31008;Miel;82.1
+31009;Chocolat au lait aux céréales croustillantes, tablette;60.6
+31010;Chocolat blanc, tablette;57.1
+31012;Barre ou confiserie chocolatée au lait;50.9
+31013;Sorbet, bâtonnet;24.8
+31014;Pâte de fruits;76.6
+31016;Sucre blanc;99.7
+31017;Sucre roux;98.1
+31018;Chocolat au lait aux fruits secs (noisettes, amandes, raisins, praline), tablette;48.7
+31020;Chocolat au lait sans sucres ajoutés, avec édulcorants, tablette;54.2
+31021;Ecorce d'orange confite;75.6
+31023;Marron glacé;77.5
+31024;Confiture de fraise (extra ou classique);60.5
+31026;Chocolat blanc aux fruits secs (noisettes, amandes, raisins, praliné) , tablette;48
+31027;Fruit confit;72.4
+31028;Bonbon dragéifié;89.9
+31030;Chocolat noir sans sucres ajoutés, avec édulcorants, en tablette;34.1
+31032;Pâte à tartiner chocolat et noisette;57.9
+31034;Sirop d'érable;67.2
+31035;Barre glacée chocolatée;37
+31036;Dragée amande;75.7
+31037;Confiture d'abricot (extra ou classique);59.7
+31038;Confiture de cerise (extra ou classique);58.1
+31039;Marmelade d'orange ou confiture d'orange (extra ou classique);59.3
+31040;Confiture de lait;61.7
+31041;Confiserie au chocolat dragéifiée;64.9
+31042;Cacahuète enrobée de chocolat dragéifiée;55.9
+31044;Sucre vanillé;98.6
+31046;Caramel liquide ou nappage caramel;81
+31047;Gélifiant pour confitures;62
+31050;Guimauve ou marshmallow;80.7
+31052;Praline;67.7
+31053;Confiture de prune, par ex. mirabelle, quetsche, reine-claude (extra ou classique);58.9
+31054;Chewing-gum, sans sucres;76
+31059;Bonbon dur et sucette;95.3
+31060;Bonbon gélifié;76.9
+31062;Confiture de framboise (extra ou classique);55.2
+31063;Bouchée chocolat fourrage fruits à coques et/ou praliné;51.5
+31064;Édulcorant à la saccharine;0
+31066;Rocher chocolat fourré praliné;51.4
+31067;Mélasse de canne;74.7
+31068;Confiture de myrtille (extra ou classique);58.9
+31069;Chocolat noir aux fruits (orange, framboise, poire), tablette;45.3
+31070;Chocolat noir aux fruits secs (noisettes, amandes, raisins, praline), tablette;40.7
+31071;Barre chocolatée aux fruits secs;57.6
+31072;Chocolat noir fourrage confiseur à la menthe;70.2
+31073;Gâteau moelleux fourré au chocolat et au lait, enrobé de chocolat, préemballé, rayon frais;42.4
+31074;Chocolat noir 70 % de cacao environ, de dégustation, tablette;26.9
+31076;Edulcorant à base de sucre et aspartame (petits morceaux);98.7
+31077;Fructose;99.8
+31080;Chocolat noir fourré praliné, tablette;52.4
+31081;Bonbon tendre, au caramel;79.1
+31082;Préparation de fruits divers (en taux de sucres : confitures allégées en sucres < préparations de fruits < confitures);47.3
+31083;Confiture, autres fruits ou mélange de fruits (extra ou classique);59.8
+31084;Chocolat au lait fourré au praliné, tablette;52.9
+31085;Chocolat noir 40% de cacao et plus, à pâtisser, tablette;51.4
+31087;Édulcorant à base d'extrait de stévia;0.3
+31089;Sirop d'agave;78
+31091;Bouchée/bonbon au chocolat fourrage gaufrettes ou biscuit;55.1
+31092;Calisson d'Aix en Provence;59.8
+31093;Guimauve ou marshmallow, enrobé de chocolat;67.5
+31094;Bonbon dur, au caramel;86.6
+31095;Gelée de groseille (extra ou classique);59.7
+31097;Bonbon tendre;84.3
+31098;Barre chocolat au lait avec nougat;60.5
+31100;Barre céréalière pour petit déjeuner au lait, au chocolat ou non, enrichie en vitamines et minéraux;79.5
+31101;Barre céréalière "équilibre" aux fruits, enrichie en vitamines et minéraux;73.3
+31102;Barre céréalière "équilibre" au chocolat, enrichie en vitamines et minéraux;70.3
+31104;Barre céréalière diététique hypocalorique;71
+31106;Barre céréalière au chocolat;73
+31109;Pollen, partiellement séché;52.5
+31111;Pollen, frais;42.3
+31112;Bonbon gélifié à la réglisse, type rouleau ou batonnet;75.6
+31113;Barre céréalière aux fruits;74.1
+31114;Barre céréalière aux amandes ou noisettes;60.6
+31115;Barre céréalière au chocolat et aux fruits;70.4
+31120;Chocolat, tablette (aliment moyen);50.4
+31121;Chewing-gum, sans précision sur la teneur en sucres (aliment moyen);79.9
+31122;Bonbon tendre, au caramel enrobé de chocolat;69.6
+31124;Bonbon dur type collier, sifflet, sucette, pastille, au dextrose;91.1
+31125;Pastille rafraîchissante, sans sucres;96.3
+31126;Pastille rafraîchissante, sucrée;96.7
+31127;Nougat tendre;69.3
+31128;Bonbon dur et sucette, sans sucres;96
+31129;Préparation aux fruits divers (35% de fruits min, sucres et autre(s) ingrédient(s));47.4
+32000;Grains de blé soufflés au miel ou caramel, enrichis en vitamines et minéraux;82.8
+32001;Céréales pour petit déjeuner chocolatées, non fourrées, enrichies en vitamines et minéraux;74.7
+32003;Céréales pour petit déjeuner (aliment moyen);73.2
+32004;Muesli (aliment moyen);63.4
+32005;Pétales de maïs nature, enrichis en vitamines et minéraux;80
+32006;Riz soufflé nature, enrichi en vitamines et minéraux;86.3
+32008;Céréales pour petit déjeuner riches en fibres, au chocolat, enrichies en vitamines et minéraux;71.9
+32012;Riz soufflé chocolaté, non enrichi en vitamines et minéraux;83.3
+32013;Céréales pour petit déjeuner chocolatées, non fourrées, non enrichies en vitamines et minéraux;77.7
+32014;Pétales de maïs nature, non enrichis en vitamines et minéraux;82.4
+32016;Céréales pour petit déjeuner fourrées au chocolat ou chocolat-noisettes, enrichies en vitamines et minéraux;67
+32017;Céréales pour petit déjeuner fourrées au chocolat ou chocolat-noisettes, non enrichies en vitamines et minéraux;67.2
+32018;Céréales pour petit déjeuner fourrées au lait ou à la vanille, enrichies en vitamines et minéraux;63.9
+32022;Pétales de céréales au chocolat, avec ou sans fruits à coque, enrichis en vitamines et minéraux;74.5
+32023;Pétales de céréales aux fruits, enrichis en vitamines et minéraux;80.6
+32025;Pétales de céréales aux fruits à coque, enrichis en vitamines et minéraux;73.5
+32028;Pétales de céréales au chocolat, avec ou sans fruits à coque, non enrichis en vitamines et minéraux;73.6
+32029;Pétales de céréales aux fruits, non enrichis en vitamines et minéraux;79.7
+32030;Pétales de céréales, nature, sucrées, enrichies en vitamines et minéraux;77.7
+32031;Céréales pour petit déjeuner, enrichies en vitamines et minéraux (aliment moyen);72.8
+32032;Céréales pour petit déjeuner, non enrichies en vitamines et minéraux (aliment moyen);77.1
+32033;Céréales pour petit déjeuner riches en fibres, aux fruits ou fruits à coque, enrichies en vitamines et minéraux;64.5
+32034;Céréales pour petit déjeuner riches en fibres, aux fruits ou fruits à coque, non enrichies en vitamines et minéraux;71.1
+32035;Céréales pour petit déjeuner riches en fibres, nature, enrichies en vitamines et minéraux;67.7
+32036;Céréales pour petit déjeuner riches en fibres, nature, non enrichies en vitamines et minéraux;74.8
+32037;Céréales pour petit déjeuner au chocolat et caramel, extrudées, enrichies en vitamines et minéraux;74.7
+32038;Céréales pour petit déjeuner au chocolat et caramel, extrudées, non enrichies en vitamines et minéraux;76.2
+32039;Céréales pour petit déjeuner fourrées au lait ou à la vanille, non enrichies en vitamines et minéraux;67.5
+32040;Grains de blé soufflés au miel ou caramel, non enrichis en vitamines et minéraux;77.6
+32041;Mélange de flocons de céréales, nature, non enrichi en vitamines et minéraux;61.7
+32042;Pétales de céréales, nature, sucrées, non enrichies en vitamines et minéraux;80.1
+32043;Pétales de céréales, nature, sans sucres ajoutés, non enrichies en vitamines et minéraux;70.2
+32107;Pétales de maïs glacés au sucre, non enrichis en vitamines et minéraux;85.4
+32108;Muesli croustillant aux fruits, avec ou sans fruits à coque et/ou graines, non enrichi en vitamines et minéraux;62.7
+32109;Muesli croustillant au chocolat, non enrichi en vitamines et minéraux;64.7
+32110;Muesli floconneux aux fruits, fruits à coque et/ou graines, enrichi en vitamines et minéraux;68.9
+32111;Muesli croustillant aux fruits, avec ou sans fruits à coque et/ou graines, enrichi en vitamines et minéraux;60.4
+32112;Muesli croustillant au chocolat, enrichi en vitamines et minéraux;61.9
+32113;Muesli floconneux aux fruits, fruits à coque et/ou graines, sans sucres ajoutés, non enrichi;59.8
+32116;Céréales pour petit déjeuner très riches en fibres, nature, enrichies en vitamines et minéraux;43.3
+32121;Pétales de maïs glacés au sucre, enrichis en vitamines et minéraux;88.6
+32129;Boules de maïs soufflées au miel, non enrichies en vitamines et minéraux;87.3
+32130;Blé khorasan complet soufflé;80.5
+32131;Riz soufflé chocolaté, enrichi en vitamines et minéraux;81.8
+32133;Boules de maïs soufflées au miel, enrichies en vitamines et minéraux;86.6
+32138;Muesli floconneux aux fruits, fruits à coque et/ou graines, non enrichi en vitamines et minéraux;60.9
+32139;Muesli enrichi en vitamines et minéraux (aliment moyen);63.6
+32140;Flocons d'avoine;57.7
+32141;Muesli non enrichi en vitamines et minéraux (aliment moyen);61.8
+32142;Céréales pour petit déjeuner au miel ou caramel, soufflées ou extrudées, enrichies en vitamines et minéraux;75.4
+32143;Céréales pour petit déjeuner au miel ou caramel, soufflées ou extrudées, non enrichies en vitamines et minéraux;80.1
+32144;Muesli croustillant aux fruits à coque et/ou graines uniquement, enrichi en vitamines et minéraux;63.3
+32145;Muesli croustillant aux fruits à coque et/ou graines uniquement, non enrichi en vitamines et minéraux;61.2
+34000;Lapin, viande braisée;0
+34001;Lapin, viande crue;0.58
+34002;Lapin, viande cuite;0.5
+34003;Lapin de garenne, viande crue;0
+34004;Lapin de garenne, viande cuite;0
+34500;Grenouille, cuisse, crue;0.66
+34501;Grenouille, cuisse, grillée/poêlée;0.015
+36000;Poule, viande et peau crues;0.4
+36001;Poule, viande crue;0
+36002;Poulet, cuisse, viande et peau crue;0
+36003;Poulet, viande crue;0
+36004;Poulet, cuisse, viande et peau rôtie/cuite au four;0
+36005;Poulet, viande et peau rôties/cuites au four;0
+36006;Poulet, cuisse, viande rôtie/cuite au four;0
+36007;Poulet blanc, viande et peau crues;0
+36008;Poulet fermier, viande et peau crues;0
+36014;Poule, cuisse crue;0
+36016;Poulet, viande et peau crues;0.3
+36017;Poulet, filet sans peau cru;0
+36018;Poulet, filet sans peau grillé/poêlé;0
+36019;Poulet, haut de cuisse, viande crue;0
+36020;Poulet éviscéré sans abats, cru;0
+36022;Poulet, pilon cru;0
+36023;Poulet, aile, viande et peau crues;0
+36024;Poulet, cuisse, viande crue;0
+36027;Nuggets ou croquette panée de poulet, préemballé;19.4
+36029;Poulet, poitrine, viande et peau crues;0
+36030;Poulet, cuisse, viande bouillie/cuite à l'eau;0.7
+36032;Poulet, poitrine, viande et peau rôties/cuites au four;0
+36033;Poulet, aile, viande et peau rôties/cuites au four;0
+36035;Poulet, manchons marinés, préemballés, rôtis/cuits au four;2.1
+36036;Escalope panée, viennoise ou milanaise, poulet, cuite;21.7
+36037;Poulet, cuisse, viande et peau crues bio;0
+36038;Poulet, cuisse, viande et peau crues label rouge;0
+36039;Poulet, filet sans peau cru, bio;0
+36040;Poulet, filet sans peau cru, label rouge;0
+36041;Poulet, filet sans peau grillé/poêlé, bio;0
+36042;Volaille, viande cuite (aliment moyen);0.031
+36050;Chapon, viande et peau crues;0
+36051;Chapon, viande et peau rôties/cuites au four;0
+36100;Caille, viande et peau crues;0
+36101;Caille, viande crue;0
+36102;Caille, viande et peau cuites;0
+36200;Canard, viande et peau rôties/cuites au four;0
+36201;Canard, viande crue;0
+36202;Canard, viande rôtie/cuite au four;0
+36203;Canard, cuisse avec peau, sans os, crue;0.3
+36204;Canard, viande et peau crues;0
+36205;Canard, magret grillé/poêlé;0
+36206;Canard, magret cru;0.1
+36300;Dinde, viande et peau crues;0
+36301;Dinde, viande crue;0
+36302;Dinde, viande rôtie/cuite au four;0
+36304;Dinde, escalope crue;0
+36305;Dinde, cuisse, viande et peau crues;0
+36306;Dinde, escalope grillée/poêlée;0
+36307;Dinde, cuisse, viande crue;0
+36308;Dinde, escalope rôtie/cuite au four;0
+36310;Dinde, aile crue;0
+36311;Dinde, haut de cuisse cru;0
+36318;Escalope panée, viennoise ou milanaise, dinde, cuite;13.5
+36401;Faisan, viande crue;0
+36402;Faisan, viande rôtie/cuite au four;0
+36403;Faisan, viande et peau crues;0
+36500;Oie, viande crue;0
+36501;Oie, viande et peau crues;0
+36502;Oie, viande rôtie/cuite au four;0
+36503;Oie, viande et peau rôties/cuites au four;0
+36600;Pigeon, viande crue;0
+36602;Pigeon, viande rôtie/cuite au four;0
+36603;Gibier à plumes, viande, cuit (aliment moyen);0
+36700;Pintade, viande crue;0
+36702;Pintade, poitrine crue;0
+36703;Pintade, cuisse crue;0.2
+36800;Autruche, viande crue;0
+36801;Autruche, viande cuite;0
+36900;Volaille, cuite (aliment moyen);0.033
+37000;Base de pizza (pâte et sauce à la crème), crue;51.1
+37001;Pâte à pizza, préemballée, crue;44.2
+37002;Base de pizza (pâte et sauce à la tomate), crue;44.6
+38104;Chips, beignet ou pétale à la crevette;63.7
+38105;Chips de maïs ou tortilla chips, aromatisé;59.1
+38106;Biscuit ou cracker apéritif, soufflé, goût pomme de terre;60.6
+38107;Biscuit ou cracker apéritif, mini bretzel ou sticks;73.7
+38109;Biscuit apéritif, mini-chou fourré, préemballé;28.2
+38399;Biscuit ou cracker apéritif (aliment moyen);61.2
+38401;Biscuit ou cracker apéritif, à base de blé, au fromage;47
+38402;Biscuit ou cracker apéritif, à base de blé, nature ou aromatisé;59.1
+38403;Biscuit ou cracker apéritif, à base de blé, nature, allégé en matière grasse;73.1
+38404;Biscuit ou cracker apéritif, soufflé, goût cacahuète;54.8
+38405;Biscuit ou cracker apéritif, tuile, à base de pomme de terre;59.1
+38406;Cacahuète enrobée d'un biscuit salé ou aromatisé, pour apéritif;45.4
+38407;Biscuit ou cracker apéritif, feuilleté (flûtes, torsades, palmiers…), sans fromage;59.7
+38408;Biscuit apéritif, crêpe dentelle fourrée, préemballée;48.8
+38410;Biscuit ou cracker apéritif, feuilleté (flûtes, torsades, palmiers…), au fromage;50.2
+38411;Biscuit ou cracker apéritif, à base de blé, assortiment;58.2
+38413;Biscuit ou cracker apéritif, gaufrette fourrée;39.6
+38414;Gressin, au sésame;59.3
+38415;Gressin, au sésame, allégé en matière grasse;56.8
+38416;Biscuit ou cracker apéritif, à base de riz et cacahuètes enrobées, mélange japonais;72
+38417;Chips de maïs ou tortilla chips, nature;62.6
+38419;Biscuit ou cracker apéritif, soufflé, goût bacon;62.2
+38420;Biscuit ou cracker apéritif, soufflé, nature;64
+38421;Biscuit ou cracker apéritif, soufflé, goût fromage;57.6
+38422;Biscuit ou cracker apéritif, soufflé, sans précision (aliment moyen);48.8
+38500;Croûton, à l'ail, aux fines herbes ou aux oignons, préemballé;59
+38501;Croûton, au fromage, préemballé;52.3
+39001;Milkshake, de restauration rapide;17.4
+39200;Crème dessert au chocolat, rayon frais;17.9
+39206;Mousse au chocolat (base laitière), rayon frais;20.3
+39209;Crème caramel, rayon frais;21
+39210;Mousse au chocolat traditionnelle, rayon frais;23.8
+39211;Crème aux oeufs (petit pot de crème chocolat, vanille, etc.), rayon frais;17.5
+39212;Riz au lait vanille, cannelle ou nature, rayon frais;18.9
+39213;Crème brûlée, rayon frais;17.5
+39214;Crème dessert à la vanille, appertisée;21.1
+39215;Ile flottante, rayon frais;21.4
+39216;Clafoutis aux fruits, rayon frais;29.4
+39218;Semoule au lait, rayon frais;18.9
+39220;Liégeois aux fruits, rayon frais;17.7
+39229;Crème dessert à la vanille, rayon frais;16.2
+39230;Crème dessert, rayon frais (aliment moyen);17.4
+39233;Fondant au chocolat noir et crème anglaise, rayon frais;19
+39234;Gâteau au chocolat, coeur fondant, rayon frais;41.2
+39235;Mousse liégeoise (chocolat, café, caramel ou vanille), rayon frais;19.2
+39236;Pain perdu;30.8
+39246;Crème dessert au café, rayon frais;17.3
+39247;Crème dessert au caramel, rayon frais;18.1
+39248;Mousse au chocolat végétale, rayon frais;24.3
+39249;Mousse aux fruits, au fromage frais, 0% MG, sucrée, avec édulcorants, enrichie en calcium, rayon frais;5.51
+39250;Mousse aux fruits, au fromage frais, sucrée, rayon frais;14.4
+39251;Riz au lait, au caramel, rayon frais;24.5
+39252;Riz au lait, rhum raisins, rayon frais;22.3
+39253;Mousse au chocolat ou café, sur ganache, rayon frais;17.5
+39254;Crème dessert au chocolat et billes de céréales chocolatées, rayon frais;22.5
+39400;Lait de poule, sans alcool;8.05
+39401;Pêche melba;18.8
+39500;Glace à l'eau ou sorbet ou crème glacée, tout parfum (aliment moyen);32
+39502;Dessert glacé type mystère ou vacherin;32.9
+39503;Glace ou crème glacée, bâtonnet enrobage chocolat;33.3
+39505;Crème dessert, appertisée (aliment moyen);21.5
+39506;Crème dessert au chocolat, appertisée;21.8
+39509;Glace ou crème glacée, cône (taille standard);36.8
+39511;Crème dessert, rayon frais ou appertisée (aliment moyen);17.6
+39512;Dessert glacé type sundae;30.8
+39515;Glace ou crème glacée, en bac;26.1
+39516;Dessert glacé feuilleté, à partager;27.3
+39517;Glace au yaourt;22.7
+39518;Omelette norvégienne;34.8
+39519;Poire belle Hélène;23.5
+39520;Glace ou crème glacée, gourmande, en bac;29.4
+39521;Glace ou crème glacée, gourmande, en pot;29.2
+39522;Glace ou crème glacée, mini cône;40.2
+39523;Glace ou crème glacée, pot individuel;23.3
+39524;Sorbet, en bac;28.7
+39525;Sorbet, pot individuel;28.4
+39526;Glace à l'eau;20.5
+39527;Glace ou crème glacée, bac ou pot (aliment moyen);25
+39528;Sorbet, cône;38.2
+39529;Nougat glacé;26.4
+39530;Citron givré ou orange givrée (sorbet);29.1
+39531;Glace ou crème glacée, petit pot enfant;24.9
+39532;Coupe glacée type café ou chocolat liégeois;28.7
+39533;Bûche glacée;29.8
+39534;Coupe glacée parfum pêche Melba ou poire Belle-Hélène;28.9
+39535;Glace ou crème glacée, bâtonnet enrobage fruits;26.8
+39700;Crème anglaise, préemballée;14.8
+39710;Crème pâtissière instantanée, reconstituée;18
+40002;Cervelle, agneau, crue;0.49
+40003;Cervelle, agneau, cuite;0.19
+40005;Cervelle, porc, crue;1.02
+40006;Cervelle, veau, crue;0.33
+40007;Cervelle, veau, cuite;0.6
+40052;Coeur, boeuf, cru;0.6
+40053;Coeur, boeuf, cuit;0
+40054;Coeur, poulet, cru;0.71
+40055;Coeur, dinde, cru;0.4
+40056;Coeur, poulet, cuit;0.1
+40057;Coeur, dinde, cuit;0
+40058;Coeur, agneau, cru;0.21
+40059;Coeur, agneau, cuit;1.93
+40060;Coeur, porc, cru;1.32
+40062;Coeur, veau, cru;0.08
+40102;Foie, agneau, cru;0.16
+40103;Foie, agneau, cuit;4.37
+40104;Foie, génisse, cru;3.33
+40105;Foie, génisse, cuit;2.2
+40106;Foie, veau, cru;5.64
+40107;Foie, veau, cuit;9.23
+40108;Foie, volaille, cru;1.25
+40109;Foie, volaille, cuit;0
+40110;Foie, lapin, cru;5.39
+40111;Foie, poulet, cru;0.73
+40113;Foie, porc, cuit;3.76
+40115;Foie, dinde, cru;0
+40116;Foie, poulet, cuit;0.86
+40118;Foie, dinde, cuit;0
+40119;Foie, porc, cru;1.06
+40120;Foie, oie, cru;6.32
+40121;Foie, canard, cru;3.52
+40201;Langue, veau, cuite;0
+40202;Langue, boeuf, crue;0.82
+40203;Langue, boeuf, cuite;0.22
+40204;Langue, veau, crue;0.83
+40205;Langue, porc, crue;0.5
+40207;Langue, agneau, crue;1.75
+40302;Ris, agneau, cru;0.17
+40303;Ris, agneau, cuit;0.25
+40304;Ris, veau, cru;0
+40305;Ris, veau, braisé ou grillé/poêlé;9.52
+40401;Rognon, cuit (aliment moyen);0.018
+40402;Rognon, boeuf, cru;0.85
+40403;Rognon, boeuf, cuit;0
+40404;Rognon, porc, cru;1.1
+40405;Rognon, porc, cuit;0
+40406;Rognon, agneau, braisé;0.99
+40407;Rognon, agneau, cru;1.08
+40408;Rognon, veau, braisé ou grillé/poêlé;0
+40409;Rognon, veau, cru;0.85
+40502;Tripes, boeuf, crues;0
+40600;Sang, boeuf, cru;0.8
+40601;Abat, cuit (aliment moyen);2.18
+40700;Gésier, poulet, cru;0
+40701;Gésier, canard, confit, appertisé;0
+42000;Substitut de repas hypocalorique, crème dessert;9.29
+42003;Substitut de repas hypocalorique, prêt à boire;9.8
+42004;Substitut de repas hypocalorique, poudre reconstituée avec lait écrémé;9.34
+42005;Substitut de repas hypocalorique, poudre reconstituée avec lait écrémé, type milkshake;10.1
+42200;Lécithine de soja;8
+42501;Poudre cacaotée pour bébé;85
+42603;Plat légumes, avec féculent et viande/poisson, dès 6/8 mois;5.9
+42604;Plat légumes, avec féculent et viande/poisson, dès 8/12 mois;6.77
+42605;Plat légumes, avec féculent et viande/poisson, dès 12 mois;8.95
+42606;Plat légumes, avec féculent et viande/poisson, dès 18 mois;9.02
+51500;Meloukhia, feuilles de corète séchées, en poudre;12.7
+51502;Meloukhia, sauce, artisanale;1.45
+51510;Frik (blé dur immature concassé), cru;55.8
+51511;Frik (blé dur immature concassé), cuit, sans sel ajouté;14
+51550;Feuille de brick ou khatfa, préemballée;59
+53100;Banane plantain, crue;29.6
+53101;Banane plantain, cuite;28.9
+53200;Taro, tubercule, cru;22.4
+53201;Taro, tubercule, cuit;29.5
+53502;Igname, pelée, crue;23.7
+53503;Igname, épluchée, bouillie/cuite à l'eau;23.6
+53672;Igname, crue;23.9
+54031;Manioc, racine crue;36.3
+54034;Manioc, racine cuite;32.8
+54035;Gari, semoule de manioc fermentée et séchée;81.6
+54500;Fruit à pain, cru;22.2
+58100;Gombo, fruit, cru;3.8
+58103;Gombo, fruit, cuit;2.01
+76000;Eau minérale Abatilles, embouteillée, plate, faiblement minéralisée (Arcachon, 33);0
+76001;Eau minérale Aix-les-Bains, embouteillée, plate, faiblement minéralisée (Aix-les-Bains, 73);0
+76002;Eau minérale Aizac, embouteillée, gazeuse, faiblement minéralisée (Aizac, 07);0
+76004;Eau minérale Amanda, embouteillée, plate, riche en sels minéraux (St-Amand, 59);0
+76006;Eau minérale Arcens, embouteillée, gazeuse, moyennement minéralisée (Arcens, 07);0
+76007;Eau minérale Ardesy, embouteillée, gazeuse, riche en sels minéraux (Ardes, 63);0
+76010;Eau minérale Celtic, embouteillée, gazeuse ou plate, très faiblement minéralisée (Niederbronn, 67);0.001
+76011;Eau minérale Chambon, embouteillée, plate, faiblement minéralisée (Chambon, 45);0.0029
+76012;Eau minérale Chantemerle, embouteillée, plate, faiblement minéralisée (Le Pestrin, 07);0
+76013;Eau minérale Chateauneuf, embouteillée, gazeuse, riche en sels minéraux (Chateauneuf, 63);0
+76014;Eau minérale Chateldon, embouteillée, gazeuse, riche en sels minéraux (Chateldon, 63);0
+76015;Eau minérale Clos de l'Abbaye, embouteillée, plate, moyennement minéralisée (St-Amand, 59);0.016
+76016;Eau minérale Contrex, embouteillée, plate, riche en sels minéraux (Contrexéville, 88);0.0078
+76017;Eau minérale Dax, embouteillée, plate, moyennement minéralisée (Dax, 40);0.069
+76018;Eau minérale Didier, embouteillée, gazeuse, riche en sels minéraux (Martinique);0
+76019;Eau minérale Didier, embouteillée, plate, riche en sels minéraux (Martinique);0
+76020;Eau minérale Evian, embouteillée, plate, faiblement minéralisée (Evian, 74);0
+76022;Eau minérale Hépar, embouteillée, plate, riche en sels minéraux (Vittel, 88);0
+76023;Eau minérale Hydroxydase, embouteillée, gazeuse, riche en sels minéraux (Le Breuil sur Couze, 63);0
+76024;Eau minérale Vernière, embouteillée, gazeuse, moyennement minéralisée (Les Aires, 34);0
+76025;Eau minérale Luchon, embouteillée, plate, faiblement minéralisée (Luchon, 31);0
+76027;Eau minérale Mont-Roucous, embouteillée, plate, très faiblement minéralisée (Lacaune, 81);0
+76029;Eau minérale Orée du bois, embouteillée, plate, moyennement minéralisée (St-Amand, 59);0
+76030;Eau minérale Orezza, embouteillée, gazeuse, moyennement minéralisée (Rapaggio, 20B);0
+76031;Eau minérale Parot, embouteillée, gazeuse, moyennement minéralisée (St-Romain-le-Puy, 42);0
+76032;Eau minérale Plancoet, embouteillée, gazeuse ou plate, faiblement minéralisée (Plancoet, 22);0
+76033;Eau minérale Propiac, embouteillée, plate, riche en sels minéraux (Propiac, 26);0
+76034;Eau minérale Puits St-Georges, embouteillée, gazeuse, moyennement minéralisée (St-Romain-le-Puy, 42);0
+76035;Eau minérale Quézac, embouteillée, gazeuse, moyennement minéralisée (Quézac, 48);0
+76036;Eau minérale Reine des basaltes, embouteillée, gazeuse, moyennement minéralisée (Asperjoc, 07);0
+76037;Eau minérale Rozana, embouteillée, gazeuse, riche en sels minéraux (Beauregard, 63);0
+76038;Eau minérale Sail-les-Bains, embouteillée, plate, faiblement minéralisée (Sail-les-Bains, 42);0
+76039;Eau minérale Salvetat, embouteillée, gazeuse, moyennement minéralisée (La Salvetat, 34);0.03
+76043;Eau minérale St-Amand, embouteillée, gazeuse ou plate, moyennement minéralisée (St-Amand, 59);0
+76044;Eau minérale St-Antonin, embouteillée, plate, riche en sels minéraux (St-Antonin-Noble-Val, 82);0.022
+76046;Eau minérale St-Diéry, embouteillée, gazeuse, riche en sels minéraux (St-Diéry, 63);0.005
+76047;Eau minérale Ste-Marguerite, embouteillée, gazeuse, moyennement minéralisée (St-Maurice, 63);0
+76049;Eau minérale St-Yorre, embouteillée, gazeuse, riche en sels minéraux (Saint-Yorre, 03);0.0094
+76050;Eau minérale Thonon, embouteillée, plate, faiblement minéralisée (Thonon, 74);0.0072
+76052;Eau minérale Vals-Vivaraise, embouteillée, gazeuse, moyennement minéralisée (Vals, 07);0
+76053;Eau minérale Ventadour, embouteillée, gazeuse, faiblement minéralisée (Le Pestrin, 07);0.03
+76054;Eau minérale Vernet, embouteillée, gazeuse, faiblement minéralisée (Prades, 07);0
+76055;Eau minérale Vichy Célestins, embouteillée, gazeuse, riche en sels minéraux (Saint-Yorre, 03);0.013
+76056;Eau minérale Vittel, embouteillée, plate, moyennement minéralisée (Vittel, 88);0.02
+76057;Eau minérale Volvic, embouteillée, plate, faiblement minéralisée (Volvic, 63);0.0023
+76058;Eau minérale Volvic active, embouteillée, gazeuse, faiblement minéralisée (Volvic, 63);0
+76059;Eau minérale Wattwiller, embouteillée, gazeuse ou plate, faiblement minéraliséee (Wattwiller, 68);0
+76060;Eau minérale Perrier, embouteillée, gazeuse, faiblement minéralisée (Vergèse, 30);0
+76061;Eau minérale Badoit, embouteillée, gazeuse, moyennement minéralisée (St-Galmier, 42);0
+76062;Eau minérale Avra, embouteillée, plate, faiblement minéralisée (Grèce);0
+76063;Eau minérale Beckerich, embouteillée, plate, faiblement minéralisée (Luxembourg);0
+76065;Eau minérale Chaudfontaine, embouteillée, plate, faiblement minéralisée (Belgique);0
+76066;Eau minérale Christinen Brunnen, embouteillée, plate, moyennement minéralisée (Allemagne);0
+76067;Eau minérale Courmayeur, embouteillée, plate, riche en sels minéraux (Italie);0
+76069;Eau minérale Levissima, embouteillée, plate, faiblement minéralisée (Italie);0
+76070;Eau minérale Luso, embouteillée, plate, très faiblement minéralisée (Portugal);0
+76071;Eau minérale Néro, embouteillée, plate, faiblement minéralisée (Grèce);0
+76072;Eau minérale Penacova, embouteillée, plate, très faiblement minéralisée (Portugal);0
+76074;Eau minérale San Bernardo, embouteillée, gazeuse ou plate, très faiblement minéralisée (Italie);0
+76075;Eau minérale San Pellegrino, embouteillée, gazeuse, moyennement minéralisée (Italie);0
+76076;Eau minérale Spa-Reine, embouteillée, gazeuse ou plate, moyennement minéralisée (Belgique);0
+76078;Eau minérale Valvert, embouteillée, plate, faiblement minéralisée (Belgique);0
+76079;Eau minérale Appollinaris, embouteillée, plate, riche en sels minéraux (Allemagne);0
+76081;Eau minérale Biovive, embouteillée, plate, faiblement minéralisée (Dax, 40);0.011
+76082;Eau minérale La Cairolle, embouteillée, plate, riche en sels minéraux (Les Aires, 34);0.11
+76083;Eau minérale Cilaos, embouteillée, gazeuse, riche en sels minéraux (Cilaos, 974);0
+76085;Eau minérale La Française, embouteillée, plate, riche en sels minéraux (Propiac, 26);0
+76086;Eau minérale Montcalm, embouteillée, plate, très faiblement minéralisée (Auzat, 09);0.0025
+76087;Eau minérale Montclar, embouteillée, plate, faiblement minéralisée (Montclar, 04);0.009
+76088;Eau minérale Nessel, embouteillée, gazeuse, moyennement minéralisée (Soultzmatt, 68);0.082
+76089;Eau minérale Ogeu, embouteillée, gazeuse, faiblement minéralisée (Ogeu-les-Bains, 64);0.012
+76090;Eau minérale Ogeu, embouteillée, plate, faiblement minéralisée (Ogeu-les-Bains, 64);0.018
+76091;Eau minérale Prince Noir, embouteillée, plate, riche en sels minéraux (St-Antonin-Noble-Val, 82);0
+76092;Eau minérale St-Alban, embouteillée, gazeuse, moyennement minéralisée (St-Alban, 42);0
+76093;Eau minérale St-Géron, embouteillée, gazeuse, moyennement minéralisée (St-Géron, 43);0.071
+76094;Eau minérale St-Michel-de-Mourcairol, embouteillée, gazeuse, moyennement minéralisée (Les Aires, 34);0.082
+76095;Eau minérale Treignac, embouteillée, plate, très faiblement minéralisée (Treignac, 19);0.0013
+76096;Eau minérale Vals, embouteillée, gazeuse, moyennement minéralisée (Vals-les-Bains, 07);0.02
+76097;Eau minérale Vauban, embouteillée, plate, moyennement minéralisée (St-Amand-les-Eaux, 59);0.088
+76101;Eau minérale Mont-Blanc, embouteillée, plate, faiblement minéralisée (Italie);0
+76102;Eau minérale Eden (La Goa), embouteillée, plate, faiblement minéralisée (Suisse);0
+76103;Eau minérale Velleminfroy, embouteillée, gazeuse ou plate, riche en sels minéraux (Chatenois, 70);0
+96778;Pâte à pizza, préemballée, cuite;54.6
+96781;Amidon de riz;85

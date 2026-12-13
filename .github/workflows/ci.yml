@@ -27,6 +27,8 @@ jobs:
         run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.1" > /dev/null
       - name: Build, unit tests, lint
         run: ./gradlew build --console=plain
+      - name: Dose calculator coverage (100 %)
+        run: ./gradlew :feature:dose:koverVerify --console=plain
       - name: Upload lint reports
         if: always()
         uses: actions/upload-artifact@v7

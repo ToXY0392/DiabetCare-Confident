@@ -27,5 +27,6 @@ include(
     ":feature:dose",
     ":feature:context",
     ":feature:assistant",
+    ":feature:llm",
     ":feature:charts",
 )

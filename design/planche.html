@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>DiabetCare — planche</title>
+<style>
+  body { margin: 0; padding: 24px; background: #e4e7ea; font-family: system-ui, sans-serif; color: #1a1d1f; }
+  h2 { font-size: 15px; font-weight: 600; margin: 8px 0 12px; }
+  .rang { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 28px; }
+  figure { margin: 0; width: 250px; }
+  figcaption { font-size: 13px; margin-bottom: 6px; color: #50575d; }
+  .cadre { width: 250px; height: 540px; overflow: hidden; border-radius: 14px; }
+  iframe { width: 500px; height: 1080px; border: 0; transform: scale(.5); transform-origin: 0 0; }
+</style>
+</head>
+<body>
+<h2>Premier lancement</h2>
+<div class="rang">
+  <figure><figcaption>Interactif · rechargez la page pour recommencer</figcaption><div class="cadre"><iframe src="maquette-chat.html"></iframe></div></figure>
+</div>
+<h2>Accueil et conversation</h2>
+<div class="rang">
+  <figure><figcaption>Accueil</figcaption><div class="cadre"><iframe src="maquette-chat.html#accueil"></iframe></div></figure>
+  <figure><figcaption>Grignotage · chips</figcaption><div class="cadre"><iframe src="maquette-chat.html#chips"></iframe></div></figure>
+  <figure><figcaption>Repas · photo</figcaption><div class="cadre"><iframe src="maquette-chat.html#photo"></iframe></div></figure>
+  <figure><figcaption>Soirée · Jägerbomb</figcaption><div class="cadre"><iframe src="maquette-chat.html#soiree"></iframe></div></figure>
+  <figure><figcaption>Tiroir réglages</figcaption><div class="cadre"><iframe src="maquette-chat.html#tiroir"></iframe></div></figure>
+</div>
+<script>
+// Un scrollIntoView dans une maquette fait défiler son cadre : on le bloque en haut.
+document.querySelectorAll('.cadre').forEach(c => c.addEventListener('scroll', () => c.scrollTop = 0));
+</script>
+</body>
+</html>

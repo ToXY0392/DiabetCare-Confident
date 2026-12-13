@@ -1,6 +1,8 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.ksp)
+    alias(libs.plugins.hilt)
 }
 
 android {
@@ -40,6 +42,7 @@ dependencies {
     implementation(project(":feature:dose"))
     implementation(project(":feature:context"))
     implementation(project(":feature:assistant"))
+    implementation(project(":feature:llm"))
     implementation(project(":feature:charts"))
 
     implementation(libs.androidx.core.ktx)
@@ -47,4 +50,11 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.material3)
+
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+    // Hilt 2.61 embarque kotlin-metadata-jvm 2.4 : incompatible avec Kotlin 2.5.
+    ksp(libs.kotlin.metadata.jvm)
+    annotationProcessor(libs.kotlin.metadata.jvm)
+    implementation(libs.androidx.hilt.navigation.compose)
 }

@@ -23,6 +23,7 @@
   2e essai (lr 2e-4, meilleure passe, 6000 ex., lot 16 ; lot 32 = GPU saturé) : 88/100, 293 Mo, 30 min.
   Session Colab expirée : modèle PERDU. Relance refusée : quota GPU Colab gratuit épuisé. Réessayer plus tard ;
   accord utilisateur DONNÉ pour télécharger model.litertlm (293 Mo) dès qu il est prêt (mettre files.download en file).
+- Référence mesurée (émulateur, tools/ia/noter.js) : E2B actuelle 68/100 sur les mêmes phrases (270M : 88/100).
 
 ## Problèmes ouverts (vérifier dans le code avant d'agir)
 - « deux parts de pizza » : nombre perdu sans portion type ; « pâtes » seul = pâtes sèches.

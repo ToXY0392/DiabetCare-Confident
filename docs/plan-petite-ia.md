@@ -14,8 +14,10 @@ conditions Gemma acceptées par l'utilisateur).
 | 1 | 3 000 | lr 5e-4, dernière passe | 68/100 | 293 Mo |
 | 2 | 6 000 | lr 2e-4, meilleure passe | **88/100** | 293 Mo |
 
-- Note mesurée dans Colab **avant** conversion : à refaire sur téléphone. Gemma 4 E2B n'est pas encore notée
-  sur ces 100 phrases.
+- **Gemma 4 E2B actuelle, mêmes 100 phrases, même critère : 68/100**, ~1,4 s par phrase (émulateur, 13/12),
+  et 57/60 sur l'ancien banc.
+- La note du 270M est mesurée dans Colab **avant** conversion : à refaire sur téléphone. Ses exemples suivent
+  les conventions de l'app (« des » sans nombre), une partie des erreurs d'E2B porte là-dessus.
 - Modèle de l'essai 2 perdu (session Colab fermée avant téléchargement) : à réentraîner, environ 30 min.
 
 ## Base choisie

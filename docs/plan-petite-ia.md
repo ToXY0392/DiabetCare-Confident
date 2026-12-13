@@ -4,6 +4,20 @@ But : une IA à nous, petite et rapide, qui **comprend** les phrases et **sait p
 sur n'importe quel téléphone. Plan de secours si Gemma 4 E2B (2,6 Go) est trop lourde ou trop lente
 sur les téléphones visés, ou si on veut une IA qui converse.
 
+## Premiers essais (13/12/2026), compréhension seule
+
+Script `tools/ia/entrainer_270m.py` (LoRA, Colab T4 gratuit, copie `unsloth/gemma-3-270m-it`,
+conditions Gemma acceptées par l'utilisateur).
+
+| Essai | Exemples | Réglage | Phrases justes (100 nouvelles) | Fichier |
+|---|---|---|---|---|
+| 1 | 3 000 | lr 5e-4, dernière passe | 68/100 | 293 Mo |
+| 2 | 6 000 | lr 2e-4, meilleure passe | **88/100** | 293 Mo |
+
+- Note mesurée dans Colab **avant** conversion : à refaire sur téléphone. Gemma 4 E2B n'est pas encore notée
+  sur ces 100 phrases.
+- Modèle de l'essai 2 perdu (session Colab fermée avant téléchargement) : à réentraîner, environ 30 min.
+
 ## Base choisie
 
 **Gemma 3 270M** (version miniature de Gemma), avec en réserve **Gemma 3 1B**.

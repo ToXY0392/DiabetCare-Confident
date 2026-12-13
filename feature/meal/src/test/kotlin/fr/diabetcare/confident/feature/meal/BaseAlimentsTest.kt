@@ -49,6 +49,15 @@ class BaseAlimentsTest {
     fun cocaZero_sansSucre() = assertEquals("Cola, sans sucres ajoutés, avec édulcorants", premier("un coca zéro").nom)
 
     @Test
+    fun feculents_cuitsParDefaut() {
+        for (dit in listOf("des pâtes", "du riz", "de la semoule", "des lentilles")) {
+            val nom = premier(dit).nom
+            assertTrue("$dit : $nom", "cuit" in nom)
+        }
+        assertTrue("crues" in premier("des pâtes crues").nom)
+    }
+
+    @Test
     fun pluriel_trouve() = assertTrue(premier("deux bières").nom.startsWith("Bière"))
 
     @Test

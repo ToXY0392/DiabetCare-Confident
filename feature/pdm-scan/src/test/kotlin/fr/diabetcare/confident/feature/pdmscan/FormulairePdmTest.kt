@@ -63,7 +63,7 @@ class FormulairePdmTest {
     fun scanIlisible_neModifieRien() {
         val f = FormulairePdm(null)
         assertFalse(f.appliquerScan(Champ.BOLUS_MAX, "Bolus maximum"))
-        assertEquals("", f.bolusMax)
+        assertEquals("20", f.bolusMax)
     }
 
     @Test
